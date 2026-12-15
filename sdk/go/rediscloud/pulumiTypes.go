@@ -6621,6 +6621,2606 @@ func (o EssentialsDatabaseReplicaSyncSourceArrayOutput) Index(i pulumi.IntInput)
 	}).(EssentialsDatabaseReplicaSyncSourceOutput)
 }
 
+type IrisAgentMemoryCustomMemoryType struct {
+	// What this memory type captures.
+	Description string `pulumi:"description"`
+	// Whether extraction is enabled. The service defaults to true when a prompt is supplied.
+	ExtractionEnabled *bool `pulumi:"extractionEnabled"`
+	// Prompt for extracting this memory type.
+	ExtractionPrompt *string `pulumi:"extractionPrompt"`
+	// Structured fields of this memory type. Immutable after creation.
+	Fields []IrisAgentMemoryCustomMemoryTypeField `pulumi:"fields"`
+	// Unique type name.
+	Name string `pulumi:"name"`
+}
+
+// IrisAgentMemoryCustomMemoryTypeInput is an input type that accepts IrisAgentMemoryCustomMemoryTypeArgs and IrisAgentMemoryCustomMemoryTypeOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryCustomMemoryTypeInput` via:
+//
+//	IrisAgentMemoryCustomMemoryTypeArgs{...}
+type IrisAgentMemoryCustomMemoryTypeInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryCustomMemoryTypeOutput() IrisAgentMemoryCustomMemoryTypeOutput
+	ToIrisAgentMemoryCustomMemoryTypeOutputWithContext(context.Context) IrisAgentMemoryCustomMemoryTypeOutput
+}
+
+type IrisAgentMemoryCustomMemoryTypeArgs struct {
+	// What this memory type captures.
+	Description pulumi.StringInput `pulumi:"description"`
+	// Whether extraction is enabled. The service defaults to true when a prompt is supplied.
+	ExtractionEnabled pulumi.BoolPtrInput `pulumi:"extractionEnabled"`
+	// Prompt for extracting this memory type.
+	ExtractionPrompt pulumi.StringPtrInput `pulumi:"extractionPrompt"`
+	// Structured fields of this memory type. Immutable after creation.
+	Fields IrisAgentMemoryCustomMemoryTypeFieldArrayInput `pulumi:"fields"`
+	// Unique type name.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (IrisAgentMemoryCustomMemoryTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryCustomMemoryType)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryCustomMemoryTypeArgs) ToIrisAgentMemoryCustomMemoryTypeOutput() IrisAgentMemoryCustomMemoryTypeOutput {
+	return i.ToIrisAgentMemoryCustomMemoryTypeOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryCustomMemoryTypeArgs) ToIrisAgentMemoryCustomMemoryTypeOutputWithContext(ctx context.Context) IrisAgentMemoryCustomMemoryTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryCustomMemoryTypeOutput)
+}
+
+// IrisAgentMemoryCustomMemoryTypeArrayInput is an input type that accepts IrisAgentMemoryCustomMemoryTypeArray and IrisAgentMemoryCustomMemoryTypeArrayOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryCustomMemoryTypeArrayInput` via:
+//
+//	IrisAgentMemoryCustomMemoryTypeArray{ IrisAgentMemoryCustomMemoryTypeArgs{...} }
+type IrisAgentMemoryCustomMemoryTypeArrayInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryCustomMemoryTypeArrayOutput() IrisAgentMemoryCustomMemoryTypeArrayOutput
+	ToIrisAgentMemoryCustomMemoryTypeArrayOutputWithContext(context.Context) IrisAgentMemoryCustomMemoryTypeArrayOutput
+}
+
+type IrisAgentMemoryCustomMemoryTypeArray []IrisAgentMemoryCustomMemoryTypeInput
+
+func (IrisAgentMemoryCustomMemoryTypeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IrisAgentMemoryCustomMemoryType)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryCustomMemoryTypeArray) ToIrisAgentMemoryCustomMemoryTypeArrayOutput() IrisAgentMemoryCustomMemoryTypeArrayOutput {
+	return i.ToIrisAgentMemoryCustomMemoryTypeArrayOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryCustomMemoryTypeArray) ToIrisAgentMemoryCustomMemoryTypeArrayOutputWithContext(ctx context.Context) IrisAgentMemoryCustomMemoryTypeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryCustomMemoryTypeArrayOutput)
+}
+
+type IrisAgentMemoryCustomMemoryTypeOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryCustomMemoryTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryCustomMemoryType)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryCustomMemoryTypeOutput) ToIrisAgentMemoryCustomMemoryTypeOutput() IrisAgentMemoryCustomMemoryTypeOutput {
+	return o
+}
+
+func (o IrisAgentMemoryCustomMemoryTypeOutput) ToIrisAgentMemoryCustomMemoryTypeOutputWithContext(ctx context.Context) IrisAgentMemoryCustomMemoryTypeOutput {
+	return o
+}
+
+// What this memory type captures.
+func (o IrisAgentMemoryCustomMemoryTypeOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v IrisAgentMemoryCustomMemoryType) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// Whether extraction is enabled. The service defaults to true when a prompt is supplied.
+func (o IrisAgentMemoryCustomMemoryTypeOutput) ExtractionEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryCustomMemoryType) *bool { return v.ExtractionEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Prompt for extracting this memory type.
+func (o IrisAgentMemoryCustomMemoryTypeOutput) ExtractionPrompt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryCustomMemoryType) *string { return v.ExtractionPrompt }).(pulumi.StringPtrOutput)
+}
+
+// Structured fields of this memory type. Immutable after creation.
+func (o IrisAgentMemoryCustomMemoryTypeOutput) Fields() IrisAgentMemoryCustomMemoryTypeFieldArrayOutput {
+	return o.ApplyT(func(v IrisAgentMemoryCustomMemoryType) []IrisAgentMemoryCustomMemoryTypeField { return v.Fields }).(IrisAgentMemoryCustomMemoryTypeFieldArrayOutput)
+}
+
+// Unique type name.
+func (o IrisAgentMemoryCustomMemoryTypeOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v IrisAgentMemoryCustomMemoryType) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type IrisAgentMemoryCustomMemoryTypeArrayOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryCustomMemoryTypeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IrisAgentMemoryCustomMemoryType)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryCustomMemoryTypeArrayOutput) ToIrisAgentMemoryCustomMemoryTypeArrayOutput() IrisAgentMemoryCustomMemoryTypeArrayOutput {
+	return o
+}
+
+func (o IrisAgentMemoryCustomMemoryTypeArrayOutput) ToIrisAgentMemoryCustomMemoryTypeArrayOutputWithContext(ctx context.Context) IrisAgentMemoryCustomMemoryTypeArrayOutput {
+	return o
+}
+
+func (o IrisAgentMemoryCustomMemoryTypeArrayOutput) Index(i pulumi.IntInput) IrisAgentMemoryCustomMemoryTypeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) IrisAgentMemoryCustomMemoryType {
+		return vs[0].([]IrisAgentMemoryCustomMemoryType)[vs[1].(int)]
+	}).(IrisAgentMemoryCustomMemoryTypeOutput)
+}
+
+type IrisAgentMemoryCustomMemoryTypeField struct {
+	// Description of the field.
+	Description string `pulumi:"description"`
+	// Field name.
+	Name string `pulumi:"name"`
+	// Value type.
+	Type string `pulumi:"type"`
+}
+
+// IrisAgentMemoryCustomMemoryTypeFieldInput is an input type that accepts IrisAgentMemoryCustomMemoryTypeFieldArgs and IrisAgentMemoryCustomMemoryTypeFieldOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryCustomMemoryTypeFieldInput` via:
+//
+//	IrisAgentMemoryCustomMemoryTypeFieldArgs{...}
+type IrisAgentMemoryCustomMemoryTypeFieldInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryCustomMemoryTypeFieldOutput() IrisAgentMemoryCustomMemoryTypeFieldOutput
+	ToIrisAgentMemoryCustomMemoryTypeFieldOutputWithContext(context.Context) IrisAgentMemoryCustomMemoryTypeFieldOutput
+}
+
+type IrisAgentMemoryCustomMemoryTypeFieldArgs struct {
+	// Description of the field.
+	Description pulumi.StringInput `pulumi:"description"`
+	// Field name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Value type.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (IrisAgentMemoryCustomMemoryTypeFieldArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryCustomMemoryTypeField)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryCustomMemoryTypeFieldArgs) ToIrisAgentMemoryCustomMemoryTypeFieldOutput() IrisAgentMemoryCustomMemoryTypeFieldOutput {
+	return i.ToIrisAgentMemoryCustomMemoryTypeFieldOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryCustomMemoryTypeFieldArgs) ToIrisAgentMemoryCustomMemoryTypeFieldOutputWithContext(ctx context.Context) IrisAgentMemoryCustomMemoryTypeFieldOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryCustomMemoryTypeFieldOutput)
+}
+
+// IrisAgentMemoryCustomMemoryTypeFieldArrayInput is an input type that accepts IrisAgentMemoryCustomMemoryTypeFieldArray and IrisAgentMemoryCustomMemoryTypeFieldArrayOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryCustomMemoryTypeFieldArrayInput` via:
+//
+//	IrisAgentMemoryCustomMemoryTypeFieldArray{ IrisAgentMemoryCustomMemoryTypeFieldArgs{...} }
+type IrisAgentMemoryCustomMemoryTypeFieldArrayInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryCustomMemoryTypeFieldArrayOutput() IrisAgentMemoryCustomMemoryTypeFieldArrayOutput
+	ToIrisAgentMemoryCustomMemoryTypeFieldArrayOutputWithContext(context.Context) IrisAgentMemoryCustomMemoryTypeFieldArrayOutput
+}
+
+type IrisAgentMemoryCustomMemoryTypeFieldArray []IrisAgentMemoryCustomMemoryTypeFieldInput
+
+func (IrisAgentMemoryCustomMemoryTypeFieldArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IrisAgentMemoryCustomMemoryTypeField)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryCustomMemoryTypeFieldArray) ToIrisAgentMemoryCustomMemoryTypeFieldArrayOutput() IrisAgentMemoryCustomMemoryTypeFieldArrayOutput {
+	return i.ToIrisAgentMemoryCustomMemoryTypeFieldArrayOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryCustomMemoryTypeFieldArray) ToIrisAgentMemoryCustomMemoryTypeFieldArrayOutputWithContext(ctx context.Context) IrisAgentMemoryCustomMemoryTypeFieldArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryCustomMemoryTypeFieldArrayOutput)
+}
+
+type IrisAgentMemoryCustomMemoryTypeFieldOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryCustomMemoryTypeFieldOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryCustomMemoryTypeField)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryCustomMemoryTypeFieldOutput) ToIrisAgentMemoryCustomMemoryTypeFieldOutput() IrisAgentMemoryCustomMemoryTypeFieldOutput {
+	return o
+}
+
+func (o IrisAgentMemoryCustomMemoryTypeFieldOutput) ToIrisAgentMemoryCustomMemoryTypeFieldOutputWithContext(ctx context.Context) IrisAgentMemoryCustomMemoryTypeFieldOutput {
+	return o
+}
+
+// Description of the field.
+func (o IrisAgentMemoryCustomMemoryTypeFieldOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v IrisAgentMemoryCustomMemoryTypeField) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// Field name.
+func (o IrisAgentMemoryCustomMemoryTypeFieldOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v IrisAgentMemoryCustomMemoryTypeField) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Value type.
+func (o IrisAgentMemoryCustomMemoryTypeFieldOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v IrisAgentMemoryCustomMemoryTypeField) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type IrisAgentMemoryCustomMemoryTypeFieldArrayOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryCustomMemoryTypeFieldArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IrisAgentMemoryCustomMemoryTypeField)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryCustomMemoryTypeFieldArrayOutput) ToIrisAgentMemoryCustomMemoryTypeFieldArrayOutput() IrisAgentMemoryCustomMemoryTypeFieldArrayOutput {
+	return o
+}
+
+func (o IrisAgentMemoryCustomMemoryTypeFieldArrayOutput) ToIrisAgentMemoryCustomMemoryTypeFieldArrayOutputWithContext(ctx context.Context) IrisAgentMemoryCustomMemoryTypeFieldArrayOutput {
+	return o
+}
+
+func (o IrisAgentMemoryCustomMemoryTypeFieldArrayOutput) Index(i pulumi.IntInput) IrisAgentMemoryCustomMemoryTypeFieldOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) IrisAgentMemoryCustomMemoryTypeField {
+		return vs[0].([]IrisAgentMemoryCustomMemoryTypeField)[vs[1].(int)]
+	}).(IrisAgentMemoryCustomMemoryTypeFieldOutput)
+}
+
+type IrisAgentMemoryEndpoint struct {
+	Accessible bool     `pulumi:"accessible"`
+	EgressIps  []string `pulumi:"egressIps"`
+	Provider   string   `pulumi:"provider"`
+	Region     string   `pulumi:"region"`
+	Url        string   `pulumi:"url"`
+}
+
+// IrisAgentMemoryEndpointInput is an input type that accepts IrisAgentMemoryEndpointArgs and IrisAgentMemoryEndpointOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryEndpointInput` via:
+//
+//	IrisAgentMemoryEndpointArgs{...}
+type IrisAgentMemoryEndpointInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryEndpointOutput() IrisAgentMemoryEndpointOutput
+	ToIrisAgentMemoryEndpointOutputWithContext(context.Context) IrisAgentMemoryEndpointOutput
+}
+
+type IrisAgentMemoryEndpointArgs struct {
+	Accessible pulumi.BoolInput        `pulumi:"accessible"`
+	EgressIps  pulumi.StringArrayInput `pulumi:"egressIps"`
+	Provider   pulumi.StringInput      `pulumi:"provider"`
+	Region     pulumi.StringInput      `pulumi:"region"`
+	Url        pulumi.StringInput      `pulumi:"url"`
+}
+
+func (IrisAgentMemoryEndpointArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryEndpoint)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryEndpointArgs) ToIrisAgentMemoryEndpointOutput() IrisAgentMemoryEndpointOutput {
+	return i.ToIrisAgentMemoryEndpointOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryEndpointArgs) ToIrisAgentMemoryEndpointOutputWithContext(ctx context.Context) IrisAgentMemoryEndpointOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryEndpointOutput)
+}
+
+// IrisAgentMemoryEndpointArrayInput is an input type that accepts IrisAgentMemoryEndpointArray and IrisAgentMemoryEndpointArrayOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryEndpointArrayInput` via:
+//
+//	IrisAgentMemoryEndpointArray{ IrisAgentMemoryEndpointArgs{...} }
+type IrisAgentMemoryEndpointArrayInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryEndpointArrayOutput() IrisAgentMemoryEndpointArrayOutput
+	ToIrisAgentMemoryEndpointArrayOutputWithContext(context.Context) IrisAgentMemoryEndpointArrayOutput
+}
+
+type IrisAgentMemoryEndpointArray []IrisAgentMemoryEndpointInput
+
+func (IrisAgentMemoryEndpointArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IrisAgentMemoryEndpoint)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryEndpointArray) ToIrisAgentMemoryEndpointArrayOutput() IrisAgentMemoryEndpointArrayOutput {
+	return i.ToIrisAgentMemoryEndpointArrayOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryEndpointArray) ToIrisAgentMemoryEndpointArrayOutputWithContext(ctx context.Context) IrisAgentMemoryEndpointArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryEndpointArrayOutput)
+}
+
+type IrisAgentMemoryEndpointOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryEndpointOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryEndpoint)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryEndpointOutput) ToIrisAgentMemoryEndpointOutput() IrisAgentMemoryEndpointOutput {
+	return o
+}
+
+func (o IrisAgentMemoryEndpointOutput) ToIrisAgentMemoryEndpointOutputWithContext(ctx context.Context) IrisAgentMemoryEndpointOutput {
+	return o
+}
+
+func (o IrisAgentMemoryEndpointOutput) Accessible() pulumi.BoolOutput {
+	return o.ApplyT(func(v IrisAgentMemoryEndpoint) bool { return v.Accessible }).(pulumi.BoolOutput)
+}
+
+func (o IrisAgentMemoryEndpointOutput) EgressIps() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v IrisAgentMemoryEndpoint) []string { return v.EgressIps }).(pulumi.StringArrayOutput)
+}
+
+func (o IrisAgentMemoryEndpointOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v IrisAgentMemoryEndpoint) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+func (o IrisAgentMemoryEndpointOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v IrisAgentMemoryEndpoint) string { return v.Region }).(pulumi.StringOutput)
+}
+
+func (o IrisAgentMemoryEndpointOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v IrisAgentMemoryEndpoint) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type IrisAgentMemoryEndpointArrayOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryEndpointArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IrisAgentMemoryEndpoint)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryEndpointArrayOutput) ToIrisAgentMemoryEndpointArrayOutput() IrisAgentMemoryEndpointArrayOutput {
+	return o
+}
+
+func (o IrisAgentMemoryEndpointArrayOutput) ToIrisAgentMemoryEndpointArrayOutputWithContext(ctx context.Context) IrisAgentMemoryEndpointArrayOutput {
+	return o
+}
+
+func (o IrisAgentMemoryEndpointArrayOutput) Index(i pulumi.IntInput) IrisAgentMemoryEndpointOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) IrisAgentMemoryEndpoint {
+		return vs[0].([]IrisAgentMemoryEndpoint)[vs[1].(int)]
+	}).(IrisAgentMemoryEndpointOutput)
+}
+
+type IrisAgentMemoryExclusions struct {
+	// The built-in detector group.
+	BuiltInDetectors *IrisAgentMemoryExclusionsBuiltInDetectors `pulumi:"builtInDetectors"`
+	// The custom detector group.
+	CustomDetectors *IrisAgentMemoryExclusionsCustomDetectors `pulumi:"customDetectors"`
+	// Enable sensitive-data exclusions.
+	Enabled *bool `pulumi:"enabled"`
+	// Semantic sensitive-data exclusions.
+	Semantic *IrisAgentMemoryExclusionsSemantic `pulumi:"semantic"`
+}
+
+// IrisAgentMemoryExclusionsInput is an input type that accepts IrisAgentMemoryExclusionsArgs and IrisAgentMemoryExclusionsOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryExclusionsInput` via:
+//
+//	IrisAgentMemoryExclusionsArgs{...}
+type IrisAgentMemoryExclusionsInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryExclusionsOutput() IrisAgentMemoryExclusionsOutput
+	ToIrisAgentMemoryExclusionsOutputWithContext(context.Context) IrisAgentMemoryExclusionsOutput
+}
+
+type IrisAgentMemoryExclusionsArgs struct {
+	// The built-in detector group.
+	BuiltInDetectors IrisAgentMemoryExclusionsBuiltInDetectorsPtrInput `pulumi:"builtInDetectors"`
+	// The custom detector group.
+	CustomDetectors IrisAgentMemoryExclusionsCustomDetectorsPtrInput `pulumi:"customDetectors"`
+	// Enable sensitive-data exclusions.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Semantic sensitive-data exclusions.
+	Semantic IrisAgentMemoryExclusionsSemanticPtrInput `pulumi:"semantic"`
+}
+
+func (IrisAgentMemoryExclusionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryExclusions)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryExclusionsArgs) ToIrisAgentMemoryExclusionsOutput() IrisAgentMemoryExclusionsOutput {
+	return i.ToIrisAgentMemoryExclusionsOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryExclusionsArgs) ToIrisAgentMemoryExclusionsOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryExclusionsOutput)
+}
+
+func (i IrisAgentMemoryExclusionsArgs) ToIrisAgentMemoryExclusionsPtrOutput() IrisAgentMemoryExclusionsPtrOutput {
+	return i.ToIrisAgentMemoryExclusionsPtrOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryExclusionsArgs) ToIrisAgentMemoryExclusionsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryExclusionsOutput).ToIrisAgentMemoryExclusionsPtrOutputWithContext(ctx)
+}
+
+// IrisAgentMemoryExclusionsPtrInput is an input type that accepts IrisAgentMemoryExclusionsArgs, IrisAgentMemoryExclusionsPtr and IrisAgentMemoryExclusionsPtrOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryExclusionsPtrInput` via:
+//
+//	        IrisAgentMemoryExclusionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IrisAgentMemoryExclusionsPtrInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryExclusionsPtrOutput() IrisAgentMemoryExclusionsPtrOutput
+	ToIrisAgentMemoryExclusionsPtrOutputWithContext(context.Context) IrisAgentMemoryExclusionsPtrOutput
+}
+
+type irisAgentMemoryExclusionsPtrType IrisAgentMemoryExclusionsArgs
+
+func IrisAgentMemoryExclusionsPtr(v *IrisAgentMemoryExclusionsArgs) IrisAgentMemoryExclusionsPtrInput {
+	return (*irisAgentMemoryExclusionsPtrType)(v)
+}
+
+func (*irisAgentMemoryExclusionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisAgentMemoryExclusions)(nil)).Elem()
+}
+
+func (i *irisAgentMemoryExclusionsPtrType) ToIrisAgentMemoryExclusionsPtrOutput() IrisAgentMemoryExclusionsPtrOutput {
+	return i.ToIrisAgentMemoryExclusionsPtrOutputWithContext(context.Background())
+}
+
+func (i *irisAgentMemoryExclusionsPtrType) ToIrisAgentMemoryExclusionsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryExclusionsPtrOutput)
+}
+
+type IrisAgentMemoryExclusionsOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryExclusionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryExclusions)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryExclusionsOutput) ToIrisAgentMemoryExclusionsOutput() IrisAgentMemoryExclusionsOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsOutput) ToIrisAgentMemoryExclusionsOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsOutput) ToIrisAgentMemoryExclusionsPtrOutput() IrisAgentMemoryExclusionsPtrOutput {
+	return o.ToIrisAgentMemoryExclusionsPtrOutputWithContext(context.Background())
+}
+
+func (o IrisAgentMemoryExclusionsOutput) ToIrisAgentMemoryExclusionsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IrisAgentMemoryExclusions) *IrisAgentMemoryExclusions {
+		return &v
+	}).(IrisAgentMemoryExclusionsPtrOutput)
+}
+
+// The built-in detector group.
+func (o IrisAgentMemoryExclusionsOutput) BuiltInDetectors() IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryExclusions) *IrisAgentMemoryExclusionsBuiltInDetectors {
+		return v.BuiltInDetectors
+	}).(IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput)
+}
+
+// The custom detector group.
+func (o IrisAgentMemoryExclusionsOutput) CustomDetectors() IrisAgentMemoryExclusionsCustomDetectorsPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryExclusions) *IrisAgentMemoryExclusionsCustomDetectors { return v.CustomDetectors }).(IrisAgentMemoryExclusionsCustomDetectorsPtrOutput)
+}
+
+// Enable sensitive-data exclusions.
+func (o IrisAgentMemoryExclusionsOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryExclusions) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// Semantic sensitive-data exclusions.
+func (o IrisAgentMemoryExclusionsOutput) Semantic() IrisAgentMemoryExclusionsSemanticPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryExclusions) *IrisAgentMemoryExclusionsSemantic { return v.Semantic }).(IrisAgentMemoryExclusionsSemanticPtrOutput)
+}
+
+type IrisAgentMemoryExclusionsPtrOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryExclusionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisAgentMemoryExclusions)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryExclusionsPtrOutput) ToIrisAgentMemoryExclusionsPtrOutput() IrisAgentMemoryExclusionsPtrOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsPtrOutput) ToIrisAgentMemoryExclusionsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsPtrOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsPtrOutput) Elem() IrisAgentMemoryExclusionsOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryExclusions) IrisAgentMemoryExclusions {
+		if v != nil {
+			return *v
+		}
+		var ret IrisAgentMemoryExclusions
+		return ret
+	}).(IrisAgentMemoryExclusionsOutput)
+}
+
+// The built-in detector group.
+func (o IrisAgentMemoryExclusionsPtrOutput) BuiltInDetectors() IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryExclusions) *IrisAgentMemoryExclusionsBuiltInDetectors {
+		if v == nil {
+			return nil
+		}
+		return v.BuiltInDetectors
+	}).(IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput)
+}
+
+// The custom detector group.
+func (o IrisAgentMemoryExclusionsPtrOutput) CustomDetectors() IrisAgentMemoryExclusionsCustomDetectorsPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryExclusions) *IrisAgentMemoryExclusionsCustomDetectors {
+		if v == nil {
+			return nil
+		}
+		return v.CustomDetectors
+	}).(IrisAgentMemoryExclusionsCustomDetectorsPtrOutput)
+}
+
+// Enable sensitive-data exclusions.
+func (o IrisAgentMemoryExclusionsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryExclusions) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Semantic sensitive-data exclusions.
+func (o IrisAgentMemoryExclusionsPtrOutput) Semantic() IrisAgentMemoryExclusionsSemanticPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryExclusions) *IrisAgentMemoryExclusionsSemantic {
+		if v == nil {
+			return nil
+		}
+		return v.Semantic
+	}).(IrisAgentMemoryExclusionsSemanticPtrOutput)
+}
+
+type IrisAgentMemoryExclusionsBuiltInDetectors struct {
+	// Selected built-in sensitive-data detectors. Leave it out to keep the current selection. An empty list clears it.
+	Detectors []IrisAgentMemoryExclusionsBuiltInDetectorsDetector `pulumi:"detectors"`
+	// Enable the built-in detector group.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// IrisAgentMemoryExclusionsBuiltInDetectorsInput is an input type that accepts IrisAgentMemoryExclusionsBuiltInDetectorsArgs and IrisAgentMemoryExclusionsBuiltInDetectorsOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryExclusionsBuiltInDetectorsInput` via:
+//
+//	IrisAgentMemoryExclusionsBuiltInDetectorsArgs{...}
+type IrisAgentMemoryExclusionsBuiltInDetectorsInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryExclusionsBuiltInDetectorsOutput() IrisAgentMemoryExclusionsBuiltInDetectorsOutput
+	ToIrisAgentMemoryExclusionsBuiltInDetectorsOutputWithContext(context.Context) IrisAgentMemoryExclusionsBuiltInDetectorsOutput
+}
+
+type IrisAgentMemoryExclusionsBuiltInDetectorsArgs struct {
+	// Selected built-in sensitive-data detectors. Leave it out to keep the current selection. An empty list clears it.
+	Detectors IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayInput `pulumi:"detectors"`
+	// Enable the built-in detector group.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (IrisAgentMemoryExclusionsBuiltInDetectorsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryExclusionsBuiltInDetectors)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryExclusionsBuiltInDetectorsArgs) ToIrisAgentMemoryExclusionsBuiltInDetectorsOutput() IrisAgentMemoryExclusionsBuiltInDetectorsOutput {
+	return i.ToIrisAgentMemoryExclusionsBuiltInDetectorsOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryExclusionsBuiltInDetectorsArgs) ToIrisAgentMemoryExclusionsBuiltInDetectorsOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsBuiltInDetectorsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryExclusionsBuiltInDetectorsOutput)
+}
+
+func (i IrisAgentMemoryExclusionsBuiltInDetectorsArgs) ToIrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput() IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput {
+	return i.ToIrisAgentMemoryExclusionsBuiltInDetectorsPtrOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryExclusionsBuiltInDetectorsArgs) ToIrisAgentMemoryExclusionsBuiltInDetectorsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryExclusionsBuiltInDetectorsOutput).ToIrisAgentMemoryExclusionsBuiltInDetectorsPtrOutputWithContext(ctx)
+}
+
+// IrisAgentMemoryExclusionsBuiltInDetectorsPtrInput is an input type that accepts IrisAgentMemoryExclusionsBuiltInDetectorsArgs, IrisAgentMemoryExclusionsBuiltInDetectorsPtr and IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryExclusionsBuiltInDetectorsPtrInput` via:
+//
+//	        IrisAgentMemoryExclusionsBuiltInDetectorsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IrisAgentMemoryExclusionsBuiltInDetectorsPtrInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput() IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput
+	ToIrisAgentMemoryExclusionsBuiltInDetectorsPtrOutputWithContext(context.Context) IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput
+}
+
+type irisAgentMemoryExclusionsBuiltInDetectorsPtrType IrisAgentMemoryExclusionsBuiltInDetectorsArgs
+
+func IrisAgentMemoryExclusionsBuiltInDetectorsPtr(v *IrisAgentMemoryExclusionsBuiltInDetectorsArgs) IrisAgentMemoryExclusionsBuiltInDetectorsPtrInput {
+	return (*irisAgentMemoryExclusionsBuiltInDetectorsPtrType)(v)
+}
+
+func (*irisAgentMemoryExclusionsBuiltInDetectorsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisAgentMemoryExclusionsBuiltInDetectors)(nil)).Elem()
+}
+
+func (i *irisAgentMemoryExclusionsBuiltInDetectorsPtrType) ToIrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput() IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput {
+	return i.ToIrisAgentMemoryExclusionsBuiltInDetectorsPtrOutputWithContext(context.Background())
+}
+
+func (i *irisAgentMemoryExclusionsBuiltInDetectorsPtrType) ToIrisAgentMemoryExclusionsBuiltInDetectorsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput)
+}
+
+type IrisAgentMemoryExclusionsBuiltInDetectorsOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryExclusionsBuiltInDetectorsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryExclusionsBuiltInDetectors)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsOutput) ToIrisAgentMemoryExclusionsBuiltInDetectorsOutput() IrisAgentMemoryExclusionsBuiltInDetectorsOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsOutput) ToIrisAgentMemoryExclusionsBuiltInDetectorsOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsBuiltInDetectorsOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsOutput) ToIrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput() IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput {
+	return o.ToIrisAgentMemoryExclusionsBuiltInDetectorsPtrOutputWithContext(context.Background())
+}
+
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsOutput) ToIrisAgentMemoryExclusionsBuiltInDetectorsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IrisAgentMemoryExclusionsBuiltInDetectors) *IrisAgentMemoryExclusionsBuiltInDetectors {
+		return &v
+	}).(IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput)
+}
+
+// Selected built-in sensitive-data detectors. Leave it out to keep the current selection. An empty list clears it.
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsOutput) Detectors() IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput {
+	return o.ApplyT(func(v IrisAgentMemoryExclusionsBuiltInDetectors) []IrisAgentMemoryExclusionsBuiltInDetectorsDetector {
+		return v.Detectors
+	}).(IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput)
+}
+
+// Enable the built-in detector group.
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryExclusionsBuiltInDetectors) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisAgentMemoryExclusionsBuiltInDetectors)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput) ToIrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput() IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput) ToIrisAgentMemoryExclusionsBuiltInDetectorsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput) Elem() IrisAgentMemoryExclusionsBuiltInDetectorsOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryExclusionsBuiltInDetectors) IrisAgentMemoryExclusionsBuiltInDetectors {
+		if v != nil {
+			return *v
+		}
+		var ret IrisAgentMemoryExclusionsBuiltInDetectors
+		return ret
+	}).(IrisAgentMemoryExclusionsBuiltInDetectorsOutput)
+}
+
+// Selected built-in sensitive-data detectors. Leave it out to keep the current selection. An empty list clears it.
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput) Detectors() IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryExclusionsBuiltInDetectors) []IrisAgentMemoryExclusionsBuiltInDetectorsDetector {
+		if v == nil {
+			return nil
+		}
+		return v.Detectors
+	}).(IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput)
+}
+
+// Enable the built-in detector group.
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryExclusionsBuiltInDetectors) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+type IrisAgentMemoryExclusionsBuiltInDetectorsDetector struct {
+	// Action on a match. Defaults to REDACT.
+	Action *string `pulumi:"action"`
+	// Whether this detector is active.
+	Enabled bool `pulumi:"enabled"`
+	// Built-in detector ID.
+	Id string `pulumi:"id"`
+}
+
+// IrisAgentMemoryExclusionsBuiltInDetectorsDetectorInput is an input type that accepts IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArgs and IrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryExclusionsBuiltInDetectorsDetectorInput` via:
+//
+//	IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArgs{...}
+type IrisAgentMemoryExclusionsBuiltInDetectorsDetectorInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput() IrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput
+	ToIrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutputWithContext(context.Context) IrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput
+}
+
+type IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArgs struct {
+	// Action on a match. Defaults to REDACT.
+	Action pulumi.StringPtrInput `pulumi:"action"`
+	// Whether this detector is active.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Built-in detector ID.
+	Id pulumi.StringInput `pulumi:"id"`
+}
+
+func (IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryExclusionsBuiltInDetectorsDetector)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArgs) ToIrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput() IrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput {
+	return i.ToIrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArgs) ToIrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput)
+}
+
+// IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayInput is an input type that accepts IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArray and IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayInput` via:
+//
+//	IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArray{ IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArgs{...} }
+type IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput() IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput
+	ToIrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutputWithContext(context.Context) IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput
+}
+
+type IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArray []IrisAgentMemoryExclusionsBuiltInDetectorsDetectorInput
+
+func (IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IrisAgentMemoryExclusionsBuiltInDetectorsDetector)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArray) ToIrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput() IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput {
+	return i.ToIrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArray) ToIrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput)
+}
+
+type IrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryExclusionsBuiltInDetectorsDetector)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput) ToIrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput() IrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput) ToIrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput {
+	return o
+}
+
+// Action on a match. Defaults to REDACT.
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput) Action() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryExclusionsBuiltInDetectorsDetector) *string { return v.Action }).(pulumi.StringPtrOutput)
+}
+
+// Whether this detector is active.
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v IrisAgentMemoryExclusionsBuiltInDetectorsDetector) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Built-in detector ID.
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v IrisAgentMemoryExclusionsBuiltInDetectorsDetector) string { return v.Id }).(pulumi.StringOutput)
+}
+
+type IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IrisAgentMemoryExclusionsBuiltInDetectorsDetector)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput) ToIrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput() IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput) ToIrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput) Index(i pulumi.IntInput) IrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) IrisAgentMemoryExclusionsBuiltInDetectorsDetector {
+		return vs[0].([]IrisAgentMemoryExclusionsBuiltInDetectorsDetector)[vs[1].(int)]
+	}).(IrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput)
+}
+
+type IrisAgentMemoryExclusionsCustomDetectors struct {
+	// Custom regular-expression sensitive-data detectors. Leave it out to keep the current selection. An empty list clears it.
+	Detectors []IrisAgentMemoryExclusionsCustomDetectorsDetector `pulumi:"detectors"`
+	// Enable the custom detector group.
+	Enabled *bool `pulumi:"enabled"`
+}
+
+// IrisAgentMemoryExclusionsCustomDetectorsInput is an input type that accepts IrisAgentMemoryExclusionsCustomDetectorsArgs and IrisAgentMemoryExclusionsCustomDetectorsOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryExclusionsCustomDetectorsInput` via:
+//
+//	IrisAgentMemoryExclusionsCustomDetectorsArgs{...}
+type IrisAgentMemoryExclusionsCustomDetectorsInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryExclusionsCustomDetectorsOutput() IrisAgentMemoryExclusionsCustomDetectorsOutput
+	ToIrisAgentMemoryExclusionsCustomDetectorsOutputWithContext(context.Context) IrisAgentMemoryExclusionsCustomDetectorsOutput
+}
+
+type IrisAgentMemoryExclusionsCustomDetectorsArgs struct {
+	// Custom regular-expression sensitive-data detectors. Leave it out to keep the current selection. An empty list clears it.
+	Detectors IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayInput `pulumi:"detectors"`
+	// Enable the custom detector group.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+}
+
+func (IrisAgentMemoryExclusionsCustomDetectorsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryExclusionsCustomDetectors)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryExclusionsCustomDetectorsArgs) ToIrisAgentMemoryExclusionsCustomDetectorsOutput() IrisAgentMemoryExclusionsCustomDetectorsOutput {
+	return i.ToIrisAgentMemoryExclusionsCustomDetectorsOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryExclusionsCustomDetectorsArgs) ToIrisAgentMemoryExclusionsCustomDetectorsOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsCustomDetectorsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryExclusionsCustomDetectorsOutput)
+}
+
+func (i IrisAgentMemoryExclusionsCustomDetectorsArgs) ToIrisAgentMemoryExclusionsCustomDetectorsPtrOutput() IrisAgentMemoryExclusionsCustomDetectorsPtrOutput {
+	return i.ToIrisAgentMemoryExclusionsCustomDetectorsPtrOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryExclusionsCustomDetectorsArgs) ToIrisAgentMemoryExclusionsCustomDetectorsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsCustomDetectorsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryExclusionsCustomDetectorsOutput).ToIrisAgentMemoryExclusionsCustomDetectorsPtrOutputWithContext(ctx)
+}
+
+// IrisAgentMemoryExclusionsCustomDetectorsPtrInput is an input type that accepts IrisAgentMemoryExclusionsCustomDetectorsArgs, IrisAgentMemoryExclusionsCustomDetectorsPtr and IrisAgentMemoryExclusionsCustomDetectorsPtrOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryExclusionsCustomDetectorsPtrInput` via:
+//
+//	        IrisAgentMemoryExclusionsCustomDetectorsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IrisAgentMemoryExclusionsCustomDetectorsPtrInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryExclusionsCustomDetectorsPtrOutput() IrisAgentMemoryExclusionsCustomDetectorsPtrOutput
+	ToIrisAgentMemoryExclusionsCustomDetectorsPtrOutputWithContext(context.Context) IrisAgentMemoryExclusionsCustomDetectorsPtrOutput
+}
+
+type irisAgentMemoryExclusionsCustomDetectorsPtrType IrisAgentMemoryExclusionsCustomDetectorsArgs
+
+func IrisAgentMemoryExclusionsCustomDetectorsPtr(v *IrisAgentMemoryExclusionsCustomDetectorsArgs) IrisAgentMemoryExclusionsCustomDetectorsPtrInput {
+	return (*irisAgentMemoryExclusionsCustomDetectorsPtrType)(v)
+}
+
+func (*irisAgentMemoryExclusionsCustomDetectorsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisAgentMemoryExclusionsCustomDetectors)(nil)).Elem()
+}
+
+func (i *irisAgentMemoryExclusionsCustomDetectorsPtrType) ToIrisAgentMemoryExclusionsCustomDetectorsPtrOutput() IrisAgentMemoryExclusionsCustomDetectorsPtrOutput {
+	return i.ToIrisAgentMemoryExclusionsCustomDetectorsPtrOutputWithContext(context.Background())
+}
+
+func (i *irisAgentMemoryExclusionsCustomDetectorsPtrType) ToIrisAgentMemoryExclusionsCustomDetectorsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsCustomDetectorsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryExclusionsCustomDetectorsPtrOutput)
+}
+
+type IrisAgentMemoryExclusionsCustomDetectorsOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryExclusionsCustomDetectorsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryExclusionsCustomDetectors)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryExclusionsCustomDetectorsOutput) ToIrisAgentMemoryExclusionsCustomDetectorsOutput() IrisAgentMemoryExclusionsCustomDetectorsOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsCustomDetectorsOutput) ToIrisAgentMemoryExclusionsCustomDetectorsOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsCustomDetectorsOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsCustomDetectorsOutput) ToIrisAgentMemoryExclusionsCustomDetectorsPtrOutput() IrisAgentMemoryExclusionsCustomDetectorsPtrOutput {
+	return o.ToIrisAgentMemoryExclusionsCustomDetectorsPtrOutputWithContext(context.Background())
+}
+
+func (o IrisAgentMemoryExclusionsCustomDetectorsOutput) ToIrisAgentMemoryExclusionsCustomDetectorsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsCustomDetectorsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IrisAgentMemoryExclusionsCustomDetectors) *IrisAgentMemoryExclusionsCustomDetectors {
+		return &v
+	}).(IrisAgentMemoryExclusionsCustomDetectorsPtrOutput)
+}
+
+// Custom regular-expression sensitive-data detectors. Leave it out to keep the current selection. An empty list clears it.
+func (o IrisAgentMemoryExclusionsCustomDetectorsOutput) Detectors() IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput {
+	return o.ApplyT(func(v IrisAgentMemoryExclusionsCustomDetectors) []IrisAgentMemoryExclusionsCustomDetectorsDetector {
+		return v.Detectors
+	}).(IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput)
+}
+
+// Enable the custom detector group.
+func (o IrisAgentMemoryExclusionsCustomDetectorsOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryExclusionsCustomDetectors) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+type IrisAgentMemoryExclusionsCustomDetectorsPtrOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryExclusionsCustomDetectorsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisAgentMemoryExclusionsCustomDetectors)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryExclusionsCustomDetectorsPtrOutput) ToIrisAgentMemoryExclusionsCustomDetectorsPtrOutput() IrisAgentMemoryExclusionsCustomDetectorsPtrOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsCustomDetectorsPtrOutput) ToIrisAgentMemoryExclusionsCustomDetectorsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsCustomDetectorsPtrOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsCustomDetectorsPtrOutput) Elem() IrisAgentMemoryExclusionsCustomDetectorsOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryExclusionsCustomDetectors) IrisAgentMemoryExclusionsCustomDetectors {
+		if v != nil {
+			return *v
+		}
+		var ret IrisAgentMemoryExclusionsCustomDetectors
+		return ret
+	}).(IrisAgentMemoryExclusionsCustomDetectorsOutput)
+}
+
+// Custom regular-expression sensitive-data detectors. Leave it out to keep the current selection. An empty list clears it.
+func (o IrisAgentMemoryExclusionsCustomDetectorsPtrOutput) Detectors() IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryExclusionsCustomDetectors) []IrisAgentMemoryExclusionsCustomDetectorsDetector {
+		if v == nil {
+			return nil
+		}
+		return v.Detectors
+	}).(IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput)
+}
+
+// Enable the custom detector group.
+func (o IrisAgentMemoryExclusionsCustomDetectorsPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryExclusionsCustomDetectors) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+type IrisAgentMemoryExclusionsCustomDetectorsDetector struct {
+	// Action on a match. Defaults to REDACT.
+	Action *string `pulumi:"action"`
+	// Whether this detector is active.
+	Enabled bool `pulumi:"enabled"`
+	// Unique detector name.
+	Name string `pulumi:"name"`
+	// RE2 regular expression. It must not match empty text.
+	Pattern string `pulumi:"pattern"`
+}
+
+// IrisAgentMemoryExclusionsCustomDetectorsDetectorInput is an input type that accepts IrisAgentMemoryExclusionsCustomDetectorsDetectorArgs and IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryExclusionsCustomDetectorsDetectorInput` via:
+//
+//	IrisAgentMemoryExclusionsCustomDetectorsDetectorArgs{...}
+type IrisAgentMemoryExclusionsCustomDetectorsDetectorInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryExclusionsCustomDetectorsDetectorOutput() IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput
+	ToIrisAgentMemoryExclusionsCustomDetectorsDetectorOutputWithContext(context.Context) IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput
+}
+
+type IrisAgentMemoryExclusionsCustomDetectorsDetectorArgs struct {
+	// Action on a match. Defaults to REDACT.
+	Action pulumi.StringPtrInput `pulumi:"action"`
+	// Whether this detector is active.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Unique detector name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// RE2 regular expression. It must not match empty text.
+	Pattern pulumi.StringInput `pulumi:"pattern"`
+}
+
+func (IrisAgentMemoryExclusionsCustomDetectorsDetectorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryExclusionsCustomDetectorsDetector)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryExclusionsCustomDetectorsDetectorArgs) ToIrisAgentMemoryExclusionsCustomDetectorsDetectorOutput() IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput {
+	return i.ToIrisAgentMemoryExclusionsCustomDetectorsDetectorOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryExclusionsCustomDetectorsDetectorArgs) ToIrisAgentMemoryExclusionsCustomDetectorsDetectorOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput)
+}
+
+// IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayInput is an input type that accepts IrisAgentMemoryExclusionsCustomDetectorsDetectorArray and IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayInput` via:
+//
+//	IrisAgentMemoryExclusionsCustomDetectorsDetectorArray{ IrisAgentMemoryExclusionsCustomDetectorsDetectorArgs{...} }
+type IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput() IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput
+	ToIrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutputWithContext(context.Context) IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput
+}
+
+type IrisAgentMemoryExclusionsCustomDetectorsDetectorArray []IrisAgentMemoryExclusionsCustomDetectorsDetectorInput
+
+func (IrisAgentMemoryExclusionsCustomDetectorsDetectorArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IrisAgentMemoryExclusionsCustomDetectorsDetector)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryExclusionsCustomDetectorsDetectorArray) ToIrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput() IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput {
+	return i.ToIrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryExclusionsCustomDetectorsDetectorArray) ToIrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput)
+}
+
+type IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryExclusionsCustomDetectorsDetector)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput) ToIrisAgentMemoryExclusionsCustomDetectorsDetectorOutput() IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput) ToIrisAgentMemoryExclusionsCustomDetectorsDetectorOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput {
+	return o
+}
+
+// Action on a match. Defaults to REDACT.
+func (o IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput) Action() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryExclusionsCustomDetectorsDetector) *string { return v.Action }).(pulumi.StringPtrOutput)
+}
+
+// Whether this detector is active.
+func (o IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v IrisAgentMemoryExclusionsCustomDetectorsDetector) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Unique detector name.
+func (o IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v IrisAgentMemoryExclusionsCustomDetectorsDetector) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// RE2 regular expression. It must not match empty text.
+func (o IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput) Pattern() pulumi.StringOutput {
+	return o.ApplyT(func(v IrisAgentMemoryExclusionsCustomDetectorsDetector) string { return v.Pattern }).(pulumi.StringOutput)
+}
+
+type IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IrisAgentMemoryExclusionsCustomDetectorsDetector)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput) ToIrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput() IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput) ToIrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput) Index(i pulumi.IntInput) IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) IrisAgentMemoryExclusionsCustomDetectorsDetector {
+		return vs[0].([]IrisAgentMemoryExclusionsCustomDetectorsDetector)[vs[1].(int)]
+	}).(IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput)
+}
+
+type IrisAgentMemoryExclusionsSemantic struct {
+	// Enable semantic sensitive-data exclusions.
+	Enabled *bool `pulumi:"enabled"`
+	// Instructions describing what semantic exclusion should remove.
+	Prompt *string `pulumi:"prompt"`
+}
+
+// IrisAgentMemoryExclusionsSemanticInput is an input type that accepts IrisAgentMemoryExclusionsSemanticArgs and IrisAgentMemoryExclusionsSemanticOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryExclusionsSemanticInput` via:
+//
+//	IrisAgentMemoryExclusionsSemanticArgs{...}
+type IrisAgentMemoryExclusionsSemanticInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryExclusionsSemanticOutput() IrisAgentMemoryExclusionsSemanticOutput
+	ToIrisAgentMemoryExclusionsSemanticOutputWithContext(context.Context) IrisAgentMemoryExclusionsSemanticOutput
+}
+
+type IrisAgentMemoryExclusionsSemanticArgs struct {
+	// Enable semantic sensitive-data exclusions.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Instructions describing what semantic exclusion should remove.
+	Prompt pulumi.StringPtrInput `pulumi:"prompt"`
+}
+
+func (IrisAgentMemoryExclusionsSemanticArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryExclusionsSemantic)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryExclusionsSemanticArgs) ToIrisAgentMemoryExclusionsSemanticOutput() IrisAgentMemoryExclusionsSemanticOutput {
+	return i.ToIrisAgentMemoryExclusionsSemanticOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryExclusionsSemanticArgs) ToIrisAgentMemoryExclusionsSemanticOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsSemanticOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryExclusionsSemanticOutput)
+}
+
+func (i IrisAgentMemoryExclusionsSemanticArgs) ToIrisAgentMemoryExclusionsSemanticPtrOutput() IrisAgentMemoryExclusionsSemanticPtrOutput {
+	return i.ToIrisAgentMemoryExclusionsSemanticPtrOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryExclusionsSemanticArgs) ToIrisAgentMemoryExclusionsSemanticPtrOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsSemanticPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryExclusionsSemanticOutput).ToIrisAgentMemoryExclusionsSemanticPtrOutputWithContext(ctx)
+}
+
+// IrisAgentMemoryExclusionsSemanticPtrInput is an input type that accepts IrisAgentMemoryExclusionsSemanticArgs, IrisAgentMemoryExclusionsSemanticPtr and IrisAgentMemoryExclusionsSemanticPtrOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryExclusionsSemanticPtrInput` via:
+//
+//	        IrisAgentMemoryExclusionsSemanticArgs{...}
+//
+//	or:
+//
+//	        nil
+type IrisAgentMemoryExclusionsSemanticPtrInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryExclusionsSemanticPtrOutput() IrisAgentMemoryExclusionsSemanticPtrOutput
+	ToIrisAgentMemoryExclusionsSemanticPtrOutputWithContext(context.Context) IrisAgentMemoryExclusionsSemanticPtrOutput
+}
+
+type irisAgentMemoryExclusionsSemanticPtrType IrisAgentMemoryExclusionsSemanticArgs
+
+func IrisAgentMemoryExclusionsSemanticPtr(v *IrisAgentMemoryExclusionsSemanticArgs) IrisAgentMemoryExclusionsSemanticPtrInput {
+	return (*irisAgentMemoryExclusionsSemanticPtrType)(v)
+}
+
+func (*irisAgentMemoryExclusionsSemanticPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisAgentMemoryExclusionsSemantic)(nil)).Elem()
+}
+
+func (i *irisAgentMemoryExclusionsSemanticPtrType) ToIrisAgentMemoryExclusionsSemanticPtrOutput() IrisAgentMemoryExclusionsSemanticPtrOutput {
+	return i.ToIrisAgentMemoryExclusionsSemanticPtrOutputWithContext(context.Background())
+}
+
+func (i *irisAgentMemoryExclusionsSemanticPtrType) ToIrisAgentMemoryExclusionsSemanticPtrOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsSemanticPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryExclusionsSemanticPtrOutput)
+}
+
+type IrisAgentMemoryExclusionsSemanticOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryExclusionsSemanticOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryExclusionsSemantic)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryExclusionsSemanticOutput) ToIrisAgentMemoryExclusionsSemanticOutput() IrisAgentMemoryExclusionsSemanticOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsSemanticOutput) ToIrisAgentMemoryExclusionsSemanticOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsSemanticOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsSemanticOutput) ToIrisAgentMemoryExclusionsSemanticPtrOutput() IrisAgentMemoryExclusionsSemanticPtrOutput {
+	return o.ToIrisAgentMemoryExclusionsSemanticPtrOutputWithContext(context.Background())
+}
+
+func (o IrisAgentMemoryExclusionsSemanticOutput) ToIrisAgentMemoryExclusionsSemanticPtrOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsSemanticPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IrisAgentMemoryExclusionsSemantic) *IrisAgentMemoryExclusionsSemantic {
+		return &v
+	}).(IrisAgentMemoryExclusionsSemanticPtrOutput)
+}
+
+// Enable semantic sensitive-data exclusions.
+func (o IrisAgentMemoryExclusionsSemanticOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryExclusionsSemantic) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// Instructions describing what semantic exclusion should remove.
+func (o IrisAgentMemoryExclusionsSemanticOutput) Prompt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryExclusionsSemantic) *string { return v.Prompt }).(pulumi.StringPtrOutput)
+}
+
+type IrisAgentMemoryExclusionsSemanticPtrOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryExclusionsSemanticPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisAgentMemoryExclusionsSemantic)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryExclusionsSemanticPtrOutput) ToIrisAgentMemoryExclusionsSemanticPtrOutput() IrisAgentMemoryExclusionsSemanticPtrOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsSemanticPtrOutput) ToIrisAgentMemoryExclusionsSemanticPtrOutputWithContext(ctx context.Context) IrisAgentMemoryExclusionsSemanticPtrOutput {
+	return o
+}
+
+func (o IrisAgentMemoryExclusionsSemanticPtrOutput) Elem() IrisAgentMemoryExclusionsSemanticOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryExclusionsSemantic) IrisAgentMemoryExclusionsSemantic {
+		if v != nil {
+			return *v
+		}
+		var ret IrisAgentMemoryExclusionsSemantic
+		return ret
+	}).(IrisAgentMemoryExclusionsSemanticOutput)
+}
+
+// Enable semantic sensitive-data exclusions.
+func (o IrisAgentMemoryExclusionsSemanticPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryExclusionsSemantic) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Instructions describing what semantic exclusion should remove.
+func (o IrisAgentMemoryExclusionsSemanticPtrOutput) Prompt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryExclusionsSemantic) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Prompt
+	}).(pulumi.StringPtrOutput)
+}
+
+type IrisAgentMemoryOwnership struct {
+	// Whether ownership checks are effective.
+	Enabled *bool `pulumi:"enabled"`
+	// Ownership policy. INHERIT uses the tenant or global default.
+	Mode *string `pulumi:"mode"`
+	// Source of the effective ownership policy: STORE, TENANT or GLOBAL.
+	Source *string `pulumi:"source"`
+}
+
+// IrisAgentMemoryOwnershipInput is an input type that accepts IrisAgentMemoryOwnershipArgs and IrisAgentMemoryOwnershipOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryOwnershipInput` via:
+//
+//	IrisAgentMemoryOwnershipArgs{...}
+type IrisAgentMemoryOwnershipInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryOwnershipOutput() IrisAgentMemoryOwnershipOutput
+	ToIrisAgentMemoryOwnershipOutputWithContext(context.Context) IrisAgentMemoryOwnershipOutput
+}
+
+type IrisAgentMemoryOwnershipArgs struct {
+	// Whether ownership checks are effective.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Ownership policy. INHERIT uses the tenant or global default.
+	Mode pulumi.StringPtrInput `pulumi:"mode"`
+	// Source of the effective ownership policy: STORE, TENANT or GLOBAL.
+	Source pulumi.StringPtrInput `pulumi:"source"`
+}
+
+func (IrisAgentMemoryOwnershipArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryOwnership)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryOwnershipArgs) ToIrisAgentMemoryOwnershipOutput() IrisAgentMemoryOwnershipOutput {
+	return i.ToIrisAgentMemoryOwnershipOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryOwnershipArgs) ToIrisAgentMemoryOwnershipOutputWithContext(ctx context.Context) IrisAgentMemoryOwnershipOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryOwnershipOutput)
+}
+
+func (i IrisAgentMemoryOwnershipArgs) ToIrisAgentMemoryOwnershipPtrOutput() IrisAgentMemoryOwnershipPtrOutput {
+	return i.ToIrisAgentMemoryOwnershipPtrOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryOwnershipArgs) ToIrisAgentMemoryOwnershipPtrOutputWithContext(ctx context.Context) IrisAgentMemoryOwnershipPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryOwnershipOutput).ToIrisAgentMemoryOwnershipPtrOutputWithContext(ctx)
+}
+
+// IrisAgentMemoryOwnershipPtrInput is an input type that accepts IrisAgentMemoryOwnershipArgs, IrisAgentMemoryOwnershipPtr and IrisAgentMemoryOwnershipPtrOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryOwnershipPtrInput` via:
+//
+//	        IrisAgentMemoryOwnershipArgs{...}
+//
+//	or:
+//
+//	        nil
+type IrisAgentMemoryOwnershipPtrInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryOwnershipPtrOutput() IrisAgentMemoryOwnershipPtrOutput
+	ToIrisAgentMemoryOwnershipPtrOutputWithContext(context.Context) IrisAgentMemoryOwnershipPtrOutput
+}
+
+type irisAgentMemoryOwnershipPtrType IrisAgentMemoryOwnershipArgs
+
+func IrisAgentMemoryOwnershipPtr(v *IrisAgentMemoryOwnershipArgs) IrisAgentMemoryOwnershipPtrInput {
+	return (*irisAgentMemoryOwnershipPtrType)(v)
+}
+
+func (*irisAgentMemoryOwnershipPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisAgentMemoryOwnership)(nil)).Elem()
+}
+
+func (i *irisAgentMemoryOwnershipPtrType) ToIrisAgentMemoryOwnershipPtrOutput() IrisAgentMemoryOwnershipPtrOutput {
+	return i.ToIrisAgentMemoryOwnershipPtrOutputWithContext(context.Background())
+}
+
+func (i *irisAgentMemoryOwnershipPtrType) ToIrisAgentMemoryOwnershipPtrOutputWithContext(ctx context.Context) IrisAgentMemoryOwnershipPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryOwnershipPtrOutput)
+}
+
+type IrisAgentMemoryOwnershipOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryOwnershipOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryOwnership)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryOwnershipOutput) ToIrisAgentMemoryOwnershipOutput() IrisAgentMemoryOwnershipOutput {
+	return o
+}
+
+func (o IrisAgentMemoryOwnershipOutput) ToIrisAgentMemoryOwnershipOutputWithContext(ctx context.Context) IrisAgentMemoryOwnershipOutput {
+	return o
+}
+
+func (o IrisAgentMemoryOwnershipOutput) ToIrisAgentMemoryOwnershipPtrOutput() IrisAgentMemoryOwnershipPtrOutput {
+	return o.ToIrisAgentMemoryOwnershipPtrOutputWithContext(context.Background())
+}
+
+func (o IrisAgentMemoryOwnershipOutput) ToIrisAgentMemoryOwnershipPtrOutputWithContext(ctx context.Context) IrisAgentMemoryOwnershipPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IrisAgentMemoryOwnership) *IrisAgentMemoryOwnership {
+		return &v
+	}).(IrisAgentMemoryOwnershipPtrOutput)
+}
+
+// Whether ownership checks are effective.
+func (o IrisAgentMemoryOwnershipOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryOwnership) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// Ownership policy. INHERIT uses the tenant or global default.
+func (o IrisAgentMemoryOwnershipOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryOwnership) *string { return v.Mode }).(pulumi.StringPtrOutput)
+}
+
+// Source of the effective ownership policy: STORE, TENANT or GLOBAL.
+func (o IrisAgentMemoryOwnershipOutput) Source() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryOwnership) *string { return v.Source }).(pulumi.StringPtrOutput)
+}
+
+type IrisAgentMemoryOwnershipPtrOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryOwnershipPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisAgentMemoryOwnership)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryOwnershipPtrOutput) ToIrisAgentMemoryOwnershipPtrOutput() IrisAgentMemoryOwnershipPtrOutput {
+	return o
+}
+
+func (o IrisAgentMemoryOwnershipPtrOutput) ToIrisAgentMemoryOwnershipPtrOutputWithContext(ctx context.Context) IrisAgentMemoryOwnershipPtrOutput {
+	return o
+}
+
+func (o IrisAgentMemoryOwnershipPtrOutput) Elem() IrisAgentMemoryOwnershipOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryOwnership) IrisAgentMemoryOwnership {
+		if v != nil {
+			return *v
+		}
+		var ret IrisAgentMemoryOwnership
+		return ret
+	}).(IrisAgentMemoryOwnershipOutput)
+}
+
+// Whether ownership checks are effective.
+func (o IrisAgentMemoryOwnershipPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryOwnership) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Ownership policy. INHERIT uses the tenant or global default.
+func (o IrisAgentMemoryOwnershipPtrOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryOwnership) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Mode
+	}).(pulumi.StringPtrOutput)
+}
+
+// Source of the effective ownership policy: STORE, TENANT or GLOBAL.
+func (o IrisAgentMemoryOwnershipPtrOutput) Source() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryOwnership) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Source
+	}).(pulumi.StringPtrOutput)
+}
+
+type IrisAgentMemorySummarization struct {
+	// Condense long sessions into a running summary.
+	Enabled *bool `pulumi:"enabled"`
+	// Event-count trigger of the summarization.
+	EventCount *IrisAgentMemorySummarizationEventCount `pulumi:"eventCount"`
+	// Session summarization trigger. EVENT_COUNT is the only supported value, and Iris uses it when this is left out.
+	TriggerStrategy *string `pulumi:"triggerStrategy"`
+}
+
+// IrisAgentMemorySummarizationInput is an input type that accepts IrisAgentMemorySummarizationArgs and IrisAgentMemorySummarizationOutput values.
+// You can construct a concrete instance of `IrisAgentMemorySummarizationInput` via:
+//
+//	IrisAgentMemorySummarizationArgs{...}
+type IrisAgentMemorySummarizationInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemorySummarizationOutput() IrisAgentMemorySummarizationOutput
+	ToIrisAgentMemorySummarizationOutputWithContext(context.Context) IrisAgentMemorySummarizationOutput
+}
+
+type IrisAgentMemorySummarizationArgs struct {
+	// Condense long sessions into a running summary.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// Event-count trigger of the summarization.
+	EventCount IrisAgentMemorySummarizationEventCountPtrInput `pulumi:"eventCount"`
+	// Session summarization trigger. EVENT_COUNT is the only supported value, and Iris uses it when this is left out.
+	TriggerStrategy pulumi.StringPtrInput `pulumi:"triggerStrategy"`
+}
+
+func (IrisAgentMemorySummarizationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemorySummarization)(nil)).Elem()
+}
+
+func (i IrisAgentMemorySummarizationArgs) ToIrisAgentMemorySummarizationOutput() IrisAgentMemorySummarizationOutput {
+	return i.ToIrisAgentMemorySummarizationOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemorySummarizationArgs) ToIrisAgentMemorySummarizationOutputWithContext(ctx context.Context) IrisAgentMemorySummarizationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemorySummarizationOutput)
+}
+
+func (i IrisAgentMemorySummarizationArgs) ToIrisAgentMemorySummarizationPtrOutput() IrisAgentMemorySummarizationPtrOutput {
+	return i.ToIrisAgentMemorySummarizationPtrOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemorySummarizationArgs) ToIrisAgentMemorySummarizationPtrOutputWithContext(ctx context.Context) IrisAgentMemorySummarizationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemorySummarizationOutput).ToIrisAgentMemorySummarizationPtrOutputWithContext(ctx)
+}
+
+// IrisAgentMemorySummarizationPtrInput is an input type that accepts IrisAgentMemorySummarizationArgs, IrisAgentMemorySummarizationPtr and IrisAgentMemorySummarizationPtrOutput values.
+// You can construct a concrete instance of `IrisAgentMemorySummarizationPtrInput` via:
+//
+//	        IrisAgentMemorySummarizationArgs{...}
+//
+//	or:
+//
+//	        nil
+type IrisAgentMemorySummarizationPtrInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemorySummarizationPtrOutput() IrisAgentMemorySummarizationPtrOutput
+	ToIrisAgentMemorySummarizationPtrOutputWithContext(context.Context) IrisAgentMemorySummarizationPtrOutput
+}
+
+type irisAgentMemorySummarizationPtrType IrisAgentMemorySummarizationArgs
+
+func IrisAgentMemorySummarizationPtr(v *IrisAgentMemorySummarizationArgs) IrisAgentMemorySummarizationPtrInput {
+	return (*irisAgentMemorySummarizationPtrType)(v)
+}
+
+func (*irisAgentMemorySummarizationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisAgentMemorySummarization)(nil)).Elem()
+}
+
+func (i *irisAgentMemorySummarizationPtrType) ToIrisAgentMemorySummarizationPtrOutput() IrisAgentMemorySummarizationPtrOutput {
+	return i.ToIrisAgentMemorySummarizationPtrOutputWithContext(context.Background())
+}
+
+func (i *irisAgentMemorySummarizationPtrType) ToIrisAgentMemorySummarizationPtrOutputWithContext(ctx context.Context) IrisAgentMemorySummarizationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemorySummarizationPtrOutput)
+}
+
+type IrisAgentMemorySummarizationOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemorySummarizationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemorySummarization)(nil)).Elem()
+}
+
+func (o IrisAgentMemorySummarizationOutput) ToIrisAgentMemorySummarizationOutput() IrisAgentMemorySummarizationOutput {
+	return o
+}
+
+func (o IrisAgentMemorySummarizationOutput) ToIrisAgentMemorySummarizationOutputWithContext(ctx context.Context) IrisAgentMemorySummarizationOutput {
+	return o
+}
+
+func (o IrisAgentMemorySummarizationOutput) ToIrisAgentMemorySummarizationPtrOutput() IrisAgentMemorySummarizationPtrOutput {
+	return o.ToIrisAgentMemorySummarizationPtrOutputWithContext(context.Background())
+}
+
+func (o IrisAgentMemorySummarizationOutput) ToIrisAgentMemorySummarizationPtrOutputWithContext(ctx context.Context) IrisAgentMemorySummarizationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IrisAgentMemorySummarization) *IrisAgentMemorySummarization {
+		return &v
+	}).(IrisAgentMemorySummarizationPtrOutput)
+}
+
+// Condense long sessions into a running summary.
+func (o IrisAgentMemorySummarizationOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemorySummarization) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// Event-count trigger of the summarization.
+func (o IrisAgentMemorySummarizationOutput) EventCount() IrisAgentMemorySummarizationEventCountPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemorySummarization) *IrisAgentMemorySummarizationEventCount { return v.EventCount }).(IrisAgentMemorySummarizationEventCountPtrOutput)
+}
+
+// Session summarization trigger. EVENT_COUNT is the only supported value, and Iris uses it when this is left out.
+func (o IrisAgentMemorySummarizationOutput) TriggerStrategy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemorySummarization) *string { return v.TriggerStrategy }).(pulumi.StringPtrOutput)
+}
+
+type IrisAgentMemorySummarizationPtrOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemorySummarizationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisAgentMemorySummarization)(nil)).Elem()
+}
+
+func (o IrisAgentMemorySummarizationPtrOutput) ToIrisAgentMemorySummarizationPtrOutput() IrisAgentMemorySummarizationPtrOutput {
+	return o
+}
+
+func (o IrisAgentMemorySummarizationPtrOutput) ToIrisAgentMemorySummarizationPtrOutputWithContext(ctx context.Context) IrisAgentMemorySummarizationPtrOutput {
+	return o
+}
+
+func (o IrisAgentMemorySummarizationPtrOutput) Elem() IrisAgentMemorySummarizationOutput {
+	return o.ApplyT(func(v *IrisAgentMemorySummarization) IrisAgentMemorySummarization {
+		if v != nil {
+			return *v
+		}
+		var ret IrisAgentMemorySummarization
+		return ret
+	}).(IrisAgentMemorySummarizationOutput)
+}
+
+// Condense long sessions into a running summary.
+func (o IrisAgentMemorySummarizationPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemorySummarization) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Event-count trigger of the summarization.
+func (o IrisAgentMemorySummarizationPtrOutput) EventCount() IrisAgentMemorySummarizationEventCountPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemorySummarization) *IrisAgentMemorySummarizationEventCount {
+		if v == nil {
+			return nil
+		}
+		return v.EventCount
+	}).(IrisAgentMemorySummarizationEventCountPtrOutput)
+}
+
+// Session summarization trigger. EVENT_COUNT is the only supported value, and Iris uses it when this is left out.
+func (o IrisAgentMemorySummarizationPtrOutput) TriggerStrategy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemorySummarization) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TriggerStrategy
+	}).(pulumi.StringPtrOutput)
+}
+
+type IrisAgentMemorySummarizationEventCount struct {
+	// Number of recent events to retain after summarization.
+	RetainCount *int `pulumi:"retainCount"`
+	// Event count for session summarization. It must be greater than retain_count.
+	Threshold *int `pulumi:"threshold"`
+}
+
+// IrisAgentMemorySummarizationEventCountInput is an input type that accepts IrisAgentMemorySummarizationEventCountArgs and IrisAgentMemorySummarizationEventCountOutput values.
+// You can construct a concrete instance of `IrisAgentMemorySummarizationEventCountInput` via:
+//
+//	IrisAgentMemorySummarizationEventCountArgs{...}
+type IrisAgentMemorySummarizationEventCountInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemorySummarizationEventCountOutput() IrisAgentMemorySummarizationEventCountOutput
+	ToIrisAgentMemorySummarizationEventCountOutputWithContext(context.Context) IrisAgentMemorySummarizationEventCountOutput
+}
+
+type IrisAgentMemorySummarizationEventCountArgs struct {
+	// Number of recent events to retain after summarization.
+	RetainCount pulumi.IntPtrInput `pulumi:"retainCount"`
+	// Event count for session summarization. It must be greater than retain_count.
+	Threshold pulumi.IntPtrInput `pulumi:"threshold"`
+}
+
+func (IrisAgentMemorySummarizationEventCountArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemorySummarizationEventCount)(nil)).Elem()
+}
+
+func (i IrisAgentMemorySummarizationEventCountArgs) ToIrisAgentMemorySummarizationEventCountOutput() IrisAgentMemorySummarizationEventCountOutput {
+	return i.ToIrisAgentMemorySummarizationEventCountOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemorySummarizationEventCountArgs) ToIrisAgentMemorySummarizationEventCountOutputWithContext(ctx context.Context) IrisAgentMemorySummarizationEventCountOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemorySummarizationEventCountOutput)
+}
+
+func (i IrisAgentMemorySummarizationEventCountArgs) ToIrisAgentMemorySummarizationEventCountPtrOutput() IrisAgentMemorySummarizationEventCountPtrOutput {
+	return i.ToIrisAgentMemorySummarizationEventCountPtrOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemorySummarizationEventCountArgs) ToIrisAgentMemorySummarizationEventCountPtrOutputWithContext(ctx context.Context) IrisAgentMemorySummarizationEventCountPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemorySummarizationEventCountOutput).ToIrisAgentMemorySummarizationEventCountPtrOutputWithContext(ctx)
+}
+
+// IrisAgentMemorySummarizationEventCountPtrInput is an input type that accepts IrisAgentMemorySummarizationEventCountArgs, IrisAgentMemorySummarizationEventCountPtr and IrisAgentMemorySummarizationEventCountPtrOutput values.
+// You can construct a concrete instance of `IrisAgentMemorySummarizationEventCountPtrInput` via:
+//
+//	        IrisAgentMemorySummarizationEventCountArgs{...}
+//
+//	or:
+//
+//	        nil
+type IrisAgentMemorySummarizationEventCountPtrInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemorySummarizationEventCountPtrOutput() IrisAgentMemorySummarizationEventCountPtrOutput
+	ToIrisAgentMemorySummarizationEventCountPtrOutputWithContext(context.Context) IrisAgentMemorySummarizationEventCountPtrOutput
+}
+
+type irisAgentMemorySummarizationEventCountPtrType IrisAgentMemorySummarizationEventCountArgs
+
+func IrisAgentMemorySummarizationEventCountPtr(v *IrisAgentMemorySummarizationEventCountArgs) IrisAgentMemorySummarizationEventCountPtrInput {
+	return (*irisAgentMemorySummarizationEventCountPtrType)(v)
+}
+
+func (*irisAgentMemorySummarizationEventCountPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisAgentMemorySummarizationEventCount)(nil)).Elem()
+}
+
+func (i *irisAgentMemorySummarizationEventCountPtrType) ToIrisAgentMemorySummarizationEventCountPtrOutput() IrisAgentMemorySummarizationEventCountPtrOutput {
+	return i.ToIrisAgentMemorySummarizationEventCountPtrOutputWithContext(context.Background())
+}
+
+func (i *irisAgentMemorySummarizationEventCountPtrType) ToIrisAgentMemorySummarizationEventCountPtrOutputWithContext(ctx context.Context) IrisAgentMemorySummarizationEventCountPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemorySummarizationEventCountPtrOutput)
+}
+
+type IrisAgentMemorySummarizationEventCountOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemorySummarizationEventCountOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemorySummarizationEventCount)(nil)).Elem()
+}
+
+func (o IrisAgentMemorySummarizationEventCountOutput) ToIrisAgentMemorySummarizationEventCountOutput() IrisAgentMemorySummarizationEventCountOutput {
+	return o
+}
+
+func (o IrisAgentMemorySummarizationEventCountOutput) ToIrisAgentMemorySummarizationEventCountOutputWithContext(ctx context.Context) IrisAgentMemorySummarizationEventCountOutput {
+	return o
+}
+
+func (o IrisAgentMemorySummarizationEventCountOutput) ToIrisAgentMemorySummarizationEventCountPtrOutput() IrisAgentMemorySummarizationEventCountPtrOutput {
+	return o.ToIrisAgentMemorySummarizationEventCountPtrOutputWithContext(context.Background())
+}
+
+func (o IrisAgentMemorySummarizationEventCountOutput) ToIrisAgentMemorySummarizationEventCountPtrOutputWithContext(ctx context.Context) IrisAgentMemorySummarizationEventCountPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IrisAgentMemorySummarizationEventCount) *IrisAgentMemorySummarizationEventCount {
+		return &v
+	}).(IrisAgentMemorySummarizationEventCountPtrOutput)
+}
+
+// Number of recent events to retain after summarization.
+func (o IrisAgentMemorySummarizationEventCountOutput) RetainCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemorySummarizationEventCount) *int { return v.RetainCount }).(pulumi.IntPtrOutput)
+}
+
+// Event count for session summarization. It must be greater than retain_count.
+func (o IrisAgentMemorySummarizationEventCountOutput) Threshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemorySummarizationEventCount) *int { return v.Threshold }).(pulumi.IntPtrOutput)
+}
+
+type IrisAgentMemorySummarizationEventCountPtrOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemorySummarizationEventCountPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisAgentMemorySummarizationEventCount)(nil)).Elem()
+}
+
+func (o IrisAgentMemorySummarizationEventCountPtrOutput) ToIrisAgentMemorySummarizationEventCountPtrOutput() IrisAgentMemorySummarizationEventCountPtrOutput {
+	return o
+}
+
+func (o IrisAgentMemorySummarizationEventCountPtrOutput) ToIrisAgentMemorySummarizationEventCountPtrOutputWithContext(ctx context.Context) IrisAgentMemorySummarizationEventCountPtrOutput {
+	return o
+}
+
+func (o IrisAgentMemorySummarizationEventCountPtrOutput) Elem() IrisAgentMemorySummarizationEventCountOutput {
+	return o.ApplyT(func(v *IrisAgentMemorySummarizationEventCount) IrisAgentMemorySummarizationEventCount {
+		if v != nil {
+			return *v
+		}
+		var ret IrisAgentMemorySummarizationEventCount
+		return ret
+	}).(IrisAgentMemorySummarizationEventCountOutput)
+}
+
+// Number of recent events to retain after summarization.
+func (o IrisAgentMemorySummarizationEventCountPtrOutput) RetainCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemorySummarizationEventCount) *int {
+		if v == nil {
+			return nil
+		}
+		return v.RetainCount
+	}).(pulumi.IntPtrOutput)
+}
+
+// Event count for session summarization. It must be greater than retain_count.
+func (o IrisAgentMemorySummarizationEventCountPtrOutput) Threshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemorySummarizationEventCount) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Threshold
+	}).(pulumi.IntPtrOutput)
+}
+
+type IrisAgentMemoryTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read *string `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// IrisAgentMemoryTimeoutsInput is an input type that accepts IrisAgentMemoryTimeoutsArgs and IrisAgentMemoryTimeoutsOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryTimeoutsInput` via:
+//
+//	IrisAgentMemoryTimeoutsArgs{...}
+type IrisAgentMemoryTimeoutsInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryTimeoutsOutput() IrisAgentMemoryTimeoutsOutput
+	ToIrisAgentMemoryTimeoutsOutputWithContext(context.Context) IrisAgentMemoryTimeoutsOutput
+}
+
+type IrisAgentMemoryTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (IrisAgentMemoryTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryTimeouts)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryTimeoutsArgs) ToIrisAgentMemoryTimeoutsOutput() IrisAgentMemoryTimeoutsOutput {
+	return i.ToIrisAgentMemoryTimeoutsOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryTimeoutsArgs) ToIrisAgentMemoryTimeoutsOutputWithContext(ctx context.Context) IrisAgentMemoryTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryTimeoutsOutput)
+}
+
+func (i IrisAgentMemoryTimeoutsArgs) ToIrisAgentMemoryTimeoutsPtrOutput() IrisAgentMemoryTimeoutsPtrOutput {
+	return i.ToIrisAgentMemoryTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryTimeoutsArgs) ToIrisAgentMemoryTimeoutsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryTimeoutsOutput).ToIrisAgentMemoryTimeoutsPtrOutputWithContext(ctx)
+}
+
+// IrisAgentMemoryTimeoutsPtrInput is an input type that accepts IrisAgentMemoryTimeoutsArgs, IrisAgentMemoryTimeoutsPtr and IrisAgentMemoryTimeoutsPtrOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryTimeoutsPtrInput` via:
+//
+//	        IrisAgentMemoryTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IrisAgentMemoryTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryTimeoutsPtrOutput() IrisAgentMemoryTimeoutsPtrOutput
+	ToIrisAgentMemoryTimeoutsPtrOutputWithContext(context.Context) IrisAgentMemoryTimeoutsPtrOutput
+}
+
+type irisAgentMemoryTimeoutsPtrType IrisAgentMemoryTimeoutsArgs
+
+func IrisAgentMemoryTimeoutsPtr(v *IrisAgentMemoryTimeoutsArgs) IrisAgentMemoryTimeoutsPtrInput {
+	return (*irisAgentMemoryTimeoutsPtrType)(v)
+}
+
+func (*irisAgentMemoryTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisAgentMemoryTimeouts)(nil)).Elem()
+}
+
+func (i *irisAgentMemoryTimeoutsPtrType) ToIrisAgentMemoryTimeoutsPtrOutput() IrisAgentMemoryTimeoutsPtrOutput {
+	return i.ToIrisAgentMemoryTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *irisAgentMemoryTimeoutsPtrType) ToIrisAgentMemoryTimeoutsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryTimeoutsPtrOutput)
+}
+
+type IrisAgentMemoryTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryTimeouts)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryTimeoutsOutput) ToIrisAgentMemoryTimeoutsOutput() IrisAgentMemoryTimeoutsOutput {
+	return o
+}
+
+func (o IrisAgentMemoryTimeoutsOutput) ToIrisAgentMemoryTimeoutsOutputWithContext(ctx context.Context) IrisAgentMemoryTimeoutsOutput {
+	return o
+}
+
+func (o IrisAgentMemoryTimeoutsOutput) ToIrisAgentMemoryTimeoutsPtrOutput() IrisAgentMemoryTimeoutsPtrOutput {
+	return o.ToIrisAgentMemoryTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o IrisAgentMemoryTimeoutsOutput) ToIrisAgentMemoryTimeoutsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IrisAgentMemoryTimeouts) *IrisAgentMemoryTimeouts {
+		return &v
+	}).(IrisAgentMemoryTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o IrisAgentMemoryTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o IrisAgentMemoryTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o IrisAgentMemoryTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o IrisAgentMemoryTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type IrisAgentMemoryTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisAgentMemoryTimeouts)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryTimeoutsPtrOutput) ToIrisAgentMemoryTimeoutsPtrOutput() IrisAgentMemoryTimeoutsPtrOutput {
+	return o
+}
+
+func (o IrisAgentMemoryTimeoutsPtrOutput) ToIrisAgentMemoryTimeoutsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryTimeoutsPtrOutput {
+	return o
+}
+
+func (o IrisAgentMemoryTimeoutsPtrOutput) Elem() IrisAgentMemoryTimeoutsOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryTimeouts) IrisAgentMemoryTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret IrisAgentMemoryTimeouts
+		return ret
+	}).(IrisAgentMemoryTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o IrisAgentMemoryTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o IrisAgentMemoryTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o IrisAgentMemoryTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o IrisAgentMemoryTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type IrisAgentMemoryTypeField struct {
+	// Description of the field.
+	Description string `pulumi:"description"`
+	// Field name.
+	Name string `pulumi:"name"`
+	// Value type.
+	Type string `pulumi:"type"`
+}
+
+// IrisAgentMemoryTypeFieldInput is an input type that accepts IrisAgentMemoryTypeFieldArgs and IrisAgentMemoryTypeFieldOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryTypeFieldInput` via:
+//
+//	IrisAgentMemoryTypeFieldArgs{...}
+type IrisAgentMemoryTypeFieldInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryTypeFieldOutput() IrisAgentMemoryTypeFieldOutput
+	ToIrisAgentMemoryTypeFieldOutputWithContext(context.Context) IrisAgentMemoryTypeFieldOutput
+}
+
+type IrisAgentMemoryTypeFieldArgs struct {
+	// Description of the field.
+	Description pulumi.StringInput `pulumi:"description"`
+	// Field name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Value type.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (IrisAgentMemoryTypeFieldArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryTypeField)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryTypeFieldArgs) ToIrisAgentMemoryTypeFieldOutput() IrisAgentMemoryTypeFieldOutput {
+	return i.ToIrisAgentMemoryTypeFieldOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryTypeFieldArgs) ToIrisAgentMemoryTypeFieldOutputWithContext(ctx context.Context) IrisAgentMemoryTypeFieldOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryTypeFieldOutput)
+}
+
+// IrisAgentMemoryTypeFieldArrayInput is an input type that accepts IrisAgentMemoryTypeFieldArray and IrisAgentMemoryTypeFieldArrayOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryTypeFieldArrayInput` via:
+//
+//	IrisAgentMemoryTypeFieldArray{ IrisAgentMemoryTypeFieldArgs{...} }
+type IrisAgentMemoryTypeFieldArrayInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryTypeFieldArrayOutput() IrisAgentMemoryTypeFieldArrayOutput
+	ToIrisAgentMemoryTypeFieldArrayOutputWithContext(context.Context) IrisAgentMemoryTypeFieldArrayOutput
+}
+
+type IrisAgentMemoryTypeFieldArray []IrisAgentMemoryTypeFieldInput
+
+func (IrisAgentMemoryTypeFieldArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IrisAgentMemoryTypeField)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryTypeFieldArray) ToIrisAgentMemoryTypeFieldArrayOutput() IrisAgentMemoryTypeFieldArrayOutput {
+	return i.ToIrisAgentMemoryTypeFieldArrayOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryTypeFieldArray) ToIrisAgentMemoryTypeFieldArrayOutputWithContext(ctx context.Context) IrisAgentMemoryTypeFieldArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryTypeFieldArrayOutput)
+}
+
+type IrisAgentMemoryTypeFieldOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryTypeFieldOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryTypeField)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryTypeFieldOutput) ToIrisAgentMemoryTypeFieldOutput() IrisAgentMemoryTypeFieldOutput {
+	return o
+}
+
+func (o IrisAgentMemoryTypeFieldOutput) ToIrisAgentMemoryTypeFieldOutputWithContext(ctx context.Context) IrisAgentMemoryTypeFieldOutput {
+	return o
+}
+
+// Description of the field.
+func (o IrisAgentMemoryTypeFieldOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v IrisAgentMemoryTypeField) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// Field name.
+func (o IrisAgentMemoryTypeFieldOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v IrisAgentMemoryTypeField) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Value type.
+func (o IrisAgentMemoryTypeFieldOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v IrisAgentMemoryTypeField) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type IrisAgentMemoryTypeFieldArrayOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryTypeFieldArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IrisAgentMemoryTypeField)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryTypeFieldArrayOutput) ToIrisAgentMemoryTypeFieldArrayOutput() IrisAgentMemoryTypeFieldArrayOutput {
+	return o
+}
+
+func (o IrisAgentMemoryTypeFieldArrayOutput) ToIrisAgentMemoryTypeFieldArrayOutputWithContext(ctx context.Context) IrisAgentMemoryTypeFieldArrayOutput {
+	return o
+}
+
+func (o IrisAgentMemoryTypeFieldArrayOutput) Index(i pulumi.IntInput) IrisAgentMemoryTypeFieldOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) IrisAgentMemoryTypeField {
+		return vs[0].([]IrisAgentMemoryTypeField)[vs[1].(int)]
+	}).(IrisAgentMemoryTypeFieldOutput)
+}
+
+type IrisAgentMemoryTypeTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read *string `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// IrisAgentMemoryTypeTimeoutsInput is an input type that accepts IrisAgentMemoryTypeTimeoutsArgs and IrisAgentMemoryTypeTimeoutsOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryTypeTimeoutsInput` via:
+//
+//	IrisAgentMemoryTypeTimeoutsArgs{...}
+type IrisAgentMemoryTypeTimeoutsInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryTypeTimeoutsOutput() IrisAgentMemoryTypeTimeoutsOutput
+	ToIrisAgentMemoryTypeTimeoutsOutputWithContext(context.Context) IrisAgentMemoryTypeTimeoutsOutput
+}
+
+type IrisAgentMemoryTypeTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (IrisAgentMemoryTypeTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryTypeTimeouts)(nil)).Elem()
+}
+
+func (i IrisAgentMemoryTypeTimeoutsArgs) ToIrisAgentMemoryTypeTimeoutsOutput() IrisAgentMemoryTypeTimeoutsOutput {
+	return i.ToIrisAgentMemoryTypeTimeoutsOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryTypeTimeoutsArgs) ToIrisAgentMemoryTypeTimeoutsOutputWithContext(ctx context.Context) IrisAgentMemoryTypeTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryTypeTimeoutsOutput)
+}
+
+func (i IrisAgentMemoryTypeTimeoutsArgs) ToIrisAgentMemoryTypeTimeoutsPtrOutput() IrisAgentMemoryTypeTimeoutsPtrOutput {
+	return i.ToIrisAgentMemoryTypeTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i IrisAgentMemoryTypeTimeoutsArgs) ToIrisAgentMemoryTypeTimeoutsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryTypeTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryTypeTimeoutsOutput).ToIrisAgentMemoryTypeTimeoutsPtrOutputWithContext(ctx)
+}
+
+// IrisAgentMemoryTypeTimeoutsPtrInput is an input type that accepts IrisAgentMemoryTypeTimeoutsArgs, IrisAgentMemoryTypeTimeoutsPtr and IrisAgentMemoryTypeTimeoutsPtrOutput values.
+// You can construct a concrete instance of `IrisAgentMemoryTypeTimeoutsPtrInput` via:
+//
+//	        IrisAgentMemoryTypeTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IrisAgentMemoryTypeTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToIrisAgentMemoryTypeTimeoutsPtrOutput() IrisAgentMemoryTypeTimeoutsPtrOutput
+	ToIrisAgentMemoryTypeTimeoutsPtrOutputWithContext(context.Context) IrisAgentMemoryTypeTimeoutsPtrOutput
+}
+
+type irisAgentMemoryTypeTimeoutsPtrType IrisAgentMemoryTypeTimeoutsArgs
+
+func IrisAgentMemoryTypeTimeoutsPtr(v *IrisAgentMemoryTypeTimeoutsArgs) IrisAgentMemoryTypeTimeoutsPtrInput {
+	return (*irisAgentMemoryTypeTimeoutsPtrType)(v)
+}
+
+func (*irisAgentMemoryTypeTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisAgentMemoryTypeTimeouts)(nil)).Elem()
+}
+
+func (i *irisAgentMemoryTypeTimeoutsPtrType) ToIrisAgentMemoryTypeTimeoutsPtrOutput() IrisAgentMemoryTypeTimeoutsPtrOutput {
+	return i.ToIrisAgentMemoryTypeTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *irisAgentMemoryTypeTimeoutsPtrType) ToIrisAgentMemoryTypeTimeoutsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryTypeTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisAgentMemoryTypeTimeoutsPtrOutput)
+}
+
+type IrisAgentMemoryTypeTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryTypeTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisAgentMemoryTypeTimeouts)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryTypeTimeoutsOutput) ToIrisAgentMemoryTypeTimeoutsOutput() IrisAgentMemoryTypeTimeoutsOutput {
+	return o
+}
+
+func (o IrisAgentMemoryTypeTimeoutsOutput) ToIrisAgentMemoryTypeTimeoutsOutputWithContext(ctx context.Context) IrisAgentMemoryTypeTimeoutsOutput {
+	return o
+}
+
+func (o IrisAgentMemoryTypeTimeoutsOutput) ToIrisAgentMemoryTypeTimeoutsPtrOutput() IrisAgentMemoryTypeTimeoutsPtrOutput {
+	return o.ToIrisAgentMemoryTypeTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o IrisAgentMemoryTypeTimeoutsOutput) ToIrisAgentMemoryTypeTimeoutsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryTypeTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IrisAgentMemoryTypeTimeouts) *IrisAgentMemoryTypeTimeouts {
+		return &v
+	}).(IrisAgentMemoryTypeTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o IrisAgentMemoryTypeTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryTypeTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o IrisAgentMemoryTypeTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryTypeTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o IrisAgentMemoryTypeTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryTypeTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o IrisAgentMemoryTypeTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisAgentMemoryTypeTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type IrisAgentMemoryTypeTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (IrisAgentMemoryTypeTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisAgentMemoryTypeTimeouts)(nil)).Elem()
+}
+
+func (o IrisAgentMemoryTypeTimeoutsPtrOutput) ToIrisAgentMemoryTypeTimeoutsPtrOutput() IrisAgentMemoryTypeTimeoutsPtrOutput {
+	return o
+}
+
+func (o IrisAgentMemoryTypeTimeoutsPtrOutput) ToIrisAgentMemoryTypeTimeoutsPtrOutputWithContext(ctx context.Context) IrisAgentMemoryTypeTimeoutsPtrOutput {
+	return o
+}
+
+func (o IrisAgentMemoryTypeTimeoutsPtrOutput) Elem() IrisAgentMemoryTypeTimeoutsOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryTypeTimeouts) IrisAgentMemoryTypeTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret IrisAgentMemoryTypeTimeouts
+		return ret
+	}).(IrisAgentMemoryTypeTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o IrisAgentMemoryTypeTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryTypeTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o IrisAgentMemoryTypeTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryTypeTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o IrisAgentMemoryTypeTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryTypeTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o IrisAgentMemoryTypeTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IrisAgentMemoryTypeTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type IrisIdentityApiKeyGrant struct {
+	// Allowed actions for this resource.
+	Actions []string `pulumi:"actions"`
+	// Lowercase Iris product without surrounding whitespace, for example memory.
+	Product string `pulumi:"product"`
+	// The exact resource identifier.
+	ResourceId string `pulumi:"resourceId"`
+	// Lowercase product resource type without surrounding whitespace. Use mem-store for Agent Memory.
+	ResourceType string `pulumi:"resourceType"`
+}
+
+// IrisIdentityApiKeyGrantInput is an input type that accepts IrisIdentityApiKeyGrantArgs and IrisIdentityApiKeyGrantOutput values.
+// You can construct a concrete instance of `IrisIdentityApiKeyGrantInput` via:
+//
+//	IrisIdentityApiKeyGrantArgs{...}
+type IrisIdentityApiKeyGrantInput interface {
+	pulumi.Input
+
+	ToIrisIdentityApiKeyGrantOutput() IrisIdentityApiKeyGrantOutput
+	ToIrisIdentityApiKeyGrantOutputWithContext(context.Context) IrisIdentityApiKeyGrantOutput
+}
+
+type IrisIdentityApiKeyGrantArgs struct {
+	// Allowed actions for this resource.
+	Actions pulumi.StringArrayInput `pulumi:"actions"`
+	// Lowercase Iris product without surrounding whitespace, for example memory.
+	Product pulumi.StringInput `pulumi:"product"`
+	// The exact resource identifier.
+	ResourceId pulumi.StringInput `pulumi:"resourceId"`
+	// Lowercase product resource type without surrounding whitespace. Use mem-store for Agent Memory.
+	ResourceType pulumi.StringInput `pulumi:"resourceType"`
+}
+
+func (IrisIdentityApiKeyGrantArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisIdentityApiKeyGrant)(nil)).Elem()
+}
+
+func (i IrisIdentityApiKeyGrantArgs) ToIrisIdentityApiKeyGrantOutput() IrisIdentityApiKeyGrantOutput {
+	return i.ToIrisIdentityApiKeyGrantOutputWithContext(context.Background())
+}
+
+func (i IrisIdentityApiKeyGrantArgs) ToIrisIdentityApiKeyGrantOutputWithContext(ctx context.Context) IrisIdentityApiKeyGrantOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisIdentityApiKeyGrantOutput)
+}
+
+// IrisIdentityApiKeyGrantArrayInput is an input type that accepts IrisIdentityApiKeyGrantArray and IrisIdentityApiKeyGrantArrayOutput values.
+// You can construct a concrete instance of `IrisIdentityApiKeyGrantArrayInput` via:
+//
+//	IrisIdentityApiKeyGrantArray{ IrisIdentityApiKeyGrantArgs{...} }
+type IrisIdentityApiKeyGrantArrayInput interface {
+	pulumi.Input
+
+	ToIrisIdentityApiKeyGrantArrayOutput() IrisIdentityApiKeyGrantArrayOutput
+	ToIrisIdentityApiKeyGrantArrayOutputWithContext(context.Context) IrisIdentityApiKeyGrantArrayOutput
+}
+
+type IrisIdentityApiKeyGrantArray []IrisIdentityApiKeyGrantInput
+
+func (IrisIdentityApiKeyGrantArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IrisIdentityApiKeyGrant)(nil)).Elem()
+}
+
+func (i IrisIdentityApiKeyGrantArray) ToIrisIdentityApiKeyGrantArrayOutput() IrisIdentityApiKeyGrantArrayOutput {
+	return i.ToIrisIdentityApiKeyGrantArrayOutputWithContext(context.Background())
+}
+
+func (i IrisIdentityApiKeyGrantArray) ToIrisIdentityApiKeyGrantArrayOutputWithContext(ctx context.Context) IrisIdentityApiKeyGrantArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisIdentityApiKeyGrantArrayOutput)
+}
+
+type IrisIdentityApiKeyGrantOutput struct{ *pulumi.OutputState }
+
+func (IrisIdentityApiKeyGrantOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisIdentityApiKeyGrant)(nil)).Elem()
+}
+
+func (o IrisIdentityApiKeyGrantOutput) ToIrisIdentityApiKeyGrantOutput() IrisIdentityApiKeyGrantOutput {
+	return o
+}
+
+func (o IrisIdentityApiKeyGrantOutput) ToIrisIdentityApiKeyGrantOutputWithContext(ctx context.Context) IrisIdentityApiKeyGrantOutput {
+	return o
+}
+
+// Allowed actions for this resource.
+func (o IrisIdentityApiKeyGrantOutput) Actions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v IrisIdentityApiKeyGrant) []string { return v.Actions }).(pulumi.StringArrayOutput)
+}
+
+// Lowercase Iris product without surrounding whitespace, for example memory.
+func (o IrisIdentityApiKeyGrantOutput) Product() pulumi.StringOutput {
+	return o.ApplyT(func(v IrisIdentityApiKeyGrant) string { return v.Product }).(pulumi.StringOutput)
+}
+
+// The exact resource identifier.
+func (o IrisIdentityApiKeyGrantOutput) ResourceId() pulumi.StringOutput {
+	return o.ApplyT(func(v IrisIdentityApiKeyGrant) string { return v.ResourceId }).(pulumi.StringOutput)
+}
+
+// Lowercase product resource type without surrounding whitespace. Use mem-store for Agent Memory.
+func (o IrisIdentityApiKeyGrantOutput) ResourceType() pulumi.StringOutput {
+	return o.ApplyT(func(v IrisIdentityApiKeyGrant) string { return v.ResourceType }).(pulumi.StringOutput)
+}
+
+type IrisIdentityApiKeyGrantArrayOutput struct{ *pulumi.OutputState }
+
+func (IrisIdentityApiKeyGrantArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IrisIdentityApiKeyGrant)(nil)).Elem()
+}
+
+func (o IrisIdentityApiKeyGrantArrayOutput) ToIrisIdentityApiKeyGrantArrayOutput() IrisIdentityApiKeyGrantArrayOutput {
+	return o
+}
+
+func (o IrisIdentityApiKeyGrantArrayOutput) ToIrisIdentityApiKeyGrantArrayOutputWithContext(ctx context.Context) IrisIdentityApiKeyGrantArrayOutput {
+	return o
+}
+
+func (o IrisIdentityApiKeyGrantArrayOutput) Index(i pulumi.IntInput) IrisIdentityApiKeyGrantOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) IrisIdentityApiKeyGrant {
+		return vs[0].([]IrisIdentityApiKeyGrant)[vs[1].(int)]
+	}).(IrisIdentityApiKeyGrantOutput)
+}
+
+type IrisIdentityApiKeyTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read *string `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// IrisIdentityApiKeyTimeoutsInput is an input type that accepts IrisIdentityApiKeyTimeoutsArgs and IrisIdentityApiKeyTimeoutsOutput values.
+// You can construct a concrete instance of `IrisIdentityApiKeyTimeoutsInput` via:
+//
+//	IrisIdentityApiKeyTimeoutsArgs{...}
+type IrisIdentityApiKeyTimeoutsInput interface {
+	pulumi.Input
+
+	ToIrisIdentityApiKeyTimeoutsOutput() IrisIdentityApiKeyTimeoutsOutput
+	ToIrisIdentityApiKeyTimeoutsOutputWithContext(context.Context) IrisIdentityApiKeyTimeoutsOutput
+}
+
+type IrisIdentityApiKeyTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (IrisIdentityApiKeyTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisIdentityApiKeyTimeouts)(nil)).Elem()
+}
+
+func (i IrisIdentityApiKeyTimeoutsArgs) ToIrisIdentityApiKeyTimeoutsOutput() IrisIdentityApiKeyTimeoutsOutput {
+	return i.ToIrisIdentityApiKeyTimeoutsOutputWithContext(context.Background())
+}
+
+func (i IrisIdentityApiKeyTimeoutsArgs) ToIrisIdentityApiKeyTimeoutsOutputWithContext(ctx context.Context) IrisIdentityApiKeyTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisIdentityApiKeyTimeoutsOutput)
+}
+
+func (i IrisIdentityApiKeyTimeoutsArgs) ToIrisIdentityApiKeyTimeoutsPtrOutput() IrisIdentityApiKeyTimeoutsPtrOutput {
+	return i.ToIrisIdentityApiKeyTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i IrisIdentityApiKeyTimeoutsArgs) ToIrisIdentityApiKeyTimeoutsPtrOutputWithContext(ctx context.Context) IrisIdentityApiKeyTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisIdentityApiKeyTimeoutsOutput).ToIrisIdentityApiKeyTimeoutsPtrOutputWithContext(ctx)
+}
+
+// IrisIdentityApiKeyTimeoutsPtrInput is an input type that accepts IrisIdentityApiKeyTimeoutsArgs, IrisIdentityApiKeyTimeoutsPtr and IrisIdentityApiKeyTimeoutsPtrOutput values.
+// You can construct a concrete instance of `IrisIdentityApiKeyTimeoutsPtrInput` via:
+//
+//	        IrisIdentityApiKeyTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IrisIdentityApiKeyTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToIrisIdentityApiKeyTimeoutsPtrOutput() IrisIdentityApiKeyTimeoutsPtrOutput
+	ToIrisIdentityApiKeyTimeoutsPtrOutputWithContext(context.Context) IrisIdentityApiKeyTimeoutsPtrOutput
+}
+
+type irisIdentityApiKeyTimeoutsPtrType IrisIdentityApiKeyTimeoutsArgs
+
+func IrisIdentityApiKeyTimeoutsPtr(v *IrisIdentityApiKeyTimeoutsArgs) IrisIdentityApiKeyTimeoutsPtrInput {
+	return (*irisIdentityApiKeyTimeoutsPtrType)(v)
+}
+
+func (*irisIdentityApiKeyTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisIdentityApiKeyTimeouts)(nil)).Elem()
+}
+
+func (i *irisIdentityApiKeyTimeoutsPtrType) ToIrisIdentityApiKeyTimeoutsPtrOutput() IrisIdentityApiKeyTimeoutsPtrOutput {
+	return i.ToIrisIdentityApiKeyTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *irisIdentityApiKeyTimeoutsPtrType) ToIrisIdentityApiKeyTimeoutsPtrOutputWithContext(ctx context.Context) IrisIdentityApiKeyTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IrisIdentityApiKeyTimeoutsPtrOutput)
+}
+
+type IrisIdentityApiKeyTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (IrisIdentityApiKeyTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IrisIdentityApiKeyTimeouts)(nil)).Elem()
+}
+
+func (o IrisIdentityApiKeyTimeoutsOutput) ToIrisIdentityApiKeyTimeoutsOutput() IrisIdentityApiKeyTimeoutsOutput {
+	return o
+}
+
+func (o IrisIdentityApiKeyTimeoutsOutput) ToIrisIdentityApiKeyTimeoutsOutputWithContext(ctx context.Context) IrisIdentityApiKeyTimeoutsOutput {
+	return o
+}
+
+func (o IrisIdentityApiKeyTimeoutsOutput) ToIrisIdentityApiKeyTimeoutsPtrOutput() IrisIdentityApiKeyTimeoutsPtrOutput {
+	return o.ToIrisIdentityApiKeyTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o IrisIdentityApiKeyTimeoutsOutput) ToIrisIdentityApiKeyTimeoutsPtrOutputWithContext(ctx context.Context) IrisIdentityApiKeyTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IrisIdentityApiKeyTimeouts) *IrisIdentityApiKeyTimeouts {
+		return &v
+	}).(IrisIdentityApiKeyTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o IrisIdentityApiKeyTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisIdentityApiKeyTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o IrisIdentityApiKeyTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisIdentityApiKeyTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o IrisIdentityApiKeyTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisIdentityApiKeyTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o IrisIdentityApiKeyTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IrisIdentityApiKeyTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type IrisIdentityApiKeyTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (IrisIdentityApiKeyTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IrisIdentityApiKeyTimeouts)(nil)).Elem()
+}
+
+func (o IrisIdentityApiKeyTimeoutsPtrOutput) ToIrisIdentityApiKeyTimeoutsPtrOutput() IrisIdentityApiKeyTimeoutsPtrOutput {
+	return o
+}
+
+func (o IrisIdentityApiKeyTimeoutsPtrOutput) ToIrisIdentityApiKeyTimeoutsPtrOutputWithContext(ctx context.Context) IrisIdentityApiKeyTimeoutsPtrOutput {
+	return o
+}
+
+func (o IrisIdentityApiKeyTimeoutsPtrOutput) Elem() IrisIdentityApiKeyTimeoutsOutput {
+	return o.ApplyT(func(v *IrisIdentityApiKeyTimeouts) IrisIdentityApiKeyTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret IrisIdentityApiKeyTimeouts
+		return ret
+	}).(IrisIdentityApiKeyTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o IrisIdentityApiKeyTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IrisIdentityApiKeyTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o IrisIdentityApiKeyTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IrisIdentityApiKeyTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o IrisIdentityApiKeyTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IrisIdentityApiKeyTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o IrisIdentityApiKeyTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IrisIdentityApiKeyTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type PrivateLinkConnection struct {
 	// Date the connection was associated.
 	AssociationDate *string `pulumi:"associationDate"`
@@ -7494,7 +10094,7 @@ func (o SubscriptionCloudProviderPtrOutput) ResourceTags() pulumi.StringMapOutpu
 }
 
 type SubscriptionCloudProviderRegion struct {
-	// Support deployment on multiple availability zones within the selected region. Default: ‘false’. **Modifying this attribute will force creation of a new resource.**
+	// Support deployment on multiple availability zones within the selected region. Default: ‘false’. **Changing this attribute after provisioning replaces the subscription.** Replacement requires `creationPlan` and may replace dependent database resources, destroying their data. The API cannot update this setting in place.
 	MultipleAvailabilityZones *bool `pulumi:"multipleAvailabilityZones"`
 	// Deployment CIDR mask. The total number of bits must be 24 (x.x.x.x/24). **Modifying this attribute will force creation of a new resource.**
 	NetworkingDeploymentCidr string `pulumi:"networkingDeploymentCidr"`
@@ -7525,7 +10125,7 @@ type SubscriptionCloudProviderRegionInput interface {
 }
 
 type SubscriptionCloudProviderRegionArgs struct {
-	// Support deployment on multiple availability zones within the selected region. Default: ‘false’. **Modifying this attribute will force creation of a new resource.**
+	// Support deployment on multiple availability zones within the selected region. Default: ‘false’. **Changing this attribute after provisioning replaces the subscription.** Replacement requires `creationPlan` and may replace dependent database resources, destroying their data. The API cannot update this setting in place.
 	MultipleAvailabilityZones pulumi.BoolPtrInput `pulumi:"multipleAvailabilityZones"`
 	// Deployment CIDR mask. The total number of bits must be 24 (x.x.x.x/24). **Modifying this attribute will force creation of a new resource.**
 	NetworkingDeploymentCidr pulumi.StringInput `pulumi:"networkingDeploymentCidr"`
@@ -7595,7 +10195,7 @@ func (o SubscriptionCloudProviderRegionOutput) ToSubscriptionCloudProviderRegion
 	return o
 }
 
-// Support deployment on multiple availability zones within the selected region. Default: ‘false’. **Modifying this attribute will force creation of a new resource.**
+// Support deployment on multiple availability zones within the selected region. Default: ‘false’. **Changing this attribute after provisioning replaces the subscription.** Replacement requires `creationPlan` and may replace dependent database resources, destroying their data. The API cannot update this setting in place.
 func (o SubscriptionCloudProviderRegionOutput) MultipleAvailabilityZones() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v SubscriptionCloudProviderRegion) *bool { return v.MultipleAvailabilityZones }).(pulumi.BoolPtrOutput)
 }
@@ -15690,6 +18290,778 @@ func (o GetSubscriptionPricingArrayOutput) Index(i pulumi.IntInput) GetSubscript
 	}).(GetSubscriptionPricingOutput)
 }
 
+type GetSubscriptionsFilter struct {
+	// An exact, case-sensitive subscription name. The name must not be empty.
+	Name *string `pulumi:"name"`
+	// A non-empty, case-sensitive regular expression using Go regular expression syntax. Matching is unanchored by default. Use `^` and `$` to control whether the expression must match the beginning, end, or complete name.
+	//
+	// Example `namePattern` values:
+	//
+	// | HCL value | Matches |
+	// | --- | --- |
+	// | `"Production"` | Names containing `Production` anywhere. |
+	// | `"^Production$"` | The exact name `Production`. |
+	// | `"^Production.*"` | Names that start with `Production`. |
+	// | `"-DR$"` | Names that end with `-DR`. |
+	// | `"^Production-[0-9]+$"` | Names such as `Production-1` and `Production-42`. |
+	// | `".*"` | Every subscription name. |
+	// | `"^prod\\.v2\\+\\[blue\\]$"` | The exact name `prod.v2+[blue]`. |
+	//
+	// `*` alone is not a valid regular expression. Use `.*` to match any sequence of
+	// characters.
+	//
+	// Terraform quoted strings process backslash escapes before passing the value to the
+	// provider. Write `\\` in a quoted HCL string when the regular expression needs one
+	// backslash. For example, `"^prod\\.v2$"` passes the regular expression `^prod\.v2$`,
+	// which matches the exact name `prod.v2`. Terraform heredoc strings can be used when
+	// you want to write regular expression backslashes without doubling them.
+	NamePattern *string `pulumi:"namePattern"`
+}
+
+// GetSubscriptionsFilterInput is an input type that accepts GetSubscriptionsFilterArgs and GetSubscriptionsFilterOutput values.
+// You can construct a concrete instance of `GetSubscriptionsFilterInput` via:
+//
+//	GetSubscriptionsFilterArgs{...}
+type GetSubscriptionsFilterInput interface {
+	pulumi.Input
+
+	ToGetSubscriptionsFilterOutput() GetSubscriptionsFilterOutput
+	ToGetSubscriptionsFilterOutputWithContext(context.Context) GetSubscriptionsFilterOutput
+}
+
+type GetSubscriptionsFilterArgs struct {
+	// An exact, case-sensitive subscription name. The name must not be empty.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// A non-empty, case-sensitive regular expression using Go regular expression syntax. Matching is unanchored by default. Use `^` and `$` to control whether the expression must match the beginning, end, or complete name.
+	//
+	// Example `namePattern` values:
+	//
+	// | HCL value | Matches |
+	// | --- | --- |
+	// | `"Production"` | Names containing `Production` anywhere. |
+	// | `"^Production$"` | The exact name `Production`. |
+	// | `"^Production.*"` | Names that start with `Production`. |
+	// | `"-DR$"` | Names that end with `-DR`. |
+	// | `"^Production-[0-9]+$"` | Names such as `Production-1` and `Production-42`. |
+	// | `".*"` | Every subscription name. |
+	// | `"^prod\\.v2\\+\\[blue\\]$"` | The exact name `prod.v2+[blue]`. |
+	//
+	// `*` alone is not a valid regular expression. Use `.*` to match any sequence of
+	// characters.
+	//
+	// Terraform quoted strings process backslash escapes before passing the value to the
+	// provider. Write `\\` in a quoted HCL string when the regular expression needs one
+	// backslash. For example, `"^prod\\.v2$"` passes the regular expression `^prod\.v2$`,
+	// which matches the exact name `prod.v2`. Terraform heredoc strings can be used when
+	// you want to write regular expression backslashes without doubling them.
+	NamePattern pulumi.StringPtrInput `pulumi:"namePattern"`
+}
+
+func (GetSubscriptionsFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSubscriptionsFilter)(nil)).Elem()
+}
+
+func (i GetSubscriptionsFilterArgs) ToGetSubscriptionsFilterOutput() GetSubscriptionsFilterOutput {
+	return i.ToGetSubscriptionsFilterOutputWithContext(context.Background())
+}
+
+func (i GetSubscriptionsFilterArgs) ToGetSubscriptionsFilterOutputWithContext(ctx context.Context) GetSubscriptionsFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSubscriptionsFilterOutput)
+}
+
+// GetSubscriptionsFilterArrayInput is an input type that accepts GetSubscriptionsFilterArray and GetSubscriptionsFilterArrayOutput values.
+// You can construct a concrete instance of `GetSubscriptionsFilterArrayInput` via:
+//
+//	GetSubscriptionsFilterArray{ GetSubscriptionsFilterArgs{...} }
+type GetSubscriptionsFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetSubscriptionsFilterArrayOutput() GetSubscriptionsFilterArrayOutput
+	ToGetSubscriptionsFilterArrayOutputWithContext(context.Context) GetSubscriptionsFilterArrayOutput
+}
+
+type GetSubscriptionsFilterArray []GetSubscriptionsFilterInput
+
+func (GetSubscriptionsFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSubscriptionsFilter)(nil)).Elem()
+}
+
+func (i GetSubscriptionsFilterArray) ToGetSubscriptionsFilterArrayOutput() GetSubscriptionsFilterArrayOutput {
+	return i.ToGetSubscriptionsFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetSubscriptionsFilterArray) ToGetSubscriptionsFilterArrayOutputWithContext(ctx context.Context) GetSubscriptionsFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSubscriptionsFilterArrayOutput)
+}
+
+type GetSubscriptionsFilterOutput struct{ *pulumi.OutputState }
+
+func (GetSubscriptionsFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSubscriptionsFilter)(nil)).Elem()
+}
+
+func (o GetSubscriptionsFilterOutput) ToGetSubscriptionsFilterOutput() GetSubscriptionsFilterOutput {
+	return o
+}
+
+func (o GetSubscriptionsFilterOutput) ToGetSubscriptionsFilterOutputWithContext(ctx context.Context) GetSubscriptionsFilterOutput {
+	return o
+}
+
+// An exact, case-sensitive subscription name. The name must not be empty.
+func (o GetSubscriptionsFilterOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetSubscriptionsFilter) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// A non-empty, case-sensitive regular expression using Go regular expression syntax. Matching is unanchored by default. Use `^` and `$` to control whether the expression must match the beginning, end, or complete name.
+//
+// Example `namePattern` values:
+//
+// | HCL value | Matches |
+// | --- | --- |
+// | `"Production"` | Names containing `Production` anywhere. |
+// | `"^Production$"` | The exact name `Production`. |
+// | `"^Production.*"` | Names that start with `Production`. |
+// | `"-DR$"` | Names that end with `-DR`. |
+// | `"^Production-[0-9]+$"` | Names such as `Production-1` and `Production-42`. |
+// | `".*"` | Every subscription name. |
+// | `"^prod\\.v2\\+\\[blue\\]$"` | The exact name `prod.v2+[blue]`. |
+//
+// `*` alone is not a valid regular expression. Use `.*` to match any sequence of
+// characters.
+//
+// Terraform quoted strings process backslash escapes before passing the value to the
+// provider. Write `\\` in a quoted HCL string when the regular expression needs one
+// backslash. For example, `"^prod\\.v2$"` passes the regular expression `^prod\.v2$`,
+// which matches the exact name `prod.v2`. Terraform heredoc strings can be used when
+// you want to write regular expression backslashes without doubling them.
+func (o GetSubscriptionsFilterOutput) NamePattern() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetSubscriptionsFilter) *string { return v.NamePattern }).(pulumi.StringPtrOutput)
+}
+
+type GetSubscriptionsFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSubscriptionsFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSubscriptionsFilter)(nil)).Elem()
+}
+
+func (o GetSubscriptionsFilterArrayOutput) ToGetSubscriptionsFilterArrayOutput() GetSubscriptionsFilterArrayOutput {
+	return o
+}
+
+func (o GetSubscriptionsFilterArrayOutput) ToGetSubscriptionsFilterArrayOutputWithContext(ctx context.Context) GetSubscriptionsFilterArrayOutput {
+	return o
+}
+
+func (o GetSubscriptionsFilterArrayOutput) Index(i pulumi.IntInput) GetSubscriptionsFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSubscriptionsFilter {
+		return vs[0].([]GetSubscriptionsFilter)[vs[1].(int)]
+	}).(GetSubscriptionsFilterOutput)
+}
+
+type GetSubscriptionsSubscription struct {
+	// A cloud provider object, documented below.
+	CloudProviders []GetSubscriptionsSubscriptionCloudProvider `pulumi:"cloudProviders"`
+	// The ARN of the IAM role used by the subscription to access the AWS KMS customer managed key. Grant this role access to your KMS key through its key policy for AWS subscriptions.
+	CustomerManagedKeyAwsRoleArn string `pulumi:"customerManagedKeyAwsRoleArn"`
+	// The deletion grace period for the customer managed key, for example `immediate` or `15-minutes`.
+	CustomerManagedKeyDeletionGracePeriod string `pulumi:"customerManagedKeyDeletionGracePeriod"`
+	// Whether customer managed key encryption is enabled for the subscription.
+	CustomerManagedKeyEnabled bool `pulumi:"customerManagedKeyEnabled"`
+	// The Redis service account principal associated with the subscription. Use this principal to grant access to the customer managed encryption key for GCP subscriptions.
+	CustomerManagedKeyRedisServiceAccount string `pulumi:"customerManagedKeyRedisServiceAccount"`
+	// The identifier of the subscription.
+	Id string `pulumi:"id"`
+	// Memory storage preference. Either `ram` or `ram-and-flash`.
+	MemoryStorage string `pulumi:"memoryStorage"`
+	// An exact, case-sensitive subscription name. The name must not be empty.
+	Name string `pulumi:"name"`
+	// The number of databases that are linked to the subscription.
+	NumberOfDatabases int `pulumi:"numberOfDatabases"`
+	// Payment method for the subscription. Either `credit-card` or `marketplace`.
+	PaymentMethod string `pulumi:"paymentMethod"`
+	// A valid payment method pre-defined in the current account.
+	PaymentMethodId string `pulumi:"paymentMethodId"`
+	// The Prometheus scrape endpoint for databases in the subscription.
+	PrometheusEndpoint string `pulumi:"prometheusEndpoint"`
+	// Whether public endpoint access is enabled for databases in the subscription.
+	PublicEndpointAccess bool `pulumi:"publicEndpointAccess"`
+	// Current status of the subscription.
+	Status string `pulumi:"status"`
+}
+
+// GetSubscriptionsSubscriptionInput is an input type that accepts GetSubscriptionsSubscriptionArgs and GetSubscriptionsSubscriptionOutput values.
+// You can construct a concrete instance of `GetSubscriptionsSubscriptionInput` via:
+//
+//	GetSubscriptionsSubscriptionArgs{...}
+type GetSubscriptionsSubscriptionInput interface {
+	pulumi.Input
+
+	ToGetSubscriptionsSubscriptionOutput() GetSubscriptionsSubscriptionOutput
+	ToGetSubscriptionsSubscriptionOutputWithContext(context.Context) GetSubscriptionsSubscriptionOutput
+}
+
+type GetSubscriptionsSubscriptionArgs struct {
+	// A cloud provider object, documented below.
+	CloudProviders GetSubscriptionsSubscriptionCloudProviderArrayInput `pulumi:"cloudProviders"`
+	// The ARN of the IAM role used by the subscription to access the AWS KMS customer managed key. Grant this role access to your KMS key through its key policy for AWS subscriptions.
+	CustomerManagedKeyAwsRoleArn pulumi.StringInput `pulumi:"customerManagedKeyAwsRoleArn"`
+	// The deletion grace period for the customer managed key, for example `immediate` or `15-minutes`.
+	CustomerManagedKeyDeletionGracePeriod pulumi.StringInput `pulumi:"customerManagedKeyDeletionGracePeriod"`
+	// Whether customer managed key encryption is enabled for the subscription.
+	CustomerManagedKeyEnabled pulumi.BoolInput `pulumi:"customerManagedKeyEnabled"`
+	// The Redis service account principal associated with the subscription. Use this principal to grant access to the customer managed encryption key for GCP subscriptions.
+	CustomerManagedKeyRedisServiceAccount pulumi.StringInput `pulumi:"customerManagedKeyRedisServiceAccount"`
+	// The identifier of the subscription.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Memory storage preference. Either `ram` or `ram-and-flash`.
+	MemoryStorage pulumi.StringInput `pulumi:"memoryStorage"`
+	// An exact, case-sensitive subscription name. The name must not be empty.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The number of databases that are linked to the subscription.
+	NumberOfDatabases pulumi.IntInput `pulumi:"numberOfDatabases"`
+	// Payment method for the subscription. Either `credit-card` or `marketplace`.
+	PaymentMethod pulumi.StringInput `pulumi:"paymentMethod"`
+	// A valid payment method pre-defined in the current account.
+	PaymentMethodId pulumi.StringInput `pulumi:"paymentMethodId"`
+	// The Prometheus scrape endpoint for databases in the subscription.
+	PrometheusEndpoint pulumi.StringInput `pulumi:"prometheusEndpoint"`
+	// Whether public endpoint access is enabled for databases in the subscription.
+	PublicEndpointAccess pulumi.BoolInput `pulumi:"publicEndpointAccess"`
+	// Current status of the subscription.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetSubscriptionsSubscriptionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSubscriptionsSubscription)(nil)).Elem()
+}
+
+func (i GetSubscriptionsSubscriptionArgs) ToGetSubscriptionsSubscriptionOutput() GetSubscriptionsSubscriptionOutput {
+	return i.ToGetSubscriptionsSubscriptionOutputWithContext(context.Background())
+}
+
+func (i GetSubscriptionsSubscriptionArgs) ToGetSubscriptionsSubscriptionOutputWithContext(ctx context.Context) GetSubscriptionsSubscriptionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSubscriptionsSubscriptionOutput)
+}
+
+// GetSubscriptionsSubscriptionArrayInput is an input type that accepts GetSubscriptionsSubscriptionArray and GetSubscriptionsSubscriptionArrayOutput values.
+// You can construct a concrete instance of `GetSubscriptionsSubscriptionArrayInput` via:
+//
+//	GetSubscriptionsSubscriptionArray{ GetSubscriptionsSubscriptionArgs{...} }
+type GetSubscriptionsSubscriptionArrayInput interface {
+	pulumi.Input
+
+	ToGetSubscriptionsSubscriptionArrayOutput() GetSubscriptionsSubscriptionArrayOutput
+	ToGetSubscriptionsSubscriptionArrayOutputWithContext(context.Context) GetSubscriptionsSubscriptionArrayOutput
+}
+
+type GetSubscriptionsSubscriptionArray []GetSubscriptionsSubscriptionInput
+
+func (GetSubscriptionsSubscriptionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSubscriptionsSubscription)(nil)).Elem()
+}
+
+func (i GetSubscriptionsSubscriptionArray) ToGetSubscriptionsSubscriptionArrayOutput() GetSubscriptionsSubscriptionArrayOutput {
+	return i.ToGetSubscriptionsSubscriptionArrayOutputWithContext(context.Background())
+}
+
+func (i GetSubscriptionsSubscriptionArray) ToGetSubscriptionsSubscriptionArrayOutputWithContext(ctx context.Context) GetSubscriptionsSubscriptionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSubscriptionsSubscriptionArrayOutput)
+}
+
+type GetSubscriptionsSubscriptionOutput struct{ *pulumi.OutputState }
+
+func (GetSubscriptionsSubscriptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSubscriptionsSubscription)(nil)).Elem()
+}
+
+func (o GetSubscriptionsSubscriptionOutput) ToGetSubscriptionsSubscriptionOutput() GetSubscriptionsSubscriptionOutput {
+	return o
+}
+
+func (o GetSubscriptionsSubscriptionOutput) ToGetSubscriptionsSubscriptionOutputWithContext(ctx context.Context) GetSubscriptionsSubscriptionOutput {
+	return o
+}
+
+// A cloud provider object, documented below.
+func (o GetSubscriptionsSubscriptionOutput) CloudProviders() GetSubscriptionsSubscriptionCloudProviderArrayOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscription) []GetSubscriptionsSubscriptionCloudProvider {
+		return v.CloudProviders
+	}).(GetSubscriptionsSubscriptionCloudProviderArrayOutput)
+}
+
+// The ARN of the IAM role used by the subscription to access the AWS KMS customer managed key. Grant this role access to your KMS key through its key policy for AWS subscriptions.
+func (o GetSubscriptionsSubscriptionOutput) CustomerManagedKeyAwsRoleArn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscription) string { return v.CustomerManagedKeyAwsRoleArn }).(pulumi.StringOutput)
+}
+
+// The deletion grace period for the customer managed key, for example `immediate` or `15-minutes`.
+func (o GetSubscriptionsSubscriptionOutput) CustomerManagedKeyDeletionGracePeriod() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscription) string { return v.CustomerManagedKeyDeletionGracePeriod }).(pulumi.StringOutput)
+}
+
+// Whether customer managed key encryption is enabled for the subscription.
+func (o GetSubscriptionsSubscriptionOutput) CustomerManagedKeyEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscription) bool { return v.CustomerManagedKeyEnabled }).(pulumi.BoolOutput)
+}
+
+// The Redis service account principal associated with the subscription. Use this principal to grant access to the customer managed encryption key for GCP subscriptions.
+func (o GetSubscriptionsSubscriptionOutput) CustomerManagedKeyRedisServiceAccount() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscription) string { return v.CustomerManagedKeyRedisServiceAccount }).(pulumi.StringOutput)
+}
+
+// The identifier of the subscription.
+func (o GetSubscriptionsSubscriptionOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscription) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Memory storage preference. Either `ram` or `ram-and-flash`.
+func (o GetSubscriptionsSubscriptionOutput) MemoryStorage() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscription) string { return v.MemoryStorage }).(pulumi.StringOutput)
+}
+
+// An exact, case-sensitive subscription name. The name must not be empty.
+func (o GetSubscriptionsSubscriptionOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscription) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The number of databases that are linked to the subscription.
+func (o GetSubscriptionsSubscriptionOutput) NumberOfDatabases() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscription) int { return v.NumberOfDatabases }).(pulumi.IntOutput)
+}
+
+// Payment method for the subscription. Either `credit-card` or `marketplace`.
+func (o GetSubscriptionsSubscriptionOutput) PaymentMethod() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscription) string { return v.PaymentMethod }).(pulumi.StringOutput)
+}
+
+// A valid payment method pre-defined in the current account.
+func (o GetSubscriptionsSubscriptionOutput) PaymentMethodId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscription) string { return v.PaymentMethodId }).(pulumi.StringOutput)
+}
+
+// The Prometheus scrape endpoint for databases in the subscription.
+func (o GetSubscriptionsSubscriptionOutput) PrometheusEndpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscription) string { return v.PrometheusEndpoint }).(pulumi.StringOutput)
+}
+
+// Whether public endpoint access is enabled for databases in the subscription.
+func (o GetSubscriptionsSubscriptionOutput) PublicEndpointAccess() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscription) bool { return v.PublicEndpointAccess }).(pulumi.BoolOutput)
+}
+
+// Current status of the subscription.
+func (o GetSubscriptionsSubscriptionOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscription) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetSubscriptionsSubscriptionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSubscriptionsSubscriptionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSubscriptionsSubscription)(nil)).Elem()
+}
+
+func (o GetSubscriptionsSubscriptionArrayOutput) ToGetSubscriptionsSubscriptionArrayOutput() GetSubscriptionsSubscriptionArrayOutput {
+	return o
+}
+
+func (o GetSubscriptionsSubscriptionArrayOutput) ToGetSubscriptionsSubscriptionArrayOutputWithContext(ctx context.Context) GetSubscriptionsSubscriptionArrayOutput {
+	return o
+}
+
+func (o GetSubscriptionsSubscriptionArrayOutput) Index(i pulumi.IntInput) GetSubscriptionsSubscriptionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSubscriptionsSubscription {
+		return vs[0].([]GetSubscriptionsSubscription)[vs[1].(int)]
+	}).(GetSubscriptionsSubscriptionOutput)
+}
+
+type GetSubscriptionsSubscriptionCloudProvider struct {
+	// AWS account ID associated with the subscription. This attribute applies to AWS subscriptions only.
+	AwsAccountId string `pulumi:"awsAccountId"`
+	// Cloud account identifier. A value of `1` means the subscription uses a Redis internal cloud account.
+	CloudAccountId string `pulumi:"cloudAccountId"`
+	// The cloud provider used by the subscription. Either `AWS` or `GCP`.
+	Provider string `pulumi:"provider"`
+	// Deployment region as defined by the cloud provider.
+	Regions []GetSubscriptionsSubscriptionCloudProviderRegion `pulumi:"regions"`
+	// A string map of tags associated with the subscription's cloud resources. This attribute is populated for Bring Your Own Cloud subscriptions only.
+	ResourceTags map[string]string `pulumi:"resourceTags"`
+}
+
+// GetSubscriptionsSubscriptionCloudProviderInput is an input type that accepts GetSubscriptionsSubscriptionCloudProviderArgs and GetSubscriptionsSubscriptionCloudProviderOutput values.
+// You can construct a concrete instance of `GetSubscriptionsSubscriptionCloudProviderInput` via:
+//
+//	GetSubscriptionsSubscriptionCloudProviderArgs{...}
+type GetSubscriptionsSubscriptionCloudProviderInput interface {
+	pulumi.Input
+
+	ToGetSubscriptionsSubscriptionCloudProviderOutput() GetSubscriptionsSubscriptionCloudProviderOutput
+	ToGetSubscriptionsSubscriptionCloudProviderOutputWithContext(context.Context) GetSubscriptionsSubscriptionCloudProviderOutput
+}
+
+type GetSubscriptionsSubscriptionCloudProviderArgs struct {
+	// AWS account ID associated with the subscription. This attribute applies to AWS subscriptions only.
+	AwsAccountId pulumi.StringInput `pulumi:"awsAccountId"`
+	// Cloud account identifier. A value of `1` means the subscription uses a Redis internal cloud account.
+	CloudAccountId pulumi.StringInput `pulumi:"cloudAccountId"`
+	// The cloud provider used by the subscription. Either `AWS` or `GCP`.
+	Provider pulumi.StringInput `pulumi:"provider"`
+	// Deployment region as defined by the cloud provider.
+	Regions GetSubscriptionsSubscriptionCloudProviderRegionArrayInput `pulumi:"regions"`
+	// A string map of tags associated with the subscription's cloud resources. This attribute is populated for Bring Your Own Cloud subscriptions only.
+	ResourceTags pulumi.StringMapInput `pulumi:"resourceTags"`
+}
+
+func (GetSubscriptionsSubscriptionCloudProviderArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSubscriptionsSubscriptionCloudProvider)(nil)).Elem()
+}
+
+func (i GetSubscriptionsSubscriptionCloudProviderArgs) ToGetSubscriptionsSubscriptionCloudProviderOutput() GetSubscriptionsSubscriptionCloudProviderOutput {
+	return i.ToGetSubscriptionsSubscriptionCloudProviderOutputWithContext(context.Background())
+}
+
+func (i GetSubscriptionsSubscriptionCloudProviderArgs) ToGetSubscriptionsSubscriptionCloudProviderOutputWithContext(ctx context.Context) GetSubscriptionsSubscriptionCloudProviderOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSubscriptionsSubscriptionCloudProviderOutput)
+}
+
+// GetSubscriptionsSubscriptionCloudProviderArrayInput is an input type that accepts GetSubscriptionsSubscriptionCloudProviderArray and GetSubscriptionsSubscriptionCloudProviderArrayOutput values.
+// You can construct a concrete instance of `GetSubscriptionsSubscriptionCloudProviderArrayInput` via:
+//
+//	GetSubscriptionsSubscriptionCloudProviderArray{ GetSubscriptionsSubscriptionCloudProviderArgs{...} }
+type GetSubscriptionsSubscriptionCloudProviderArrayInput interface {
+	pulumi.Input
+
+	ToGetSubscriptionsSubscriptionCloudProviderArrayOutput() GetSubscriptionsSubscriptionCloudProviderArrayOutput
+	ToGetSubscriptionsSubscriptionCloudProviderArrayOutputWithContext(context.Context) GetSubscriptionsSubscriptionCloudProviderArrayOutput
+}
+
+type GetSubscriptionsSubscriptionCloudProviderArray []GetSubscriptionsSubscriptionCloudProviderInput
+
+func (GetSubscriptionsSubscriptionCloudProviderArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSubscriptionsSubscriptionCloudProvider)(nil)).Elem()
+}
+
+func (i GetSubscriptionsSubscriptionCloudProviderArray) ToGetSubscriptionsSubscriptionCloudProviderArrayOutput() GetSubscriptionsSubscriptionCloudProviderArrayOutput {
+	return i.ToGetSubscriptionsSubscriptionCloudProviderArrayOutputWithContext(context.Background())
+}
+
+func (i GetSubscriptionsSubscriptionCloudProviderArray) ToGetSubscriptionsSubscriptionCloudProviderArrayOutputWithContext(ctx context.Context) GetSubscriptionsSubscriptionCloudProviderArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSubscriptionsSubscriptionCloudProviderArrayOutput)
+}
+
+type GetSubscriptionsSubscriptionCloudProviderOutput struct{ *pulumi.OutputState }
+
+func (GetSubscriptionsSubscriptionCloudProviderOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSubscriptionsSubscriptionCloudProvider)(nil)).Elem()
+}
+
+func (o GetSubscriptionsSubscriptionCloudProviderOutput) ToGetSubscriptionsSubscriptionCloudProviderOutput() GetSubscriptionsSubscriptionCloudProviderOutput {
+	return o
+}
+
+func (o GetSubscriptionsSubscriptionCloudProviderOutput) ToGetSubscriptionsSubscriptionCloudProviderOutputWithContext(ctx context.Context) GetSubscriptionsSubscriptionCloudProviderOutput {
+	return o
+}
+
+// AWS account ID associated with the subscription. This attribute applies to AWS subscriptions only.
+func (o GetSubscriptionsSubscriptionCloudProviderOutput) AwsAccountId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscriptionCloudProvider) string { return v.AwsAccountId }).(pulumi.StringOutput)
+}
+
+// Cloud account identifier. A value of `1` means the subscription uses a Redis internal cloud account.
+func (o GetSubscriptionsSubscriptionCloudProviderOutput) CloudAccountId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscriptionCloudProvider) string { return v.CloudAccountId }).(pulumi.StringOutput)
+}
+
+// The cloud provider used by the subscription. Either `AWS` or `GCP`.
+func (o GetSubscriptionsSubscriptionCloudProviderOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscriptionCloudProvider) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+// Deployment region as defined by the cloud provider.
+func (o GetSubscriptionsSubscriptionCloudProviderOutput) Regions() GetSubscriptionsSubscriptionCloudProviderRegionArrayOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscriptionCloudProvider) []GetSubscriptionsSubscriptionCloudProviderRegion {
+		return v.Regions
+	}).(GetSubscriptionsSubscriptionCloudProviderRegionArrayOutput)
+}
+
+// A string map of tags associated with the subscription's cloud resources. This attribute is populated for Bring Your Own Cloud subscriptions only.
+func (o GetSubscriptionsSubscriptionCloudProviderOutput) ResourceTags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscriptionCloudProvider) map[string]string { return v.ResourceTags }).(pulumi.StringMapOutput)
+}
+
+type GetSubscriptionsSubscriptionCloudProviderArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSubscriptionsSubscriptionCloudProviderArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSubscriptionsSubscriptionCloudProvider)(nil)).Elem()
+}
+
+func (o GetSubscriptionsSubscriptionCloudProviderArrayOutput) ToGetSubscriptionsSubscriptionCloudProviderArrayOutput() GetSubscriptionsSubscriptionCloudProviderArrayOutput {
+	return o
+}
+
+func (o GetSubscriptionsSubscriptionCloudProviderArrayOutput) ToGetSubscriptionsSubscriptionCloudProviderArrayOutputWithContext(ctx context.Context) GetSubscriptionsSubscriptionCloudProviderArrayOutput {
+	return o
+}
+
+func (o GetSubscriptionsSubscriptionCloudProviderArrayOutput) Index(i pulumi.IntInput) GetSubscriptionsSubscriptionCloudProviderOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSubscriptionsSubscriptionCloudProvider {
+		return vs[0].([]GetSubscriptionsSubscriptionCloudProvider)[vs[1].(int)]
+	}).(GetSubscriptionsSubscriptionCloudProviderOutput)
+}
+
+type GetSubscriptionsSubscriptionCloudProviderRegion struct {
+	// Whether the subscription is deployed across multiple availability zones in the region.
+	MultipleAvailabilityZones bool `pulumi:"multipleAvailabilityZones"`
+	// The VPC ID for the generated network.
+	NetworkingVpcId string `pulumi:"networkingVpcId"`
+	// Generated network configuration, documented below.
+	Networks []GetSubscriptionsSubscriptionCloudProviderRegionNetwork `pulumi:"networks"`
+	// The availability zones used by the subscription.
+	PreferredAvailabilityZones []string `pulumi:"preferredAvailabilityZones"`
+	// Deployment region as defined by the cloud provider.
+	Region string `pulumi:"region"`
+}
+
+// GetSubscriptionsSubscriptionCloudProviderRegionInput is an input type that accepts GetSubscriptionsSubscriptionCloudProviderRegionArgs and GetSubscriptionsSubscriptionCloudProviderRegionOutput values.
+// You can construct a concrete instance of `GetSubscriptionsSubscriptionCloudProviderRegionInput` via:
+//
+//	GetSubscriptionsSubscriptionCloudProviderRegionArgs{...}
+type GetSubscriptionsSubscriptionCloudProviderRegionInput interface {
+	pulumi.Input
+
+	ToGetSubscriptionsSubscriptionCloudProviderRegionOutput() GetSubscriptionsSubscriptionCloudProviderRegionOutput
+	ToGetSubscriptionsSubscriptionCloudProviderRegionOutputWithContext(context.Context) GetSubscriptionsSubscriptionCloudProviderRegionOutput
+}
+
+type GetSubscriptionsSubscriptionCloudProviderRegionArgs struct {
+	// Whether the subscription is deployed across multiple availability zones in the region.
+	MultipleAvailabilityZones pulumi.BoolInput `pulumi:"multipleAvailabilityZones"`
+	// The VPC ID for the generated network.
+	NetworkingVpcId pulumi.StringInput `pulumi:"networkingVpcId"`
+	// Generated network configuration, documented below.
+	Networks GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayInput `pulumi:"networks"`
+	// The availability zones used by the subscription.
+	PreferredAvailabilityZones pulumi.StringArrayInput `pulumi:"preferredAvailabilityZones"`
+	// Deployment region as defined by the cloud provider.
+	Region pulumi.StringInput `pulumi:"region"`
+}
+
+func (GetSubscriptionsSubscriptionCloudProviderRegionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSubscriptionsSubscriptionCloudProviderRegion)(nil)).Elem()
+}
+
+func (i GetSubscriptionsSubscriptionCloudProviderRegionArgs) ToGetSubscriptionsSubscriptionCloudProviderRegionOutput() GetSubscriptionsSubscriptionCloudProviderRegionOutput {
+	return i.ToGetSubscriptionsSubscriptionCloudProviderRegionOutputWithContext(context.Background())
+}
+
+func (i GetSubscriptionsSubscriptionCloudProviderRegionArgs) ToGetSubscriptionsSubscriptionCloudProviderRegionOutputWithContext(ctx context.Context) GetSubscriptionsSubscriptionCloudProviderRegionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSubscriptionsSubscriptionCloudProviderRegionOutput)
+}
+
+// GetSubscriptionsSubscriptionCloudProviderRegionArrayInput is an input type that accepts GetSubscriptionsSubscriptionCloudProviderRegionArray and GetSubscriptionsSubscriptionCloudProviderRegionArrayOutput values.
+// You can construct a concrete instance of `GetSubscriptionsSubscriptionCloudProviderRegionArrayInput` via:
+//
+//	GetSubscriptionsSubscriptionCloudProviderRegionArray{ GetSubscriptionsSubscriptionCloudProviderRegionArgs{...} }
+type GetSubscriptionsSubscriptionCloudProviderRegionArrayInput interface {
+	pulumi.Input
+
+	ToGetSubscriptionsSubscriptionCloudProviderRegionArrayOutput() GetSubscriptionsSubscriptionCloudProviderRegionArrayOutput
+	ToGetSubscriptionsSubscriptionCloudProviderRegionArrayOutputWithContext(context.Context) GetSubscriptionsSubscriptionCloudProviderRegionArrayOutput
+}
+
+type GetSubscriptionsSubscriptionCloudProviderRegionArray []GetSubscriptionsSubscriptionCloudProviderRegionInput
+
+func (GetSubscriptionsSubscriptionCloudProviderRegionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSubscriptionsSubscriptionCloudProviderRegion)(nil)).Elem()
+}
+
+func (i GetSubscriptionsSubscriptionCloudProviderRegionArray) ToGetSubscriptionsSubscriptionCloudProviderRegionArrayOutput() GetSubscriptionsSubscriptionCloudProviderRegionArrayOutput {
+	return i.ToGetSubscriptionsSubscriptionCloudProviderRegionArrayOutputWithContext(context.Background())
+}
+
+func (i GetSubscriptionsSubscriptionCloudProviderRegionArray) ToGetSubscriptionsSubscriptionCloudProviderRegionArrayOutputWithContext(ctx context.Context) GetSubscriptionsSubscriptionCloudProviderRegionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSubscriptionsSubscriptionCloudProviderRegionArrayOutput)
+}
+
+type GetSubscriptionsSubscriptionCloudProviderRegionOutput struct{ *pulumi.OutputState }
+
+func (GetSubscriptionsSubscriptionCloudProviderRegionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSubscriptionsSubscriptionCloudProviderRegion)(nil)).Elem()
+}
+
+func (o GetSubscriptionsSubscriptionCloudProviderRegionOutput) ToGetSubscriptionsSubscriptionCloudProviderRegionOutput() GetSubscriptionsSubscriptionCloudProviderRegionOutput {
+	return o
+}
+
+func (o GetSubscriptionsSubscriptionCloudProviderRegionOutput) ToGetSubscriptionsSubscriptionCloudProviderRegionOutputWithContext(ctx context.Context) GetSubscriptionsSubscriptionCloudProviderRegionOutput {
+	return o
+}
+
+// Whether the subscription is deployed across multiple availability zones in the region.
+func (o GetSubscriptionsSubscriptionCloudProviderRegionOutput) MultipleAvailabilityZones() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscriptionCloudProviderRegion) bool { return v.MultipleAvailabilityZones }).(pulumi.BoolOutput)
+}
+
+// The VPC ID for the generated network.
+func (o GetSubscriptionsSubscriptionCloudProviderRegionOutput) NetworkingVpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscriptionCloudProviderRegion) string { return v.NetworkingVpcId }).(pulumi.StringOutput)
+}
+
+// Generated network configuration, documented below.
+func (o GetSubscriptionsSubscriptionCloudProviderRegionOutput) Networks() GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscriptionCloudProviderRegion) []GetSubscriptionsSubscriptionCloudProviderRegionNetwork {
+		return v.Networks
+	}).(GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput)
+}
+
+// The availability zones used by the subscription.
+func (o GetSubscriptionsSubscriptionCloudProviderRegionOutput) PreferredAvailabilityZones() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscriptionCloudProviderRegion) []string { return v.PreferredAvailabilityZones }).(pulumi.StringArrayOutput)
+}
+
+// Deployment region as defined by the cloud provider.
+func (o GetSubscriptionsSubscriptionCloudProviderRegionOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscriptionCloudProviderRegion) string { return v.Region }).(pulumi.StringOutput)
+}
+
+type GetSubscriptionsSubscriptionCloudProviderRegionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSubscriptionsSubscriptionCloudProviderRegionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSubscriptionsSubscriptionCloudProviderRegion)(nil)).Elem()
+}
+
+func (o GetSubscriptionsSubscriptionCloudProviderRegionArrayOutput) ToGetSubscriptionsSubscriptionCloudProviderRegionArrayOutput() GetSubscriptionsSubscriptionCloudProviderRegionArrayOutput {
+	return o
+}
+
+func (o GetSubscriptionsSubscriptionCloudProviderRegionArrayOutput) ToGetSubscriptionsSubscriptionCloudProviderRegionArrayOutputWithContext(ctx context.Context) GetSubscriptionsSubscriptionCloudProviderRegionArrayOutput {
+	return o
+}
+
+func (o GetSubscriptionsSubscriptionCloudProviderRegionArrayOutput) Index(i pulumi.IntInput) GetSubscriptionsSubscriptionCloudProviderRegionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSubscriptionsSubscriptionCloudProviderRegion {
+		return vs[0].([]GetSubscriptionsSubscriptionCloudProviderRegion)[vs[1].(int)]
+	}).(GetSubscriptionsSubscriptionCloudProviderRegionOutput)
+}
+
+type GetSubscriptionsSubscriptionCloudProviderRegionNetwork struct {
+	// The deployment CIDR for the generated network.
+	NetworkingDeploymentCidr string `pulumi:"networkingDeploymentCidr"`
+	// The subnet into which the subscription is deployed.
+	NetworkingSubnetId string `pulumi:"networkingSubnetId"`
+	// The VPC ID for the generated network.
+	NetworkingVpcId string `pulumi:"networkingVpcId"`
+}
+
+// GetSubscriptionsSubscriptionCloudProviderRegionNetworkInput is an input type that accepts GetSubscriptionsSubscriptionCloudProviderRegionNetworkArgs and GetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput values.
+// You can construct a concrete instance of `GetSubscriptionsSubscriptionCloudProviderRegionNetworkInput` via:
+//
+//	GetSubscriptionsSubscriptionCloudProviderRegionNetworkArgs{...}
+type GetSubscriptionsSubscriptionCloudProviderRegionNetworkInput interface {
+	pulumi.Input
+
+	ToGetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput() GetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput
+	ToGetSubscriptionsSubscriptionCloudProviderRegionNetworkOutputWithContext(context.Context) GetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput
+}
+
+type GetSubscriptionsSubscriptionCloudProviderRegionNetworkArgs struct {
+	// The deployment CIDR for the generated network.
+	NetworkingDeploymentCidr pulumi.StringInput `pulumi:"networkingDeploymentCidr"`
+	// The subnet into which the subscription is deployed.
+	NetworkingSubnetId pulumi.StringInput `pulumi:"networkingSubnetId"`
+	// The VPC ID for the generated network.
+	NetworkingVpcId pulumi.StringInput `pulumi:"networkingVpcId"`
+}
+
+func (GetSubscriptionsSubscriptionCloudProviderRegionNetworkArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSubscriptionsSubscriptionCloudProviderRegionNetwork)(nil)).Elem()
+}
+
+func (i GetSubscriptionsSubscriptionCloudProviderRegionNetworkArgs) ToGetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput() GetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput {
+	return i.ToGetSubscriptionsSubscriptionCloudProviderRegionNetworkOutputWithContext(context.Background())
+}
+
+func (i GetSubscriptionsSubscriptionCloudProviderRegionNetworkArgs) ToGetSubscriptionsSubscriptionCloudProviderRegionNetworkOutputWithContext(ctx context.Context) GetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput)
+}
+
+// GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayInput is an input type that accepts GetSubscriptionsSubscriptionCloudProviderRegionNetworkArray and GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput values.
+// You can construct a concrete instance of `GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayInput` via:
+//
+//	GetSubscriptionsSubscriptionCloudProviderRegionNetworkArray{ GetSubscriptionsSubscriptionCloudProviderRegionNetworkArgs{...} }
+type GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayInput interface {
+	pulumi.Input
+
+	ToGetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput() GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput
+	ToGetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutputWithContext(context.Context) GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput
+}
+
+type GetSubscriptionsSubscriptionCloudProviderRegionNetworkArray []GetSubscriptionsSubscriptionCloudProviderRegionNetworkInput
+
+func (GetSubscriptionsSubscriptionCloudProviderRegionNetworkArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSubscriptionsSubscriptionCloudProviderRegionNetwork)(nil)).Elem()
+}
+
+func (i GetSubscriptionsSubscriptionCloudProviderRegionNetworkArray) ToGetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput() GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput {
+	return i.ToGetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutputWithContext(context.Background())
+}
+
+func (i GetSubscriptionsSubscriptionCloudProviderRegionNetworkArray) ToGetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutputWithContext(ctx context.Context) GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput)
+}
+
+type GetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput struct{ *pulumi.OutputState }
+
+func (GetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSubscriptionsSubscriptionCloudProviderRegionNetwork)(nil)).Elem()
+}
+
+func (o GetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput) ToGetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput() GetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput {
+	return o
+}
+
+func (o GetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput) ToGetSubscriptionsSubscriptionCloudProviderRegionNetworkOutputWithContext(ctx context.Context) GetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput {
+	return o
+}
+
+// The deployment CIDR for the generated network.
+func (o GetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput) NetworkingDeploymentCidr() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscriptionCloudProviderRegionNetwork) string {
+		return v.NetworkingDeploymentCidr
+	}).(pulumi.StringOutput)
+}
+
+// The subnet into which the subscription is deployed.
+func (o GetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput) NetworkingSubnetId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscriptionCloudProviderRegionNetwork) string { return v.NetworkingSubnetId }).(pulumi.StringOutput)
+}
+
+// The VPC ID for the generated network.
+func (o GetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput) NetworkingVpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSubscriptionsSubscriptionCloudProviderRegionNetwork) string { return v.NetworkingVpcId }).(pulumi.StringOutput)
+}
+
+type GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSubscriptionsSubscriptionCloudProviderRegionNetwork)(nil)).Elem()
+}
+
+func (o GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput) ToGetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput() GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput {
+	return o
+}
+
+func (o GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput) ToGetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutputWithContext(ctx context.Context) GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput {
+	return o
+}
+
+func (o GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput) Index(i pulumi.IntInput) GetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSubscriptionsSubscriptionCloudProviderRegionNetwork {
+		return vs[0].([]GetSubscriptionsSubscriptionCloudProviderRegionNetwork)[vs[1].(int)]
+	}).(GetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput)
+}
+
 type GetTransitGatewayInvitationsInvitation struct {
 	// The AWS account ID that shared the Transit Gateway
 	AwsAccountId string `pulumi:"awsAccountId"`
@@ -15920,6 +19292,40 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*EssentialsDatabaseReplicaPtrInput)(nil)).Elem(), EssentialsDatabaseReplicaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EssentialsDatabaseReplicaSyncSourceInput)(nil)).Elem(), EssentialsDatabaseReplicaSyncSourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EssentialsDatabaseReplicaSyncSourceArrayInput)(nil)).Elem(), EssentialsDatabaseReplicaSyncSourceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryCustomMemoryTypeInput)(nil)).Elem(), IrisAgentMemoryCustomMemoryTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryCustomMemoryTypeArrayInput)(nil)).Elem(), IrisAgentMemoryCustomMemoryTypeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryCustomMemoryTypeFieldInput)(nil)).Elem(), IrisAgentMemoryCustomMemoryTypeFieldArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryCustomMemoryTypeFieldArrayInput)(nil)).Elem(), IrisAgentMemoryCustomMemoryTypeFieldArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryEndpointInput)(nil)).Elem(), IrisAgentMemoryEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryEndpointArrayInput)(nil)).Elem(), IrisAgentMemoryEndpointArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryExclusionsInput)(nil)).Elem(), IrisAgentMemoryExclusionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryExclusionsPtrInput)(nil)).Elem(), IrisAgentMemoryExclusionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryExclusionsBuiltInDetectorsInput)(nil)).Elem(), IrisAgentMemoryExclusionsBuiltInDetectorsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryExclusionsBuiltInDetectorsPtrInput)(nil)).Elem(), IrisAgentMemoryExclusionsBuiltInDetectorsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryExclusionsBuiltInDetectorsDetectorInput)(nil)).Elem(), IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayInput)(nil)).Elem(), IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryExclusionsCustomDetectorsInput)(nil)).Elem(), IrisAgentMemoryExclusionsCustomDetectorsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryExclusionsCustomDetectorsPtrInput)(nil)).Elem(), IrisAgentMemoryExclusionsCustomDetectorsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryExclusionsCustomDetectorsDetectorInput)(nil)).Elem(), IrisAgentMemoryExclusionsCustomDetectorsDetectorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayInput)(nil)).Elem(), IrisAgentMemoryExclusionsCustomDetectorsDetectorArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryExclusionsSemanticInput)(nil)).Elem(), IrisAgentMemoryExclusionsSemanticArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryExclusionsSemanticPtrInput)(nil)).Elem(), IrisAgentMemoryExclusionsSemanticArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryOwnershipInput)(nil)).Elem(), IrisAgentMemoryOwnershipArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryOwnershipPtrInput)(nil)).Elem(), IrisAgentMemoryOwnershipArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemorySummarizationInput)(nil)).Elem(), IrisAgentMemorySummarizationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemorySummarizationPtrInput)(nil)).Elem(), IrisAgentMemorySummarizationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemorySummarizationEventCountInput)(nil)).Elem(), IrisAgentMemorySummarizationEventCountArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemorySummarizationEventCountPtrInput)(nil)).Elem(), IrisAgentMemorySummarizationEventCountArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryTimeoutsInput)(nil)).Elem(), IrisAgentMemoryTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryTimeoutsPtrInput)(nil)).Elem(), IrisAgentMemoryTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryTypeFieldInput)(nil)).Elem(), IrisAgentMemoryTypeFieldArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryTypeFieldArrayInput)(nil)).Elem(), IrisAgentMemoryTypeFieldArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryTypeTimeoutsInput)(nil)).Elem(), IrisAgentMemoryTypeTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisAgentMemoryTypeTimeoutsPtrInput)(nil)).Elem(), IrisAgentMemoryTypeTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisIdentityApiKeyGrantInput)(nil)).Elem(), IrisIdentityApiKeyGrantArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisIdentityApiKeyGrantArrayInput)(nil)).Elem(), IrisIdentityApiKeyGrantArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisIdentityApiKeyTimeoutsInput)(nil)).Elem(), IrisIdentityApiKeyTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IrisIdentityApiKeyTimeoutsPtrInput)(nil)).Elem(), IrisIdentityApiKeyTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrivateLinkConnectionInput)(nil)).Elem(), PrivateLinkConnectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrivateLinkConnectionArrayInput)(nil)).Elem(), PrivateLinkConnectionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrivateLinkDatabaseInput)(nil)).Elem(), PrivateLinkDatabaseArgs{})
@@ -16062,6 +19468,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSubscriptionPeeringsPeeringArrayInput)(nil)).Elem(), GetSubscriptionPeeringsPeeringArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSubscriptionPricingInput)(nil)).Elem(), GetSubscriptionPricingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSubscriptionPricingArrayInput)(nil)).Elem(), GetSubscriptionPricingArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSubscriptionsFilterInput)(nil)).Elem(), GetSubscriptionsFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSubscriptionsFilterArrayInput)(nil)).Elem(), GetSubscriptionsFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSubscriptionsSubscriptionInput)(nil)).Elem(), GetSubscriptionsSubscriptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSubscriptionsSubscriptionArrayInput)(nil)).Elem(), GetSubscriptionsSubscriptionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSubscriptionsSubscriptionCloudProviderInput)(nil)).Elem(), GetSubscriptionsSubscriptionCloudProviderArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSubscriptionsSubscriptionCloudProviderArrayInput)(nil)).Elem(), GetSubscriptionsSubscriptionCloudProviderArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSubscriptionsSubscriptionCloudProviderRegionInput)(nil)).Elem(), GetSubscriptionsSubscriptionCloudProviderRegionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSubscriptionsSubscriptionCloudProviderRegionArrayInput)(nil)).Elem(), GetSubscriptionsSubscriptionCloudProviderRegionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSubscriptionsSubscriptionCloudProviderRegionNetworkInput)(nil)).Elem(), GetSubscriptionsSubscriptionCloudProviderRegionNetworkArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayInput)(nil)).Elem(), GetSubscriptionsSubscriptionCloudProviderRegionNetworkArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTransitGatewayInvitationsInvitationInput)(nil)).Elem(), GetTransitGatewayInvitationsInvitationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTransitGatewayInvitationsInvitationArrayInput)(nil)).Elem(), GetTransitGatewayInvitationsInvitationArray{})
 	pulumi.RegisterOutputType(AclRoleRuleOutput{})
@@ -16151,6 +19567,40 @@ func init() {
 	pulumi.RegisterOutputType(EssentialsDatabaseReplicaPtrOutput{})
 	pulumi.RegisterOutputType(EssentialsDatabaseReplicaSyncSourceOutput{})
 	pulumi.RegisterOutputType(EssentialsDatabaseReplicaSyncSourceArrayOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryCustomMemoryTypeOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryCustomMemoryTypeArrayOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryCustomMemoryTypeFieldOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryCustomMemoryTypeFieldArrayOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryEndpointOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryEndpointArrayOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryExclusionsOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryExclusionsPtrOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryExclusionsBuiltInDetectorsOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryExclusionsBuiltInDetectorsPtrOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryExclusionsBuiltInDetectorsDetectorOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryExclusionsBuiltInDetectorsDetectorArrayOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryExclusionsCustomDetectorsOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryExclusionsCustomDetectorsPtrOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryExclusionsCustomDetectorsDetectorOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryExclusionsCustomDetectorsDetectorArrayOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryExclusionsSemanticOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryExclusionsSemanticPtrOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryOwnershipOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryOwnershipPtrOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemorySummarizationOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemorySummarizationPtrOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemorySummarizationEventCountOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemorySummarizationEventCountPtrOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryTimeoutsOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryTypeFieldOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryTypeFieldArrayOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryTypeTimeoutsOutput{})
+	pulumi.RegisterOutputType(IrisAgentMemoryTypeTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(IrisIdentityApiKeyGrantOutput{})
+	pulumi.RegisterOutputType(IrisIdentityApiKeyGrantArrayOutput{})
+	pulumi.RegisterOutputType(IrisIdentityApiKeyTimeoutsOutput{})
+	pulumi.RegisterOutputType(IrisIdentityApiKeyTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(PrivateLinkConnectionOutput{})
 	pulumi.RegisterOutputType(PrivateLinkConnectionArrayOutput{})
 	pulumi.RegisterOutputType(PrivateLinkDatabaseOutput{})
@@ -16293,6 +19743,16 @@ func init() {
 	pulumi.RegisterOutputType(GetSubscriptionPeeringsPeeringArrayOutput{})
 	pulumi.RegisterOutputType(GetSubscriptionPricingOutput{})
 	pulumi.RegisterOutputType(GetSubscriptionPricingArrayOutput{})
+	pulumi.RegisterOutputType(GetSubscriptionsFilterOutput{})
+	pulumi.RegisterOutputType(GetSubscriptionsFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetSubscriptionsSubscriptionOutput{})
+	pulumi.RegisterOutputType(GetSubscriptionsSubscriptionArrayOutput{})
+	pulumi.RegisterOutputType(GetSubscriptionsSubscriptionCloudProviderOutput{})
+	pulumi.RegisterOutputType(GetSubscriptionsSubscriptionCloudProviderArrayOutput{})
+	pulumi.RegisterOutputType(GetSubscriptionsSubscriptionCloudProviderRegionOutput{})
+	pulumi.RegisterOutputType(GetSubscriptionsSubscriptionCloudProviderRegionArrayOutput{})
+	pulumi.RegisterOutputType(GetSubscriptionsSubscriptionCloudProviderRegionNetworkOutput{})
+	pulumi.RegisterOutputType(GetSubscriptionsSubscriptionCloudProviderRegionNetworkArrayOutput{})
 	pulumi.RegisterOutputType(GetTransitGatewayInvitationsInvitationOutput{})
 	pulumi.RegisterOutputType(GetTransitGatewayInvitationsInvitationArrayOutput{})
 }

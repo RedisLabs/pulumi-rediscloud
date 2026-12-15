@@ -94,6 +94,32 @@ import (
 //
 // ```
 //
+// ## Migrating between Redis OSS and regex hashing
+//
+// Moving between Redis OSS hashing and either Standard or Custom regex hashing requires a new database.
+// Keep the original database managed by Terraform until the migration and application cutover are complete.
+//
+//  1. Add a separate `SubscriptionDatabase` resource with a distinct Terraform resource name and
+//     database name. Configure its capacity, connectivity, and security settings for your application.
+//     For Standard regex hashing, set `hashingPolicy` to the built-in pair shown above. For Custom regex
+//     hashing, supply the desired rules on an account that supports Custom hashing. To use Redis OSS hashing,
+//     omit `hashingPolicy` on an account whose default is Redis OSS hashing. This resource does not expose a
+//     setting that forces Redis OSS hashing, so omission alone does not guarantee that mode on every account.
+//  2. Review and apply a plan that creates the new database while retaining the original database.
+//     Confirm the new database's hashing policy in Redis Cloud before transferring data.
+//  3. Transfer the data to the new database. For example, [back up the original database](https://redis.io/docs/latest/operate/rc/databases/back-up-data/)
+//     and [import the backup into the new database](https://redis.io/docs/latest/operate/rc/databases/import-data/).
+//     Pause application writes before the final backup and keep them paused through cutover, or use a
+//     migration method that captures writes made during the transfer. Validate the migrated data and your
+//     application's hash-tag and multi-key behavior against the new policy.
+//  4. Update application connections to use the new database's endpoint and credentials, then verify the
+//     application works with the new database. Remove the original resource from the Terraform configuration
+//     only after cutover and validation are complete. Review the deletion plan before applying it.
+//
+// Standard-to-Custom and Custom-to-Standard regex changes can be applied to an existing database when the
+// account supports them, but they can delete its data. Use the same migration procedure when you need to
+// preserve data across those changes.
+//
 // ## Import
 //
 // `SubscriptionDatabase` can be imported using the ID of the subscription and the ID of the database in the format {subscription ID}/{database ID}, e.g.
@@ -145,9 +171,18 @@ type SubscriptionDatabase struct {
 	// Should use the external endpoint for open-source (OSS) Cluster API.
 	// Can only be enabled if OSS Cluster API support is enabled. Default: 'false'
 	ExternalEndpointForOssClusterApi pulumi.BoolPtrOutput `pulumi:"externalEndpointForOssClusterApi"`
-	// List of regular expression rules to shard the database by. See
-	// [the documentation on clustering](https://docs.redislabs.com/latest/rc/concepts/clustering/) for more information on the
-	// hashing policy. This cannot be set when `supportOssClusterApi` is set to true.
+	// Ordered list of regular expression rules to shard the database by.
+	// Rules are evaluated in order, and the first matching rule supplies the hash tag.
+	// This cannot be set when `supportOssClusterApi` is set to true.
+	//
+	// On creation, a nonempty list selects regex hashing before the rules are applied. The canonical built-in
+	// pair selects Standard regex hashing; other rules select Custom regex hashing, subject to account support.
+	// Omitting this attribute, setting it to `null`, or providing `[]` lets Redis Cloud choose its default hashing mode.
+	//
+	// For an existing database, omission, `null`, or `[]` preserves the existing policy. An empty list does not
+	// clear custom rules and can leave a recurring plan difference when custom rules remain in state.
+	// Omit the attribute or use `null` to preserve those rules without requesting an empty list.
+	// To restore the built-in Standard regex rules, configure the pair explicitly:
 	HashingPolicies pulumi.StringArrayOutput `pulumi:"hashingPolicies"`
 	// Maximum memory usage for this specific database, including replication and other overhead **Deprecated in favor of `datasetSizeInGb` - not possible to import databases with this attribute set**
 	MemoryLimitInGb pulumi.Float64Output `pulumi:"memoryLimitInGb"`
@@ -277,9 +312,18 @@ type subscriptionDatabaseState struct {
 	// Should use the external endpoint for open-source (OSS) Cluster API.
 	// Can only be enabled if OSS Cluster API support is enabled. Default: 'false'
 	ExternalEndpointForOssClusterApi *bool `pulumi:"externalEndpointForOssClusterApi"`
-	// List of regular expression rules to shard the database by. See
-	// [the documentation on clustering](https://docs.redislabs.com/latest/rc/concepts/clustering/) for more information on the
-	// hashing policy. This cannot be set when `supportOssClusterApi` is set to true.
+	// Ordered list of regular expression rules to shard the database by.
+	// Rules are evaluated in order, and the first matching rule supplies the hash tag.
+	// This cannot be set when `supportOssClusterApi` is set to true.
+	//
+	// On creation, a nonempty list selects regex hashing before the rules are applied. The canonical built-in
+	// pair selects Standard regex hashing; other rules select Custom regex hashing, subject to account support.
+	// Omitting this attribute, setting it to `null`, or providing `[]` lets Redis Cloud choose its default hashing mode.
+	//
+	// For an existing database, omission, `null`, or `[]` preserves the existing policy. An empty list does not
+	// clear custom rules and can leave a recurring plan difference when custom rules remain in state.
+	// Omit the attribute or use `null` to preserve those rules without requesting an empty list.
+	// To restore the built-in Standard regex rules, configure the pair explicitly:
 	HashingPolicies []string `pulumi:"hashingPolicies"`
 	// Maximum memory usage for this specific database, including replication and other overhead **Deprecated in favor of `datasetSizeInGb` - not possible to import databases with this attribute set**
 	MemoryLimitInGb *float64 `pulumi:"memoryLimitInGb"`
@@ -364,9 +408,18 @@ type SubscriptionDatabaseState struct {
 	// Should use the external endpoint for open-source (OSS) Cluster API.
 	// Can only be enabled if OSS Cluster API support is enabled. Default: 'false'
 	ExternalEndpointForOssClusterApi pulumi.BoolPtrInput
-	// List of regular expression rules to shard the database by. See
-	// [the documentation on clustering](https://docs.redislabs.com/latest/rc/concepts/clustering/) for more information on the
-	// hashing policy. This cannot be set when `supportOssClusterApi` is set to true.
+	// Ordered list of regular expression rules to shard the database by.
+	// Rules are evaluated in order, and the first matching rule supplies the hash tag.
+	// This cannot be set when `supportOssClusterApi` is set to true.
+	//
+	// On creation, a nonempty list selects regex hashing before the rules are applied. The canonical built-in
+	// pair selects Standard regex hashing; other rules select Custom regex hashing, subject to account support.
+	// Omitting this attribute, setting it to `null`, or providing `[]` lets Redis Cloud choose its default hashing mode.
+	//
+	// For an existing database, omission, `null`, or `[]` preserves the existing policy. An empty list does not
+	// clear custom rules and can leave a recurring plan difference when custom rules remain in state.
+	// Omit the attribute or use `null` to preserve those rules without requesting an empty list.
+	// To restore the built-in Standard regex rules, configure the pair explicitly:
 	HashingPolicies pulumi.StringArrayInput
 	// Maximum memory usage for this specific database, including replication and other overhead **Deprecated in favor of `datasetSizeInGb` - not possible to import databases with this attribute set**
 	MemoryLimitInGb pulumi.Float64PtrInput
@@ -425,7 +478,7 @@ func (SubscriptionDatabaseState) ElementType() reflect.Type {
 
 // SubscriptionDatabaseExists checks whether an existing SubscriptionDatabase resource with the given ID exists.
 func SubscriptionDatabaseExists(ctx *pulumi.Context,
-	id pulumi.IDInput, state *SubscriptionDatabaseState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
+	id pulumi.StringInput, state *SubscriptionDatabaseState, opts ...pulumi.ResourceOption) pulumi.BoolOutput {
 	return ctx.ExistsResource("rediscloud:index/subscriptionDatabase:SubscriptionDatabase", id, state, "", opts...)
 }
 
@@ -459,9 +512,18 @@ type subscriptionDatabaseArgs struct {
 	// Should use the external endpoint for open-source (OSS) Cluster API.
 	// Can only be enabled if OSS Cluster API support is enabled. Default: 'false'
 	ExternalEndpointForOssClusterApi *bool `pulumi:"externalEndpointForOssClusterApi"`
-	// List of regular expression rules to shard the database by. See
-	// [the documentation on clustering](https://docs.redislabs.com/latest/rc/concepts/clustering/) for more information on the
-	// hashing policy. This cannot be set when `supportOssClusterApi` is set to true.
+	// Ordered list of regular expression rules to shard the database by.
+	// Rules are evaluated in order, and the first matching rule supplies the hash tag.
+	// This cannot be set when `supportOssClusterApi` is set to true.
+	//
+	// On creation, a nonempty list selects regex hashing before the rules are applied. The canonical built-in
+	// pair selects Standard regex hashing; other rules select Custom regex hashing, subject to account support.
+	// Omitting this attribute, setting it to `null`, or providing `[]` lets Redis Cloud choose its default hashing mode.
+	//
+	// For an existing database, omission, `null`, or `[]` preserves the existing policy. An empty list does not
+	// clear custom rules and can leave a recurring plan difference when custom rules remain in state.
+	// Omit the attribute or use `null` to preserve those rules without requesting an empty list.
+	// To restore the built-in Standard regex rules, configure the pair explicitly:
 	HashingPolicies []string `pulumi:"hashingPolicies"`
 	// Maximum memory usage for this specific database, including replication and other overhead **Deprecated in favor of `datasetSizeInGb` - not possible to import databases with this attribute set**
 	MemoryLimitInGb *float64 `pulumi:"memoryLimitInGb"`
@@ -539,9 +601,18 @@ type SubscriptionDatabaseArgs struct {
 	// Should use the external endpoint for open-source (OSS) Cluster API.
 	// Can only be enabled if OSS Cluster API support is enabled. Default: 'false'
 	ExternalEndpointForOssClusterApi pulumi.BoolPtrInput
-	// List of regular expression rules to shard the database by. See
-	// [the documentation on clustering](https://docs.redislabs.com/latest/rc/concepts/clustering/) for more information on the
-	// hashing policy. This cannot be set when `supportOssClusterApi` is set to true.
+	// Ordered list of regular expression rules to shard the database by.
+	// Rules are evaluated in order, and the first matching rule supplies the hash tag.
+	// This cannot be set when `supportOssClusterApi` is set to true.
+	//
+	// On creation, a nonempty list selects regex hashing before the rules are applied. The canonical built-in
+	// pair selects Standard regex hashing; other rules select Custom regex hashing, subject to account support.
+	// Omitting this attribute, setting it to `null`, or providing `[]` lets Redis Cloud choose its default hashing mode.
+	//
+	// For an existing database, omission, `null`, or `[]` preserves the existing policy. An empty list does not
+	// clear custom rules and can leave a recurring plan difference when custom rules remain in state.
+	// Omit the attribute or use `null` to preserve those rules without requesting an empty list.
+	// To restore the built-in Standard regex rules, configure the pair explicitly:
 	HashingPolicies pulumi.StringArrayInput
 	// Maximum memory usage for this specific database, including replication and other overhead **Deprecated in favor of `datasetSizeInGb` - not possible to import databases with this attribute set**
 	MemoryLimitInGb pulumi.Float64PtrInput
@@ -745,9 +816,18 @@ func (o SubscriptionDatabaseOutput) ExternalEndpointForOssClusterApi() pulumi.Bo
 	return o.ApplyT(func(v *SubscriptionDatabase) pulumi.BoolPtrOutput { return v.ExternalEndpointForOssClusterApi }).(pulumi.BoolPtrOutput)
 }
 
-// List of regular expression rules to shard the database by. See
-// [the documentation on clustering](https://docs.redislabs.com/latest/rc/concepts/clustering/) for more information on the
-// hashing policy. This cannot be set when `supportOssClusterApi` is set to true.
+// Ordered list of regular expression rules to shard the database by.
+// Rules are evaluated in order, and the first matching rule supplies the hash tag.
+// This cannot be set when `supportOssClusterApi` is set to true.
+//
+// On creation, a nonempty list selects regex hashing before the rules are applied. The canonical built-in
+// pair selects Standard regex hashing; other rules select Custom regex hashing, subject to account support.
+// Omitting this attribute, setting it to `null`, or providing `[]` lets Redis Cloud choose its default hashing mode.
+//
+// For an existing database, omission, `null`, or `[]` preserves the existing policy. An empty list does not
+// clear custom rules and can leave a recurring plan difference when custom rules remain in state.
+// Omit the attribute or use `null` to preserve those rules without requesting an empty list.
+// To restore the built-in Standard regex rules, configure the pair explicitly:
 func (o SubscriptionDatabaseOutput) HashingPolicies() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SubscriptionDatabase) pulumi.StringArrayOutput { return v.HashingPolicies }).(pulumi.StringArrayOutput)
 }

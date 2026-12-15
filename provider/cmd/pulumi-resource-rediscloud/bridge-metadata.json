@@ -341,6 +341,75 @@
                 "current": "rediscloud:index/essentialsSubscription:EssentialsSubscription",
                 "majorVersion": 1
             },
+            "rediscloud_iris_agent_memory": {
+                "current": "rediscloud:index/irisAgentMemory:IrisAgentMemory",
+                "majorVersion": 1,
+                "fields": {
+                    "custom_memory_type": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "field": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "endpoints": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "egress_ips": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "exclusions": {
+                        "fields": {
+                            "built_in_detectors": {
+                                "fields": {
+                                    "detectors": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            },
+                            "custom_detectors": {
+                                "fields": {
+                                    "detectors": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "rediscloud_iris_agent_memory_type": {
+                "current": "rediscloud:index/irisAgentMemoryType:IrisAgentMemoryType",
+                "majorVersion": 1,
+                "fields": {
+                    "field": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "rediscloud_iris_identity_api_key": {
+                "current": "rediscloud:index/irisIdentityApiKey:IrisIdentityApiKey",
+                "majorVersion": 1,
+                "fields": {
+                    "grant": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "actions": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "rediscloud_private_link": {
                 "current": "rediscloud:index/privateLink:PrivateLink",
                 "majorVersion": 1,
@@ -940,6 +1009,42 @@
                     }
                 }
             },
+            "rediscloud_subscriptions": {
+                "current": "rediscloud:index/getSubscriptions:getSubscriptions",
+                "majorVersion": 1,
+                "fields": {
+                    "filters": {
+                        "maxItemsOne": false
+                    },
+                    "subscriptions": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "cloud_provider": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "region": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "networks": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "preferred_availability_zones": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "rediscloud_transit_gateway": {
                 "current": "rediscloud:index/getTransitGateway:getTransitGateway",
                 "majorVersion": 1,
@@ -966,7 +1071,10 @@
             "rediscloud_active_active_subscription_database": {},
             "rediscloud_agent_memory": {},
             "rediscloud_agent_memory_api_key": {},
-            "rediscloud_cloud_account": {}
+            "rediscloud_cloud_account": {},
+            "rediscloud_iris_agent_memory": {},
+            "rediscloud_iris_agent_memory_type": {},
+            "rediscloud_iris_identity_api_key": {}
         }
     },
     "mux": {
@@ -990,6 +1098,9 @@
             "rediscloud:index/cloudAccount:CloudAccount": 1,
             "rediscloud:index/essentialsDatabase:EssentialsDatabase": 0,
             "rediscloud:index/essentialsSubscription:EssentialsSubscription": 0,
+            "rediscloud:index/irisAgentMemory:IrisAgentMemory": 1,
+            "rediscloud:index/irisAgentMemoryType:IrisAgentMemoryType": 1,
+            "rediscloud:index/irisIdentityApiKey:IrisIdentityApiKey": 1,
             "rediscloud:index/privateLink:PrivateLink": 0,
             "rediscloud:index/privateServiceConnect:PrivateServiceConnect": 0,
             "rediscloud:index/privateServiceConnectEndpoint:PrivateServiceConnectEndpoint": 0,
@@ -1002,7 +1113,7 @@
             "rediscloud:index/transitGatewayRoute:TransitGatewayRoute": 0
         },
         "functions": {
-            "rediscloud:index/getAclRole:getAclRole": 0,
+            "rediscloud:index/getAclRole:getAclRole": 1,
             "rediscloud:index/getAclRule:getAclRule": 1,
             "rediscloud:index/getAclUser:getAclUser": 1,
             "rediscloud:index/getActiveActivePrivateLink:getActiveActivePrivateLink": 0,
@@ -1029,6 +1140,7 @@
             "rediscloud:index/getRegions:getRegions": 1,
             "rediscloud:index/getSubscription:getSubscription": 1,
             "rediscloud:index/getSubscriptionPeerings:getSubscriptionPeerings": 0,
+            "rediscloud:index/getSubscriptions:getSubscriptions": 1,
             "rediscloud:index/getTransitGateway:getTransitGateway": 0,
             "rediscloud:index/getTransitGatewayInvitations:getTransitGatewayInvitations": 0
         }

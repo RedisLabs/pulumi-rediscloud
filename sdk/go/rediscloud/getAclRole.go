@@ -57,7 +57,7 @@ type LookupAclRoleArgs struct {
 
 // A collection of values returned by getAclRole.
 type LookupAclRoleResult struct {
-	// The provider-assigned unique ID for this managed resource.
+	// Identifier of the found Role.
 	Id string `pulumi:"id"`
 	// Name of the Rule.
 	Name string `pulumi:"name"`
@@ -95,7 +95,7 @@ func (o LookupAclRoleResultOutput) ToLookupAclRoleResultOutputWithContext(ctx co
 	return o
 }
 
-// The provider-assigned unique ID for this managed resource.
+// Identifier of the found Role.
 func (o LookupAclRoleResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAclRoleResult) string { return v.Id }).(pulumi.StringOutput)
 }
