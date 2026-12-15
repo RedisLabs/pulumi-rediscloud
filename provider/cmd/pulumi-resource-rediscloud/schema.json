@@ -64,7 +64,7 @@
         "variables": {
             "apiKey": {
                 "type": "string",
-                "description": "This is the Redis Cloud API key. It must be provided but can also be set by the `REDISCLOUD_ACCESS_KEY` environment variable.",
+                "description": "This is the Redis Cloud API key. Required together with the other Cloud credential when using Cloud API resources; optional when using only Iris bearer authentication. May also be set by the `REDISCLOUD_ACCESS_KEY` environment variable.",
                 "defaultInfo": {
                     "environment": [
                         "REDISCLOUD_ACCESS_KEY",
@@ -73,15 +73,33 @@
                 },
                 "secret": true
             },
+            "irisAgentMemoryToken": {
+                "type": "string",
+                "description": "Bearer token for the direct Iris Agent Memory control plane. May also be set using REDISCLOUD_IRIS_AGENT_MEMORY_TOKEN.",
+                "secret": true
+            },
+            "irisIdentityToken": {
+                "type": "string",
+                "description": "Bearer token for the direct Iris Identity Service control plane. May also be set using REDISCLOUD_IRIS_IDENTITY_TOKEN.",
+                "secret": true
+            },
+            "irisUrl": {
+                "type": "string",
+                "description": "Full URL of the Iris gateway, region path included (for example `https://app.example.com/api/ultra/aws-use1-0`), without service paths. Used as written for both Agent Memory and Identity Service, so the provider does not look the gateway up. Required with an Iris bearer token. When it is not set, the provider finds the gateway through \u003cspan pulumi-lang-nodejs=\"`ultraUrl`\" pulumi-lang-dotnet=\"`UltraUrl`\" pulumi-lang-go=\"`ultraUrl`\" pulumi-lang-python=\"`ultra_url`\" pulumi-lang-yaml=\"`ultraUrl`\" pulumi-lang-java=\"`ultraUrl`\" pulumi-lang-hcl=\"`ultra_url`\"\u003e`ultraUrl`\u003c/span\u003e. May also be set using REDISULTRA_IRIS_URL."
+            },
             "secretKey": {
                 "type": "string",
-                "description": "This is the Redis Cloud API secret key. It must be provided but can also be set by the `REDISCLOUD_SECRET_KEY` environment variable.",
+                "description": "This is the Redis Cloud API secret key. Required together with the other Cloud credential when using Cloud API resources; optional when using only Iris bearer authentication. May also be set by the `REDISCLOUD_SECRET_KEY` environment variable.",
                 "defaultInfo": {
                     "environment": [
                         "REDISCLOUD_SECRET_KEY"
                     ]
                 },
                 "secret": true
+            },
+            "ultraUrl": {
+                "type": "string",
+                "description": "Origin of the Redis Cloud global API, which the provider asks for the home endpoint of the account (`/api/ultra/global/v1alpha1/accounts/me`) to find the Iris gateway when \u003cspan pulumi-lang-nodejs=\"`irisUrl`\" pulumi-lang-dotnet=\"`IrisUrl`\" pulumi-lang-go=\"`irisUrl`\" pulumi-lang-python=\"`iris_url`\" pulumi-lang-yaml=\"`irisUrl`\" pulumi-lang-java=\"`irisUrl`\" pulumi-lang-hcl=\"`iris_url`\"\u003e`irisUrl`\u003c/span\u003e is not set. Defaults to `https://cloud.redis.io`. Ignored when \u003cspan pulumi-lang-nodejs=\"`irisUrl`\" pulumi-lang-dotnet=\"`IrisUrl`\" pulumi-lang-go=\"`irisUrl`\" pulumi-lang-python=\"`iris_url`\" pulumi-lang-yaml=\"`irisUrl`\" pulumi-lang-java=\"`irisUrl`\" pulumi-lang-hcl=\"`iris_url`\"\u003e`irisUrl`\u003c/span\u003e is set. May also be set using REDISULTRA_URL."
             },
             "url": {
                 "type": "string",
@@ -1196,6 +1214,425 @@
                 "endpoint"
             ]
         },
+        "rediscloud:index/IrisAgentMemoryCustomMemoryType:IrisAgentMemoryCustomMemoryType": {
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "What this memory type captures.\n"
+                },
+                "extractionEnabled": {
+                    "type": "boolean",
+                    "description": "Whether extraction is enabled. The service defaults to true when a prompt is supplied.\n"
+                },
+                "extractionPrompt": {
+                    "type": "string",
+                    "description": "Prompt for extracting this memory type.\n"
+                },
+                "fields": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rediscloud:index/IrisAgentMemoryCustomMemoryTypeField:IrisAgentMemoryCustomMemoryTypeField"
+                    },
+                    "description": "Structured fields of this memory type. Immutable after creation.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Unique type name.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "description",
+                "name"
+            ]
+        },
+        "rediscloud:index/IrisAgentMemoryCustomMemoryTypeField:IrisAgentMemoryCustomMemoryTypeField": {
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "Description of the field.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Field name.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Value type.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "description",
+                "name",
+                "type"
+            ]
+        },
+        "rediscloud:index/IrisAgentMemoryEndpoint:IrisAgentMemoryEndpoint": {
+            "properties": {
+                "accessible": {
+                    "type": "boolean"
+                },
+                "egressIps": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "provider": {
+                    "type": "string"
+                },
+                "region": {
+                    "type": "string"
+                },
+                "url": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "accessible",
+                "egressIps",
+                "provider",
+                "region",
+                "url"
+            ]
+        },
+        "rediscloud:index/IrisAgentMemoryExclusions:IrisAgentMemoryExclusions": {
+            "properties": {
+                "builtInDetectors": {
+                    "$ref": "#/types/rediscloud:index/IrisAgentMemoryExclusionsBuiltInDetectors:IrisAgentMemoryExclusionsBuiltInDetectors",
+                    "description": "The built-in detector group.\n"
+                },
+                "customDetectors": {
+                    "$ref": "#/types/rediscloud:index/IrisAgentMemoryExclusionsCustomDetectors:IrisAgentMemoryExclusionsCustomDetectors",
+                    "description": "The custom detector group.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Enable sensitive-data exclusions.\n"
+                },
+                "semantic": {
+                    "$ref": "#/types/rediscloud:index/IrisAgentMemoryExclusionsSemantic:IrisAgentMemoryExclusionsSemantic",
+                    "description": "Semantic sensitive-data exclusions.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "builtInDetectors",
+                        "customDetectors",
+                        "enabled",
+                        "semantic"
+                    ]
+                }
+            }
+        },
+        "rediscloud:index/IrisAgentMemoryExclusionsBuiltInDetectors:IrisAgentMemoryExclusionsBuiltInDetectors": {
+            "properties": {
+                "detectors": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rediscloud:index/IrisAgentMemoryExclusionsBuiltInDetectorsDetector:IrisAgentMemoryExclusionsBuiltInDetectorsDetector"
+                    },
+                    "description": "Selected built-in sensitive-data detectors. Leave it out to keep the current selection. An empty list clears it.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Enable the built-in detector group.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "detectors",
+                        "enabled"
+                    ]
+                }
+            }
+        },
+        "rediscloud:index/IrisAgentMemoryExclusionsBuiltInDetectorsDetector:IrisAgentMemoryExclusionsBuiltInDetectorsDetector": {
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "description": "Action on a match. Defaults to REDACT.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether this detector is active.\n"
+                },
+                "id": {
+                    "type": "string",
+                    "description": "Built-in detector ID.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "enabled",
+                "id"
+            ]
+        },
+        "rediscloud:index/IrisAgentMemoryExclusionsCustomDetectors:IrisAgentMemoryExclusionsCustomDetectors": {
+            "properties": {
+                "detectors": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rediscloud:index/IrisAgentMemoryExclusionsCustomDetectorsDetector:IrisAgentMemoryExclusionsCustomDetectorsDetector"
+                    },
+                    "description": "Custom regular-expression sensitive-data detectors. Leave it out to keep the current selection. An empty list clears it.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Enable the custom detector group.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "detectors",
+                        "enabled"
+                    ]
+                }
+            }
+        },
+        "rediscloud:index/IrisAgentMemoryExclusionsCustomDetectorsDetector:IrisAgentMemoryExclusionsCustomDetectorsDetector": {
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "description": "Action on a match. Defaults to REDACT.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether this detector is active.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Unique detector name.\n"
+                },
+                "pattern": {
+                    "type": "string",
+                    "description": "RE2 regular expression. It must not match empty text.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "enabled",
+                "name",
+                "pattern"
+            ]
+        },
+        "rediscloud:index/IrisAgentMemoryExclusionsSemantic:IrisAgentMemoryExclusionsSemantic": {
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Enable semantic sensitive-data exclusions.\n"
+                },
+                "prompt": {
+                    "type": "string",
+                    "description": "Instructions describing what semantic exclusion should remove.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "enabled",
+                        "prompt"
+                    ]
+                }
+            }
+        },
+        "rediscloud:index/IrisAgentMemoryOwnership:IrisAgentMemoryOwnership": {
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether ownership checks are effective.\n"
+                },
+                "mode": {
+                    "type": "string",
+                    "description": "Ownership policy. INHERIT uses the tenant or global default.\n"
+                },
+                "source": {
+                    "type": "string",
+                    "description": "Source of the effective ownership policy: STORE, TENANT or GLOBAL.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "enabled",
+                        "mode",
+                        "source"
+                    ]
+                }
+            }
+        },
+        "rediscloud:index/IrisAgentMemorySummarization:IrisAgentMemorySummarization": {
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Condense long sessions into a running summary.\n"
+                },
+                "eventCount": {
+                    "$ref": "#/types/rediscloud:index/IrisAgentMemorySummarizationEventCount:IrisAgentMemorySummarizationEventCount",
+                    "description": "Event-count trigger of the summarization.\n"
+                },
+                "triggerStrategy": {
+                    "type": "string",
+                    "description": "Session summarization trigger. EVENT_COUNT is the only supported value, and Iris uses it when this is left out.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "enabled",
+                        "eventCount",
+                        "triggerStrategy"
+                    ]
+                }
+            }
+        },
+        "rediscloud:index/IrisAgentMemorySummarizationEventCount:IrisAgentMemorySummarizationEventCount": {
+            "properties": {
+                "retainCount": {
+                    "type": "integer",
+                    "description": "Number of recent events to retain after summarization.\n"
+                },
+                "threshold": {
+                    "type": "integer",
+                    "description": "Event count for session summarization. It must be greater than retain_count.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "retainCount",
+                        "threshold"
+                    ]
+                }
+            }
+        },
+        "rediscloud:index/IrisAgentMemoryTimeouts:IrisAgentMemoryTimeouts": {
+            "properties": {
+                "create": {
+                    "type": "string",
+                    "description": "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours).\n"
+                },
+                "delete": {
+                    "type": "string",
+                    "description": "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.\n"
+                },
+                "read": {
+                    "type": "string",
+                    "description": "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.\n"
+                },
+                "update": {
+                    "type": "string",
+                    "description": "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours).\n"
+                }
+            },
+            "type": "object"
+        },
+        "rediscloud:index/IrisAgentMemoryTypeField:IrisAgentMemoryTypeField": {
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "Description of the field.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Field name.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "Value type.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "description",
+                "name",
+                "type"
+            ]
+        },
+        "rediscloud:index/IrisAgentMemoryTypeTimeouts:IrisAgentMemoryTypeTimeouts": {
+            "properties": {
+                "create": {
+                    "type": "string",
+                    "description": "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours).\n"
+                },
+                "delete": {
+                    "type": "string",
+                    "description": "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.\n"
+                },
+                "read": {
+                    "type": "string",
+                    "description": "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.\n"
+                },
+                "update": {
+                    "type": "string",
+                    "description": "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours).\n"
+                }
+            },
+            "type": "object"
+        },
+        "rediscloud:index/IrisIdentityApiKeyGrant:IrisIdentityApiKeyGrant": {
+            "properties": {
+                "actions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Allowed actions for this resource.\n"
+                },
+                "product": {
+                    "type": "string",
+                    "description": "Lowercase Iris product without surrounding whitespace, for example memory.\n"
+                },
+                "resourceId": {
+                    "type": "string",
+                    "description": "The exact resource identifier.\n"
+                },
+                "resourceType": {
+                    "type": "string",
+                    "description": "Lowercase product resource type without surrounding whitespace. Use mem-store for Agent Memory.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "actions",
+                "product",
+                "resourceId",
+                "resourceType"
+            ]
+        },
+        "rediscloud:index/IrisIdentityApiKeyTimeouts:IrisIdentityApiKeyTimeouts": {
+            "properties": {
+                "create": {
+                    "type": "string",
+                    "description": "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours).\n"
+                },
+                "delete": {
+                    "type": "string",
+                    "description": "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.\n"
+                },
+                "read": {
+                    "type": "string",
+                    "description": "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.\n"
+                },
+                "update": {
+                    "type": "string",
+                    "description": "A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as \"30s\" or \"2h45m\". Valid time units are \"s\" (seconds), \"m\" (minutes), \"h\" (hours).\n"
+                }
+            },
+            "type": "object"
+        },
         "rediscloud:index/PrivateLinkConnection:PrivateLinkConnection": {
             "properties": {
                 "associationDate": {
@@ -1380,7 +1817,7 @@
             "properties": {
                 "multipleAvailabilityZones": {
                     "type": "boolean",
-                    "description": "Support deployment on multiple availability zones within the selected region. Default: ‘false’. **Modifying this attribute will force creation of a new resource.**\n"
+                    "description": "Support deployment on multiple availability zones within the selected region. Default: ‘false’. **Changing this attribute after provisioning replaces the subscription.** Replacement requires \u003cspan pulumi-lang-nodejs=\"`creationPlan`\" pulumi-lang-dotnet=\"`CreationPlan`\" pulumi-lang-go=\"`creationPlan`\" pulumi-lang-python=\"`creation_plan`\" pulumi-lang-yaml=\"`creationPlan`\" pulumi-lang-java=\"`creationPlan`\" pulumi-lang-hcl=\"`creation_plan`\"\u003e`creationPlan`\u003c/span\u003e and may replace dependent database resources, destroying their data. The API cannot update this setting in place.\n"
                 },
                 "networkingDeploymentCidr": {
                     "type": "string",
@@ -3395,6 +3832,217 @@
                 }
             }
         },
+        "rediscloud:index/getSubscriptionsFilter:getSubscriptionsFilter": {
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "An exact, case-sensitive subscription name. The name must not be empty.\n"
+                },
+                "namePattern": {
+                    "type": "string",
+                    "description": "A non-empty, case-sensitive regular expression using Go regular expression syntax. Matching is unanchored by default. Use `^` and `$` to control whether the expression must match the beginning, end, or complete name.\n\nExample \u003cspan pulumi-lang-nodejs=\"`namePattern`\" pulumi-lang-dotnet=\"`NamePattern`\" pulumi-lang-go=\"`namePattern`\" pulumi-lang-python=\"`name_pattern`\" pulumi-lang-yaml=\"`namePattern`\" pulumi-lang-java=\"`namePattern`\" pulumi-lang-hcl=\"`name_pattern`\"\u003e`namePattern`\u003c/span\u003e values:\n\n| HCL value | Matches |\n| --- | --- |\n| `\"Production\"` | Names containing `Production` anywhere. |\n| `\"^Production$\"` | The exact name `Production`. |\n| `\"^Production.*\"` | Names that start with `Production`. |\n| `\"-DR$\"` | Names that end with `-DR`. |\n| `\"^Production-[0-9]+$\"` | Names such as `Production-1` and `Production-42`. |\n| `\".*\"` | Every subscription name. |\n| `\"^prod\\\\.v2\\\\+\\\\[blue\\\\]$\"` | The exact name `prod.v2+[blue]`. |\n\n`*` alone is not a valid regular expression. Use `.*` to match any sequence of\ncharacters.\n\nTerraform quoted strings process backslash escapes before passing the value to the\nprovider. Write `\\\\` in a quoted HCL string when the regular expression needs one\nbackslash. For example, `\"^prod\\\\.v2$\"` passes the regular expression `^prod\\.v2$`,\nwhich matches the exact name `prod.v2`. Terraform heredoc strings can be used when\nyou want to write regular expression backslashes without doubling them.\n"
+                }
+            },
+            "type": "object"
+        },
+        "rediscloud:index/getSubscriptionsSubscription:getSubscriptionsSubscription": {
+            "properties": {
+                "cloudProviders": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rediscloud:index/getSubscriptionsSubscriptionCloudProvider:getSubscriptionsSubscriptionCloudProvider"
+                    },
+                    "description": "A cloud provider object, documented below.\n"
+                },
+                "customerManagedKeyAwsRoleArn": {
+                    "type": "string",
+                    "description": "The ARN of the IAM role used by the subscription to access the AWS KMS customer managed key. Grant this role access to your KMS key through its key policy for AWS subscriptions.\n"
+                },
+                "customerManagedKeyDeletionGracePeriod": {
+                    "type": "string",
+                    "description": "The deletion grace period for the customer managed key, for example \u003cspan pulumi-lang-nodejs=\"`immediate`\" pulumi-lang-dotnet=\"`Immediate`\" pulumi-lang-go=\"`immediate`\" pulumi-lang-python=\"`immediate`\" pulumi-lang-yaml=\"`immediate`\" pulumi-lang-java=\"`immediate`\" pulumi-lang-hcl=\"`immediate`\"\u003e`immediate`\u003c/span\u003e or `15-minutes`.\n"
+                },
+                "customerManagedKeyEnabled": {
+                    "type": "boolean",
+                    "description": "Whether customer managed key encryption is enabled for the subscription.\n"
+                },
+                "customerManagedKeyRedisServiceAccount": {
+                    "type": "string",
+                    "description": "The Redis service account principal associated with the subscription. Use this principal to grant access to the customer managed encryption key for GCP subscriptions.\n"
+                },
+                "id": {
+                    "type": "string",
+                    "description": "The identifier of the subscription.\n"
+                },
+                "memoryStorage": {
+                    "type": "string",
+                    "description": "Memory storage preference. Either \u003cspan pulumi-lang-nodejs=\"`ram`\" pulumi-lang-dotnet=\"`Ram`\" pulumi-lang-go=\"`ram`\" pulumi-lang-python=\"`ram`\" pulumi-lang-yaml=\"`ram`\" pulumi-lang-java=\"`ram`\" pulumi-lang-hcl=\"`ram`\"\u003e`ram`\u003c/span\u003e or `ram-and-flash`.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "An exact, case-sensitive subscription name. The name must not be empty.\n"
+                },
+                "numberOfDatabases": {
+                    "type": "integer",
+                    "description": "The number of databases that are linked to the subscription.\n"
+                },
+                "paymentMethod": {
+                    "type": "string",
+                    "description": "Payment method for the subscription. Either `credit-card` or \u003cspan pulumi-lang-nodejs=\"`marketplace`\" pulumi-lang-dotnet=\"`Marketplace`\" pulumi-lang-go=\"`marketplace`\" pulumi-lang-python=\"`marketplace`\" pulumi-lang-yaml=\"`marketplace`\" pulumi-lang-java=\"`marketplace`\" pulumi-lang-hcl=\"`marketplace`\"\u003e`marketplace`\u003c/span\u003e.\n"
+                },
+                "paymentMethodId": {
+                    "type": "string",
+                    "description": "A valid payment method pre-defined in the current account.\n"
+                },
+                "prometheusEndpoint": {
+                    "type": "string",
+                    "description": "The Prometheus scrape endpoint for databases in the subscription.\n"
+                },
+                "publicEndpointAccess": {
+                    "type": "boolean",
+                    "description": "Whether public endpoint access is enabled for databases in the subscription.\n"
+                },
+                "status": {
+                    "type": "string",
+                    "description": "Current status of the subscription.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "cloudProviders",
+                "customerManagedKeyAwsRoleArn",
+                "customerManagedKeyDeletionGracePeriod",
+                "customerManagedKeyEnabled",
+                "customerManagedKeyRedisServiceAccount",
+                "id",
+                "memoryStorage",
+                "name",
+                "numberOfDatabases",
+                "paymentMethod",
+                "paymentMethodId",
+                "prometheusEndpoint",
+                "publicEndpointAccess",
+                "status"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "rediscloud:index/getSubscriptionsSubscriptionCloudProvider:getSubscriptionsSubscriptionCloudProvider": {
+            "properties": {
+                "awsAccountId": {
+                    "type": "string",
+                    "description": "AWS account ID associated with the subscription. This attribute applies to AWS subscriptions only.\n"
+                },
+                "cloudAccountId": {
+                    "type": "string",
+                    "description": "Cloud account identifier. A value of \u003cspan pulumi-lang-nodejs=\"`1`\" pulumi-lang-dotnet=\"`1`\" pulumi-lang-go=\"`1`\" pulumi-lang-python=\"`1`\" pulumi-lang-yaml=\"`1`\" pulumi-lang-java=\"`1`\" pulumi-lang-hcl=\"`1`\"\u003e`1`\u003c/span\u003e means the subscription uses a Redis internal cloud account.\n"
+                },
+                "provider": {
+                    "type": "string",
+                    "description": "The cloud provider used by the subscription. Either `AWS` or `GCP`.\n"
+                },
+                "regions": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rediscloud:index/getSubscriptionsSubscriptionCloudProviderRegion:getSubscriptionsSubscriptionCloudProviderRegion"
+                    },
+                    "description": "Deployment region as defined by the cloud provider.\n"
+                },
+                "resourceTags": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "A string map of tags associated with the subscription's cloud resources. This attribute is populated for Bring Your Own Cloud subscriptions only.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "awsAccountId",
+                "cloudAccountId",
+                "provider",
+                "regions",
+                "resourceTags"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "rediscloud:index/getSubscriptionsSubscriptionCloudProviderRegion:getSubscriptionsSubscriptionCloudProviderRegion": {
+            "properties": {
+                "multipleAvailabilityZones": {
+                    "type": "boolean",
+                    "description": "Whether the subscription is deployed across multiple availability zones in the region.\n"
+                },
+                "networkingVpcId": {
+                    "type": "string",
+                    "description": "The VPC ID for the generated network.\n"
+                },
+                "networks": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rediscloud:index/getSubscriptionsSubscriptionCloudProviderRegionNetwork:getSubscriptionsSubscriptionCloudProviderRegionNetwork"
+                    },
+                    "description": "Generated network configuration, documented below.\n"
+                },
+                "preferredAvailabilityZones": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The availability zones used by the subscription.\n"
+                },
+                "region": {
+                    "type": "string",
+                    "description": "Deployment region as defined by the cloud provider.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "multipleAvailabilityZones",
+                "networkingVpcId",
+                "networks",
+                "preferredAvailabilityZones",
+                "region"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "rediscloud:index/getSubscriptionsSubscriptionCloudProviderRegionNetwork:getSubscriptionsSubscriptionCloudProviderRegionNetwork": {
+            "properties": {
+                "networkingDeploymentCidr": {
+                    "type": "string",
+                    "description": "The deployment CIDR for the generated network.\n"
+                },
+                "networkingSubnetId": {
+                    "type": "string",
+                    "description": "The subnet into which the subscription is deployed.\n"
+                },
+                "networkingVpcId": {
+                    "type": "string",
+                    "description": "The VPC ID for the generated network.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "networkingDeploymentCidr",
+                "networkingSubnetId",
+                "networkingVpcId"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "rediscloud:index/getTransitGatewayInvitationsInvitation:getTransitGatewayInvitationsInvitation": {
             "properties": {
                 "awsAccountId": {
@@ -3443,13 +4091,31 @@
         "properties": {
             "apiKey": {
                 "type": "string",
-                "description": "This is the Redis Cloud API key. It must be provided but can also be set by the `REDISCLOUD_ACCESS_KEY` environment variable.",
+                "description": "This is the Redis Cloud API key. Required together with the other Cloud credential when using Cloud API resources; optional when using only Iris bearer authentication. May also be set by the `REDISCLOUD_ACCESS_KEY` environment variable.",
                 "secret": true
+            },
+            "irisAgentMemoryToken": {
+                "type": "string",
+                "description": "Bearer token for the direct Iris Agent Memory control plane. May also be set using REDISCLOUD_IRIS_AGENT_MEMORY_TOKEN.",
+                "secret": true
+            },
+            "irisIdentityToken": {
+                "type": "string",
+                "description": "Bearer token for the direct Iris Identity Service control plane. May also be set using REDISCLOUD_IRIS_IDENTITY_TOKEN.",
+                "secret": true
+            },
+            "irisUrl": {
+                "type": "string",
+                "description": "Full URL of the Iris gateway, region path included (for example `https://app.example.com/api/ultra/aws-use1-0`), without service paths. Used as written for both Agent Memory and Identity Service, so the provider does not look the gateway up. Required with an Iris bearer token. When it is not set, the provider finds the gateway through \u003cspan pulumi-lang-nodejs=\"`ultraUrl`\" pulumi-lang-dotnet=\"`UltraUrl`\" pulumi-lang-go=\"`ultraUrl`\" pulumi-lang-python=\"`ultra_url`\" pulumi-lang-yaml=\"`ultraUrl`\" pulumi-lang-java=\"`ultraUrl`\" pulumi-lang-hcl=\"`ultra_url`\"\u003e`ultraUrl`\u003c/span\u003e. May also be set using REDISULTRA_IRIS_URL."
             },
             "secretKey": {
                 "type": "string",
-                "description": "This is the Redis Cloud API secret key. It must be provided but can also be set by the `REDISCLOUD_SECRET_KEY` environment variable.",
+                "description": "This is the Redis Cloud API secret key. Required together with the other Cloud credential when using Cloud API resources; optional when using only Iris bearer authentication. May also be set by the `REDISCLOUD_SECRET_KEY` environment variable.",
                 "secret": true
+            },
+            "ultraUrl": {
+                "type": "string",
+                "description": "Origin of the Redis Cloud global API, which the provider asks for the home endpoint of the account (`/api/ultra/global/v1alpha1/accounts/me`) to find the Iris gateway when \u003cspan pulumi-lang-nodejs=\"`irisUrl`\" pulumi-lang-dotnet=\"`IrisUrl`\" pulumi-lang-go=\"`irisUrl`\" pulumi-lang-python=\"`iris_url`\" pulumi-lang-yaml=\"`irisUrl`\" pulumi-lang-java=\"`irisUrl`\" pulumi-lang-hcl=\"`iris_url`\"\u003e`irisUrl`\u003c/span\u003e is not set. Defaults to `https://cloud.redis.io`. Ignored when \u003cspan pulumi-lang-nodejs=\"`irisUrl`\" pulumi-lang-dotnet=\"`IrisUrl`\" pulumi-lang-go=\"`irisUrl`\" pulumi-lang-python=\"`iris_url`\" pulumi-lang-yaml=\"`irisUrl`\" pulumi-lang-java=\"`irisUrl`\" pulumi-lang-hcl=\"`iris_url`\"\u003e`irisUrl`\u003c/span\u003e is set. May also be set using REDISULTRA_URL."
             },
             "url": {
                 "type": "string",
@@ -3459,7 +4125,7 @@
         "inputProperties": {
             "apiKey": {
                 "type": "string",
-                "description": "This is the Redis Cloud API key. It must be provided but can also be set by the `REDISCLOUD_ACCESS_KEY` environment variable.",
+                "description": "This is the Redis Cloud API key. Required together with the other Cloud credential when using Cloud API resources; optional when using only Iris bearer authentication. May also be set by the `REDISCLOUD_ACCESS_KEY` environment variable.",
                 "defaultInfo": {
                     "environment": [
                         "REDISCLOUD_ACCESS_KEY",
@@ -3468,15 +4134,33 @@
                 },
                 "secret": true
             },
+            "irisAgentMemoryToken": {
+                "type": "string",
+                "description": "Bearer token for the direct Iris Agent Memory control plane. May also be set using REDISCLOUD_IRIS_AGENT_MEMORY_TOKEN.",
+                "secret": true
+            },
+            "irisIdentityToken": {
+                "type": "string",
+                "description": "Bearer token for the direct Iris Identity Service control plane. May also be set using REDISCLOUD_IRIS_IDENTITY_TOKEN.",
+                "secret": true
+            },
+            "irisUrl": {
+                "type": "string",
+                "description": "Full URL of the Iris gateway, region path included (for example `https://app.example.com/api/ultra/aws-use1-0`), without service paths. Used as written for both Agent Memory and Identity Service, so the provider does not look the gateway up. Required with an Iris bearer token. When it is not set, the provider finds the gateway through \u003cspan pulumi-lang-nodejs=\"`ultraUrl`\" pulumi-lang-dotnet=\"`UltraUrl`\" pulumi-lang-go=\"`ultraUrl`\" pulumi-lang-python=\"`ultra_url`\" pulumi-lang-yaml=\"`ultraUrl`\" pulumi-lang-java=\"`ultraUrl`\" pulumi-lang-hcl=\"`ultra_url`\"\u003e`ultraUrl`\u003c/span\u003e. May also be set using REDISULTRA_IRIS_URL."
+            },
             "secretKey": {
                 "type": "string",
-                "description": "This is the Redis Cloud API secret key. It must be provided but can also be set by the `REDISCLOUD_SECRET_KEY` environment variable.",
+                "description": "This is the Redis Cloud API secret key. Required together with the other Cloud credential when using Cloud API resources; optional when using only Iris bearer authentication. May also be set by the `REDISCLOUD_SECRET_KEY` environment variable.",
                 "defaultInfo": {
                     "environment": [
                         "REDISCLOUD_SECRET_KEY"
                     ]
                 },
                 "secret": true
+            },
+            "ultraUrl": {
+                "type": "string",
+                "description": "Origin of the Redis Cloud global API, which the provider asks for the home endpoint of the account (`/api/ultra/global/v1alpha1/accounts/me`) to find the Iris gateway when \u003cspan pulumi-lang-nodejs=\"`irisUrl`\" pulumi-lang-dotnet=\"`IrisUrl`\" pulumi-lang-go=\"`irisUrl`\" pulumi-lang-python=\"`iris_url`\" pulumi-lang-yaml=\"`irisUrl`\" pulumi-lang-java=\"`irisUrl`\" pulumi-lang-hcl=\"`iris_url`\"\u003e`irisUrl`\u003c/span\u003e is not set. Defaults to `https://cloud.redis.io`. Ignored when \u003cspan pulumi-lang-nodejs=\"`irisUrl`\" pulumi-lang-dotnet=\"`IrisUrl`\" pulumi-lang-go=\"`irisUrl`\" pulumi-lang-python=\"`iris_url`\" pulumi-lang-yaml=\"`irisUrl`\" pulumi-lang-java=\"`irisUrl`\" pulumi-lang-hcl=\"`iris_url`\"\u003e`irisUrl`\u003c/span\u003e is set. May also be set using REDISULTRA_URL."
             },
             "url": {
                 "type": "string",
@@ -6361,6 +7045,655 @@
                 "type": "object"
             }
         },
+        "rediscloud:index/irisAgentMemory:IrisAgentMemory": {
+            "description": "An Iris Agent Memory store backed by an existing Redis Cloud database.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as rediscloud from \"@rediscloud/pulumi-rediscloud\";\n\nconst example = new rediscloud.IrisAgentMemory(\"example\", {\n    name: \"application-memory\",\n    databaseId: \"your-database-id\",\n    longTermMemoryTtlSeconds: 86400,\n    flushOnDelete: false,\n});\n```\n```python\nimport pulumi\nimport pulumi_rediscloud as rediscloud\n\nexample = rediscloud.IrisAgentMemory(\"example\",\n    name=\"application-memory\",\n    database_id=\"your-database-id\",\n    long_term_memory_ttl_seconds=86400,\n    flush_on_delete=False)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Rediscloud = RedisLabs.Rediscloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new Rediscloud.IrisAgentMemory(\"example\", new()\n    {\n        Name = \"application-memory\",\n        DatabaseId = \"your-database-id\",\n        LongTermMemoryTtlSeconds = 86400,\n        FlushOnDelete = false,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/RedisLabs/pulumi-rediscloud/sdk/go/rediscloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := rediscloud.NewIrisAgentMemory(ctx, \"example\", \u0026rediscloud.IrisAgentMemoryArgs{\n\t\t\tName:                     pulumi.String(\"application-memory\"),\n\t\t\tDatabaseId:               pulumi.String(\"your-database-id\"),\n\t\t\tLongTermMemoryTtlSeconds: pulumi.Int(86400),\n\t\t\tFlushOnDelete:            pulumi.Bool(false),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    rediscloud = {\n      source = \"pulumi/rediscloud\"\n    }\n  }\n}\n\nresource \"rediscloud_iris_agent_memory\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  name                         = \"application-memory\"\n  database_id                  = \"your-database-id\"\n  long_term_memory_ttl_seconds = 86400\n  flush_on_delete              = false\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.redislabs.rediscloud.IrisAgentMemory;\nimport com.redislabs.rediscloud.IrisAgentMemoryArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new IrisAgentMemory(\"example\", IrisAgentMemoryArgs.builder()\n            .name(\"application-memory\")\n            .databaseId(\"your-database-id\")\n            .longTermMemoryTtlSeconds(86400)\n            .flushOnDelete(false)\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: rediscloud:IrisAgentMemory\n    properties:\n      name: application-memory\n      databaseId: your-database-id\n      longTermMemoryTtlSeconds: 86400\n      flushOnDelete: false\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\n```sh\n$ pulumi import rediscloud:index/irisAgentMemory:IrisAgentMemory example st_11111111111111111111111111111111\n```\n\n",
+            "properties": {
+                "classificationApiKey": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nClassification API key. Write-only; omitted from plan and state. Increment\u003cspan pulumi-lang-nodejs=\" classificationApiKeyVersion \" pulumi-lang-dotnet=\" ClassificationApiKeyVersion \" pulumi-lang-go=\" classificationApiKeyVersion \" pulumi-lang-python=\" classification_api_key_version \" pulumi-lang-yaml=\" classificationApiKeyVersion \" pulumi-lang-java=\" classificationApiKeyVersion \" pulumi-lang-hcl=\" classification_api_key_version \"\u003e classificationApiKeyVersion \u003c/span\u003eto rotate. Omit the key and its version for providers that require no credentials.",
+                    "secret": true
+                },
+                "classificationApiKeyVersion": {
+                    "type": "integer",
+                    "description": "Positive credential rotation version. Increment whenever\u003cspan pulumi-lang-nodejs=\" classificationApiKey \" pulumi-lang-dotnet=\" ClassificationApiKey \" pulumi-lang-go=\" classificationApiKey \" pulumi-lang-python=\" classification_api_key \" pulumi-lang-yaml=\" classificationApiKey \" pulumi-lang-java=\" classificationApiKey \" pulumi-lang-hcl=\" classification_api_key \"\u003e classificationApiKey \u003c/span\u003echanges."
+                },
+                "classificationModel": {
+                    "type": "string",
+                    "description": "Classification model."
+                },
+                "classificationProvider": {
+                    "type": "string",
+                    "description": "Classification provider. Changing it replaces the store, so an existing store's provider must be known during planning."
+                },
+                "createdAt": {
+                    "type": "string",
+                    "description": "UTC creation timestamp."
+                },
+                "customMemoryTypes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rediscloud:index/IrisAgentMemoryCustomMemoryType:IrisAgentMemoryCustomMemoryType"
+                    },
+                    "description": "Initial custom memory types. Retained from configuration because the store API does not return them; changes replace the store. Use the memory-type resource for ongoing CRUD."
+                },
+                "databaseId": {
+                    "type": "string",
+                    "description": "Redis Cloud database ID. Changing the database replaces the store.\n"
+                },
+                "embeddingApiKey": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nEmbedding API key. Write-only; omitted from plan and state. Increment\u003cspan pulumi-lang-nodejs=\" embeddingApiKeyVersion \" pulumi-lang-dotnet=\" EmbeddingApiKeyVersion \" pulumi-lang-go=\" embeddingApiKeyVersion \" pulumi-lang-python=\" embedding_api_key_version \" pulumi-lang-yaml=\" embeddingApiKeyVersion \" pulumi-lang-java=\" embeddingApiKeyVersion \" pulumi-lang-hcl=\" embedding_api_key_version \"\u003e embeddingApiKeyVersion \u003c/span\u003eto rotate. Omit the key and its version for providers that require no credentials.",
+                    "secret": true
+                },
+                "embeddingApiKeyVersion": {
+                    "type": "integer",
+                    "description": "Positive credential rotation version. Increment whenever\u003cspan pulumi-lang-nodejs=\" embeddingApiKey \" pulumi-lang-dotnet=\" EmbeddingApiKey \" pulumi-lang-go=\" embeddingApiKey \" pulumi-lang-python=\" embedding_api_key \" pulumi-lang-yaml=\" embeddingApiKey \" pulumi-lang-java=\" embeddingApiKey \" pulumi-lang-hcl=\" embedding_api_key \"\u003e embeddingApiKey \u003c/span\u003echanges."
+                },
+                "embeddingModel": {
+                    "type": "string",
+                    "description": "Embedding model. Changing it replaces the store."
+                },
+                "embeddingProvider": {
+                    "type": "string",
+                    "description": "Embedding provider. Changing it replaces the store."
+                },
+                "endpoints": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rediscloud:index/IrisAgentMemoryEndpoint:IrisAgentMemoryEndpoint"
+                    },
+                    "description": "API endpoints for accessing the store. Each has a \u003cspan pulumi-lang-nodejs=\"`url`\" pulumi-lang-dotnet=\"`Url`\" pulumi-lang-go=\"`url`\" pulumi-lang-python=\"`url`\" pulumi-lang-yaml=\"`url`\" pulumi-lang-java=\"`url`\" pulumi-lang-hcl=\"`url`\"\u003e`url`\u003c/span\u003e, the cloud \u003cspan pulumi-lang-nodejs=\"`provider`\" pulumi-lang-dotnet=\"`Provider`\" pulumi-lang-go=\"`provider`\" pulumi-lang-python=\"`provider`\" pulumi-lang-yaml=\"`provider`\" pulumi-lang-java=\"`provider`\" pulumi-lang-hcl=\"`provider`\"\u003e`provider`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`region`\" pulumi-lang-dotnet=\"`Region`\" pulumi-lang-go=\"`region`\" pulumi-lang-python=\"`region`\" pulumi-lang-yaml=\"`region`\" pulumi-lang-java=\"`region`\" pulumi-lang-hcl=\"`region`\"\u003e`region`\u003c/span\u003e it runs in, its \u003cspan pulumi-lang-nodejs=\"`egressIps`\" pulumi-lang-dotnet=\"`EgressIps`\" pulumi-lang-go=\"`egressIps`\" pulumi-lang-python=\"`egress_ips`\" pulumi-lang-yaml=\"`egressIps`\" pulumi-lang-java=\"`egressIps`\" pulumi-lang-hcl=\"`egress_ips`\"\u003e`egressIps`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`accessible`\" pulumi-lang-dotnet=\"`Accessible`\" pulumi-lang-go=\"`accessible`\" pulumi-lang-python=\"`accessible`\" pulumi-lang-yaml=\"`accessible`\" pulumi-lang-java=\"`accessible`\" pulumi-lang-hcl=\"`accessible`\"\u003e`accessible`\u003c/span\u003e, whether it can reach the database given those egress IPs and the database CIDR allow-list."
+                },
+                "exclusions": {
+                    "$ref": "#/types/rediscloud:index/IrisAgentMemoryExclusions:IrisAgentMemoryExclusions",
+                    "description": "Sensitive-data exclusions. Iris stores them together, so a part that you leave out keeps its current value."
+                },
+                "extractionIntervalSeconds": {
+                    "type": "integer",
+                    "description": "Interval between extraction runs in seconds."
+                },
+                "extractionStrategy": {
+                    "type": "string",
+                    "description": "Memory extraction strategy. Changing it replaces the store."
+                },
+                "failureMessage": {
+                    "type": "string",
+                    "description": "Failure message when the store is unavailable."
+                },
+                "failureOccurredAt": {
+                    "type": "string",
+                    "description": "UTC timestamp of the provisioning failure."
+                },
+                "flushOnDelete": {
+                    "type": "boolean",
+                    "description": "Delete short-term sessions on destroy. Long-term memories are retained."
+                },
+                "llmApiKey": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nLLM API key. Write-only; omitted from plan and state. Increment\u003cspan pulumi-lang-nodejs=\" llmApiKeyVersion \" pulumi-lang-dotnet=\" LlmApiKeyVersion \" pulumi-lang-go=\" llmApiKeyVersion \" pulumi-lang-python=\" llm_api_key_version \" pulumi-lang-yaml=\" llmApiKeyVersion \" pulumi-lang-java=\" llmApiKeyVersion \" pulumi-lang-hcl=\" llm_api_key_version \"\u003e llmApiKeyVersion \u003c/span\u003eto rotate. Omit the key and its version for providers that require no credentials.",
+                    "secret": true
+                },
+                "llmApiKeyVersion": {
+                    "type": "integer",
+                    "description": "Positive credential rotation version. Increment whenever\u003cspan pulumi-lang-nodejs=\" llmApiKey \" pulumi-lang-dotnet=\" LlmApiKey \" pulumi-lang-go=\" llmApiKey \" pulumi-lang-python=\" llm_api_key \" pulumi-lang-yaml=\" llmApiKey \" pulumi-lang-java=\" llmApiKey \" pulumi-lang-hcl=\" llm_api_key \"\u003e llmApiKey \u003c/span\u003echanges."
+                },
+                "llmModel": {
+                    "type": "string",
+                    "description": "LLM model."
+                },
+                "llmProvider": {
+                    "type": "string",
+                    "description": "LLM provider. Changing it replaces the store."
+                },
+                "longTermMemoryTtlSeconds": {
+                    "type": "integer",
+                    "description": "Long-term memory TTL in seconds."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the memory store.\n"
+                },
+                "ownership": {
+                    "$ref": "#/types/rediscloud:index/IrisAgentMemoryOwnership:IrisAgentMemoryOwnership",
+                    "description": "Ownership policy of the store. Only the mode is set; Iris reports the policy that follows from it."
+                },
+                "sessionSummaryEnabled": {
+                    "type": "boolean",
+                    "description": "Extract session summaries into long-term memory."
+                },
+                "shortMemoryTtlSeconds": {
+                    "type": "integer",
+                    "description": "Short-term memory TTL in seconds."
+                },
+                "state": {
+                    "type": "string",
+                    "description": "Provisioning state; READY means the store is usable."
+                },
+                "subscriptionId": {
+                    "type": "string",
+                    "description": "Database subscription ID."
+                },
+                "summarization": {
+                    "$ref": "#/types/rediscloud:index/IrisAgentMemorySummarization:IrisAgentMemorySummarization",
+                    "description": "Session summarization. Iris stores these settings together, so a setting that you leave out keeps its current value."
+                },
+                "timeouts": {
+                    "$ref": "#/types/rediscloud:index/IrisAgentMemoryTimeouts:IrisAgentMemoryTimeouts"
+                }
+            },
+            "required": [
+                "classificationModel",
+                "classificationProvider",
+                "createdAt",
+                "databaseId",
+                "embeddingModel",
+                "embeddingProvider",
+                "endpoints",
+                "exclusions",
+                "extractionIntervalSeconds",
+                "extractionStrategy",
+                "failureMessage",
+                "failureOccurredAt",
+                "flushOnDelete",
+                "llmModel",
+                "llmProvider",
+                "longTermMemoryTtlSeconds",
+                "name",
+                "ownership",
+                "sessionSummaryEnabled",
+                "shortMemoryTtlSeconds",
+                "state",
+                "subscriptionId",
+                "summarization"
+            ],
+            "inputProperties": {
+                "classificationApiKey": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nClassification API key. Write-only; omitted from plan and state. Increment\u003cspan pulumi-lang-nodejs=\" classificationApiKeyVersion \" pulumi-lang-dotnet=\" ClassificationApiKeyVersion \" pulumi-lang-go=\" classificationApiKeyVersion \" pulumi-lang-python=\" classification_api_key_version \" pulumi-lang-yaml=\" classificationApiKeyVersion \" pulumi-lang-java=\" classificationApiKeyVersion \" pulumi-lang-hcl=\" classification_api_key_version \"\u003e classificationApiKeyVersion \u003c/span\u003eto rotate. Omit the key and its version for providers that require no credentials.",
+                    "secret": true
+                },
+                "classificationApiKeyVersion": {
+                    "type": "integer",
+                    "description": "Positive credential rotation version. Increment whenever\u003cspan pulumi-lang-nodejs=\" classificationApiKey \" pulumi-lang-dotnet=\" ClassificationApiKey \" pulumi-lang-go=\" classificationApiKey \" pulumi-lang-python=\" classification_api_key \" pulumi-lang-yaml=\" classificationApiKey \" pulumi-lang-java=\" classificationApiKey \" pulumi-lang-hcl=\" classification_api_key \"\u003e classificationApiKey \u003c/span\u003echanges."
+                },
+                "classificationModel": {
+                    "type": "string",
+                    "description": "Classification model."
+                },
+                "classificationProvider": {
+                    "type": "string",
+                    "description": "Classification provider. Changing it replaces the store, so an existing store's provider must be known during planning."
+                },
+                "customMemoryTypes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rediscloud:index/IrisAgentMemoryCustomMemoryType:IrisAgentMemoryCustomMemoryType"
+                    },
+                    "description": "Initial custom memory types. Retained from configuration because the store API does not return them; changes replace the store. Use the memory-type resource for ongoing CRUD."
+                },
+                "databaseId": {
+                    "type": "string",
+                    "description": "Redis Cloud database ID. Changing the database replaces the store.\n"
+                },
+                "embeddingApiKey": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nEmbedding API key. Write-only; omitted from plan and state. Increment\u003cspan pulumi-lang-nodejs=\" embeddingApiKeyVersion \" pulumi-lang-dotnet=\" EmbeddingApiKeyVersion \" pulumi-lang-go=\" embeddingApiKeyVersion \" pulumi-lang-python=\" embedding_api_key_version \" pulumi-lang-yaml=\" embeddingApiKeyVersion \" pulumi-lang-java=\" embeddingApiKeyVersion \" pulumi-lang-hcl=\" embedding_api_key_version \"\u003e embeddingApiKeyVersion \u003c/span\u003eto rotate. Omit the key and its version for providers that require no credentials.",
+                    "secret": true
+                },
+                "embeddingApiKeyVersion": {
+                    "type": "integer",
+                    "description": "Positive credential rotation version. Increment whenever\u003cspan pulumi-lang-nodejs=\" embeddingApiKey \" pulumi-lang-dotnet=\" EmbeddingApiKey \" pulumi-lang-go=\" embeddingApiKey \" pulumi-lang-python=\" embedding_api_key \" pulumi-lang-yaml=\" embeddingApiKey \" pulumi-lang-java=\" embeddingApiKey \" pulumi-lang-hcl=\" embedding_api_key \"\u003e embeddingApiKey \u003c/span\u003echanges."
+                },
+                "embeddingModel": {
+                    "type": "string",
+                    "description": "Embedding model. Changing it replaces the store."
+                },
+                "embeddingProvider": {
+                    "type": "string",
+                    "description": "Embedding provider. Changing it replaces the store."
+                },
+                "exclusions": {
+                    "$ref": "#/types/rediscloud:index/IrisAgentMemoryExclusions:IrisAgentMemoryExclusions",
+                    "description": "Sensitive-data exclusions. Iris stores them together, so a part that you leave out keeps its current value."
+                },
+                "extractionIntervalSeconds": {
+                    "type": "integer",
+                    "description": "Interval between extraction runs in seconds."
+                },
+                "extractionStrategy": {
+                    "type": "string",
+                    "description": "Memory extraction strategy. Changing it replaces the store."
+                },
+                "flushOnDelete": {
+                    "type": "boolean",
+                    "description": "Delete short-term sessions on destroy. Long-term memories are retained."
+                },
+                "llmApiKey": {
+                    "type": "string",
+                    "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nLLM API key. Write-only; omitted from plan and state. Increment\u003cspan pulumi-lang-nodejs=\" llmApiKeyVersion \" pulumi-lang-dotnet=\" LlmApiKeyVersion \" pulumi-lang-go=\" llmApiKeyVersion \" pulumi-lang-python=\" llm_api_key_version \" pulumi-lang-yaml=\" llmApiKeyVersion \" pulumi-lang-java=\" llmApiKeyVersion \" pulumi-lang-hcl=\" llm_api_key_version \"\u003e llmApiKeyVersion \u003c/span\u003eto rotate. Omit the key and its version for providers that require no credentials.",
+                    "secret": true
+                },
+                "llmApiKeyVersion": {
+                    "type": "integer",
+                    "description": "Positive credential rotation version. Increment whenever\u003cspan pulumi-lang-nodejs=\" llmApiKey \" pulumi-lang-dotnet=\" LlmApiKey \" pulumi-lang-go=\" llmApiKey \" pulumi-lang-python=\" llm_api_key \" pulumi-lang-yaml=\" llmApiKey \" pulumi-lang-java=\" llmApiKey \" pulumi-lang-hcl=\" llm_api_key \"\u003e llmApiKey \u003c/span\u003echanges."
+                },
+                "llmModel": {
+                    "type": "string",
+                    "description": "LLM model."
+                },
+                "llmProvider": {
+                    "type": "string",
+                    "description": "LLM provider. Changing it replaces the store."
+                },
+                "longTermMemoryTtlSeconds": {
+                    "type": "integer",
+                    "description": "Long-term memory TTL in seconds."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the memory store.\n"
+                },
+                "ownership": {
+                    "$ref": "#/types/rediscloud:index/IrisAgentMemoryOwnership:IrisAgentMemoryOwnership",
+                    "description": "Ownership policy of the store. Only the mode is set; Iris reports the policy that follows from it."
+                },
+                "sessionSummaryEnabled": {
+                    "type": "boolean",
+                    "description": "Extract session summaries into long-term memory."
+                },
+                "shortMemoryTtlSeconds": {
+                    "type": "integer",
+                    "description": "Short-term memory TTL in seconds."
+                },
+                "summarization": {
+                    "$ref": "#/types/rediscloud:index/IrisAgentMemorySummarization:IrisAgentMemorySummarization",
+                    "description": "Session summarization. Iris stores these settings together, so a setting that you leave out keeps its current value."
+                },
+                "timeouts": {
+                    "$ref": "#/types/rediscloud:index/IrisAgentMemoryTimeouts:IrisAgentMemoryTimeouts"
+                }
+            },
+            "requiredInputs": [
+                "databaseId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering IrisAgentMemory resources.\n",
+                "properties": {
+                    "classificationApiKey": {
+                        "type": "string",
+                        "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nClassification API key. Write-only; omitted from plan and state. Increment\u003cspan pulumi-lang-nodejs=\" classificationApiKeyVersion \" pulumi-lang-dotnet=\" ClassificationApiKeyVersion \" pulumi-lang-go=\" classificationApiKeyVersion \" pulumi-lang-python=\" classification_api_key_version \" pulumi-lang-yaml=\" classificationApiKeyVersion \" pulumi-lang-java=\" classificationApiKeyVersion \" pulumi-lang-hcl=\" classification_api_key_version \"\u003e classificationApiKeyVersion \u003c/span\u003eto rotate. Omit the key and its version for providers that require no credentials.",
+                        "secret": true
+                    },
+                    "classificationApiKeyVersion": {
+                        "type": "integer",
+                        "description": "Positive credential rotation version. Increment whenever\u003cspan pulumi-lang-nodejs=\" classificationApiKey \" pulumi-lang-dotnet=\" ClassificationApiKey \" pulumi-lang-go=\" classificationApiKey \" pulumi-lang-python=\" classification_api_key \" pulumi-lang-yaml=\" classificationApiKey \" pulumi-lang-java=\" classificationApiKey \" pulumi-lang-hcl=\" classification_api_key \"\u003e classificationApiKey \u003c/span\u003echanges."
+                    },
+                    "classificationModel": {
+                        "type": "string",
+                        "description": "Classification model."
+                    },
+                    "classificationProvider": {
+                        "type": "string",
+                        "description": "Classification provider. Changing it replaces the store, so an existing store's provider must be known during planning."
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "description": "UTC creation timestamp."
+                    },
+                    "customMemoryTypes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/rediscloud:index/IrisAgentMemoryCustomMemoryType:IrisAgentMemoryCustomMemoryType"
+                        },
+                        "description": "Initial custom memory types. Retained from configuration because the store API does not return them; changes replace the store. Use the memory-type resource for ongoing CRUD."
+                    },
+                    "databaseId": {
+                        "type": "string",
+                        "description": "Redis Cloud database ID. Changing the database replaces the store.\n"
+                    },
+                    "embeddingApiKey": {
+                        "type": "string",
+                        "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nEmbedding API key. Write-only; omitted from plan and state. Increment\u003cspan pulumi-lang-nodejs=\" embeddingApiKeyVersion \" pulumi-lang-dotnet=\" EmbeddingApiKeyVersion \" pulumi-lang-go=\" embeddingApiKeyVersion \" pulumi-lang-python=\" embedding_api_key_version \" pulumi-lang-yaml=\" embeddingApiKeyVersion \" pulumi-lang-java=\" embeddingApiKeyVersion \" pulumi-lang-hcl=\" embedding_api_key_version \"\u003e embeddingApiKeyVersion \u003c/span\u003eto rotate. Omit the key and its version for providers that require no credentials.",
+                        "secret": true
+                    },
+                    "embeddingApiKeyVersion": {
+                        "type": "integer",
+                        "description": "Positive credential rotation version. Increment whenever\u003cspan pulumi-lang-nodejs=\" embeddingApiKey \" pulumi-lang-dotnet=\" EmbeddingApiKey \" pulumi-lang-go=\" embeddingApiKey \" pulumi-lang-python=\" embedding_api_key \" pulumi-lang-yaml=\" embeddingApiKey \" pulumi-lang-java=\" embeddingApiKey \" pulumi-lang-hcl=\" embedding_api_key \"\u003e embeddingApiKey \u003c/span\u003echanges."
+                    },
+                    "embeddingModel": {
+                        "type": "string",
+                        "description": "Embedding model. Changing it replaces the store."
+                    },
+                    "embeddingProvider": {
+                        "type": "string",
+                        "description": "Embedding provider. Changing it replaces the store."
+                    },
+                    "endpoints": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/rediscloud:index/IrisAgentMemoryEndpoint:IrisAgentMemoryEndpoint"
+                        },
+                        "description": "API endpoints for accessing the store. Each has a \u003cspan pulumi-lang-nodejs=\"`url`\" pulumi-lang-dotnet=\"`Url`\" pulumi-lang-go=\"`url`\" pulumi-lang-python=\"`url`\" pulumi-lang-yaml=\"`url`\" pulumi-lang-java=\"`url`\" pulumi-lang-hcl=\"`url`\"\u003e`url`\u003c/span\u003e, the cloud \u003cspan pulumi-lang-nodejs=\"`provider`\" pulumi-lang-dotnet=\"`Provider`\" pulumi-lang-go=\"`provider`\" pulumi-lang-python=\"`provider`\" pulumi-lang-yaml=\"`provider`\" pulumi-lang-java=\"`provider`\" pulumi-lang-hcl=\"`provider`\"\u003e`provider`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`region`\" pulumi-lang-dotnet=\"`Region`\" pulumi-lang-go=\"`region`\" pulumi-lang-python=\"`region`\" pulumi-lang-yaml=\"`region`\" pulumi-lang-java=\"`region`\" pulumi-lang-hcl=\"`region`\"\u003e`region`\u003c/span\u003e it runs in, its \u003cspan pulumi-lang-nodejs=\"`egressIps`\" pulumi-lang-dotnet=\"`EgressIps`\" pulumi-lang-go=\"`egressIps`\" pulumi-lang-python=\"`egress_ips`\" pulumi-lang-yaml=\"`egressIps`\" pulumi-lang-java=\"`egressIps`\" pulumi-lang-hcl=\"`egress_ips`\"\u003e`egressIps`\u003c/span\u003e, and \u003cspan pulumi-lang-nodejs=\"`accessible`\" pulumi-lang-dotnet=\"`Accessible`\" pulumi-lang-go=\"`accessible`\" pulumi-lang-python=\"`accessible`\" pulumi-lang-yaml=\"`accessible`\" pulumi-lang-java=\"`accessible`\" pulumi-lang-hcl=\"`accessible`\"\u003e`accessible`\u003c/span\u003e, whether it can reach the database given those egress IPs and the database CIDR allow-list."
+                    },
+                    "exclusions": {
+                        "$ref": "#/types/rediscloud:index/IrisAgentMemoryExclusions:IrisAgentMemoryExclusions",
+                        "description": "Sensitive-data exclusions. Iris stores them together, so a part that you leave out keeps its current value."
+                    },
+                    "extractionIntervalSeconds": {
+                        "type": "integer",
+                        "description": "Interval between extraction runs in seconds."
+                    },
+                    "extractionStrategy": {
+                        "type": "string",
+                        "description": "Memory extraction strategy. Changing it replaces the store."
+                    },
+                    "failureMessage": {
+                        "type": "string",
+                        "description": "Failure message when the store is unavailable."
+                    },
+                    "failureOccurredAt": {
+                        "type": "string",
+                        "description": "UTC timestamp of the provisioning failure."
+                    },
+                    "flushOnDelete": {
+                        "type": "boolean",
+                        "description": "Delete short-term sessions on destroy. Long-term memories are retained."
+                    },
+                    "llmApiKey": {
+                        "type": "string",
+                        "description": "**NOTE:** This field is write-only and its value will not be updated in state as part of read operations.\nLLM API key. Write-only; omitted from plan and state. Increment\u003cspan pulumi-lang-nodejs=\" llmApiKeyVersion \" pulumi-lang-dotnet=\" LlmApiKeyVersion \" pulumi-lang-go=\" llmApiKeyVersion \" pulumi-lang-python=\" llm_api_key_version \" pulumi-lang-yaml=\" llmApiKeyVersion \" pulumi-lang-java=\" llmApiKeyVersion \" pulumi-lang-hcl=\" llm_api_key_version \"\u003e llmApiKeyVersion \u003c/span\u003eto rotate. Omit the key and its version for providers that require no credentials.",
+                        "secret": true
+                    },
+                    "llmApiKeyVersion": {
+                        "type": "integer",
+                        "description": "Positive credential rotation version. Increment whenever\u003cspan pulumi-lang-nodejs=\" llmApiKey \" pulumi-lang-dotnet=\" LlmApiKey \" pulumi-lang-go=\" llmApiKey \" pulumi-lang-python=\" llm_api_key \" pulumi-lang-yaml=\" llmApiKey \" pulumi-lang-java=\" llmApiKey \" pulumi-lang-hcl=\" llm_api_key \"\u003e llmApiKey \u003c/span\u003echanges."
+                    },
+                    "llmModel": {
+                        "type": "string",
+                        "description": "LLM model."
+                    },
+                    "llmProvider": {
+                        "type": "string",
+                        "description": "LLM provider. Changing it replaces the store."
+                    },
+                    "longTermMemoryTtlSeconds": {
+                        "type": "integer",
+                        "description": "Long-term memory TTL in seconds."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Name of the memory store.\n"
+                    },
+                    "ownership": {
+                        "$ref": "#/types/rediscloud:index/IrisAgentMemoryOwnership:IrisAgentMemoryOwnership",
+                        "description": "Ownership policy of the store. Only the mode is set; Iris reports the policy that follows from it."
+                    },
+                    "sessionSummaryEnabled": {
+                        "type": "boolean",
+                        "description": "Extract session summaries into long-term memory."
+                    },
+                    "shortMemoryTtlSeconds": {
+                        "type": "integer",
+                        "description": "Short-term memory TTL in seconds."
+                    },
+                    "state": {
+                        "type": "string",
+                        "description": "Provisioning state; READY means the store is usable."
+                    },
+                    "subscriptionId": {
+                        "type": "string",
+                        "description": "Database subscription ID."
+                    },
+                    "summarization": {
+                        "$ref": "#/types/rediscloud:index/IrisAgentMemorySummarization:IrisAgentMemorySummarization",
+                        "description": "Session summarization. Iris stores these settings together, so a setting that you leave out keeps its current value."
+                    },
+                    "timeouts": {
+                        "$ref": "#/types/rediscloud:index/IrisAgentMemoryTimeouts:IrisAgentMemoryTimeouts"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "rediscloud:index/irisAgentMemoryType:IrisAgentMemoryType": {
+            "description": "Manages a custom memory type. Description and fields are immutable within a store. Destroy disables extraction before unregistering the type, permanently retiring its name in that store. Use a new name for a different schema. Extraction can be updated only if a strategy was configured when the type was created.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as rediscloud from \"@rediscloud/pulumi-rediscloud\";\n\nconst example = new rediscloud.IrisAgentMemoryType(\"example\", {\n    fields: [{\n        name: \"topic\",\n        description: \"Preference topic\",\n        type: \"STRING\",\n    }],\n    storeId: exampleRediscloudIrisAgentMemory.id,\n    name: \"preferences\",\n    description: \"User preferences\",\n    extractionPrompt: \"Extract the user's preferences.\",\n    extractionEnabled: true,\n});\n```\n```python\nimport pulumi\nimport pulumi_rediscloud as rediscloud\n\nexample = rediscloud.IrisAgentMemoryType(\"example\",\n    fields=[{\n        \"name\": \"topic\",\n        \"description\": \"Preference topic\",\n        \"type\": \"STRING\",\n    }],\n    store_id=example_rediscloud_iris_agent_memory[\"id\"],\n    name=\"preferences\",\n    description=\"User preferences\",\n    extraction_prompt=\"Extract the user's preferences.\",\n    extraction_enabled=True)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Rediscloud = RedisLabs.Rediscloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new Rediscloud.IrisAgentMemoryType(\"example\", new()\n    {\n        Fields = new[]\n        {\n            new Rediscloud.Inputs.IrisAgentMemoryTypeFieldArgs\n            {\n                Name = \"topic\",\n                Description = \"Preference topic\",\n                Type = \"STRING\",\n            },\n        },\n        StoreId = exampleRediscloudIrisAgentMemory.Id,\n        Name = \"preferences\",\n        Description = \"User preferences\",\n        ExtractionPrompt = \"Extract the user's preferences.\",\n        ExtractionEnabled = true,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/RedisLabs/pulumi-rediscloud/sdk/go/rediscloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := rediscloud.NewIrisAgentMemoryType(ctx, \"example\", \u0026rediscloud.IrisAgentMemoryTypeArgs{\n\t\t\tFields: rediscloud.IrisAgentMemoryTypeFieldArray{\n\t\t\t\t\u0026rediscloud.IrisAgentMemoryTypeFieldArgs{\n\t\t\t\t\tName:        pulumi.String(\"topic\"),\n\t\t\t\t\tDescription: pulumi.String(\"Preference topic\"),\n\t\t\t\t\tType:        pulumi.String(\"STRING\"),\n\t\t\t\t},\n\t\t\t},\n\t\t\tStoreId:           pulumi.Any(exampleRediscloudIrisAgentMemory.Id),\n\t\t\tName:              pulumi.String(\"preferences\"),\n\t\t\tDescription:       pulumi.String(\"User preferences\"),\n\t\t\tExtractionPrompt:  pulumi.String(\"Extract the user's preferences.\"),\n\t\t\tExtractionEnabled: pulumi.Bool(true),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    rediscloud = {\n      source = \"pulumi/rediscloud\"\n    }\n  }\n}\n\nresource \"rediscloud_iris_agent_memory_type\" \"example\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  field {\n    name        = \"topic\"\n    description = \"Preference topic\"\n    type        = \"STRING\"\n  }\n  store_id           = exampleRediscloudIrisAgentMemory.id\n  name               = \"preferences\"\n  description        = \"User preferences\"\n  extraction_prompt  = \"Extract the user's preferences.\"\n  extraction_enabled = true\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.redislabs.rediscloud.IrisAgentMemoryType;\nimport com.redislabs.rediscloud.IrisAgentMemoryTypeArgs;\nimport com.pulumi.rediscloud.inputs.IrisAgentMemoryTypeFieldArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new IrisAgentMemoryType(\"example\", IrisAgentMemoryTypeArgs.builder()\n            .fields(IrisAgentMemoryTypeFieldArgs.builder()\n                .name(\"topic\")\n                .description(\"Preference topic\")\n                .type(\"STRING\")\n                .build())\n            .storeId(exampleRediscloudIrisAgentMemory.get(\"id\"))\n            .name(\"preferences\")\n            .description(\"User preferences\")\n            .extractionPrompt(\"Extract the user's preferences.\")\n            .extractionEnabled(true)\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: rediscloud:IrisAgentMemoryType\n    properties:\n      fields:\n        - name: topic\n          description: Preference topic\n          type: STRING\n      storeId: ${exampleRediscloudIrisAgentMemory.id}\n      name: preferences\n      description: User preferences\n      extractionPrompt: Extract the user's preferences.\n      extractionEnabled: true\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\n```sh\n$ pulumi import rediscloud:index/irisAgentMemoryType:IrisAgentMemoryType example st_11111111111111111111111111111111/preferences\n```\n\n",
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "Human-readable description of what this memory type captures.\n"
+                },
+                "extractionEnabled": {
+                    "type": "boolean",
+                    "description": "Whether extraction is active. Defaults to true when a prompt is supplied.\n"
+                },
+                "extractionPrompt": {
+                    "type": "string",
+                    "description": "Prompt for extracting memories of this type.\n"
+                },
+                "fields": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rediscloud:index/IrisAgentMemoryTypeField:IrisAgentMemoryTypeField"
+                    },
+                    "description": "Structured fields of this memory type. Immutable after creation.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Unique type name within the store. Must not collide with built-in types\n(semantic, episodic, message, session*summary, session*summary_view).\n"
+                },
+                "revision": {
+                    "type": "string",
+                    "description": "Opaque revision returned on reads. Server assigned; ignored on creation.\n"
+                },
+                "storeId": {
+                    "type": "string",
+                    "description": "Identifier of the parent memory store.\n"
+                },
+                "timeouts": {
+                    "$ref": "#/types/rediscloud:index/IrisAgentMemoryTypeTimeouts:IrisAgentMemoryTypeTimeouts"
+                }
+            },
+            "required": [
+                "description",
+                "extractionEnabled",
+                "extractionPrompt",
+                "name",
+                "revision",
+                "storeId"
+            ],
+            "inputProperties": {
+                "description": {
+                    "type": "string",
+                    "description": "Human-readable description of what this memory type captures.\n"
+                },
+                "extractionEnabled": {
+                    "type": "boolean",
+                    "description": "Whether extraction is active. Defaults to true when a prompt is supplied.\n"
+                },
+                "extractionPrompt": {
+                    "type": "string",
+                    "description": "Prompt for extracting memories of this type.\n"
+                },
+                "fields": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rediscloud:index/IrisAgentMemoryTypeField:IrisAgentMemoryTypeField"
+                    },
+                    "description": "Structured fields of this memory type. Immutable after creation.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Unique type name within the store. Must not collide with built-in types\n(semantic, episodic, message, session*summary, session*summary_view).\n"
+                },
+                "storeId": {
+                    "type": "string",
+                    "description": "Identifier of the parent memory store.\n"
+                },
+                "timeouts": {
+                    "$ref": "#/types/rediscloud:index/IrisAgentMemoryTypeTimeouts:IrisAgentMemoryTypeTimeouts"
+                }
+            },
+            "requiredInputs": [
+                "description",
+                "storeId"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering IrisAgentMemoryType resources.\n",
+                "properties": {
+                    "description": {
+                        "type": "string",
+                        "description": "Human-readable description of what this memory type captures.\n"
+                    },
+                    "extractionEnabled": {
+                        "type": "boolean",
+                        "description": "Whether extraction is active. Defaults to true when a prompt is supplied.\n"
+                    },
+                    "extractionPrompt": {
+                        "type": "string",
+                        "description": "Prompt for extracting memories of this type.\n"
+                    },
+                    "fields": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/rediscloud:index/IrisAgentMemoryTypeField:IrisAgentMemoryTypeField"
+                        },
+                        "description": "Structured fields of this memory type. Immutable after creation.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Unique type name within the store. Must not collide with built-in types\n(semantic, episodic, message, session*summary, session*summary_view).\n"
+                    },
+                    "revision": {
+                        "type": "string",
+                        "description": "Opaque revision returned on reads. Server assigned; ignored on creation.\n"
+                    },
+                    "storeId": {
+                        "type": "string",
+                        "description": "Identifier of the parent memory store.\n"
+                    },
+                    "timeouts": {
+                        "$ref": "#/types/rediscloud:index/IrisAgentMemoryTypeTimeouts:IrisAgentMemoryTypeTimeouts"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "rediscloud:index/irisIdentityApiKey:IrisIdentityApiKey": {
+            "description": "Manages an API key and its permission grants through the direct Iris Identity Service API. The generated token is returned only at creation and retained in Terraform state through refresh and updates. To replace a token, create another key resource, update consumers, then delete the old resource. Import is not supported because existing tokens cannot be recovered. Removing the key from Terraform state without destroying it, for example with `terraform state rm`, leaves it active in Iris. Grant and action order does not matter. Constraint configuration is not supported. Keys with service-managed constraints can be refreshed, renamed and deleted with a warning. Grant-policy updates are blocked while constraints are present so Terraform cannot discard those restrictions.\n\n",
+            "properties": {
+                "createdAt": {
+                    "type": "integer",
+                    "description": "Unix timestamp, in seconds, at which Iris created the key.\n"
+                },
+                "expiresAt": {
+                    "type": "integer",
+                    "description": "Future Unix timestamp at which Iris deletes the key; 0 or omitted means never. After expiry, configure a new future timestamp or 0 before recreating the key; Iris rejects a past timestamp at creation, and changing the expiry of an existing key to a past timestamp is rejected during planning. Fixed past timestamps are never extended automatically. To set a date, convert it with the function of the hashicorp/time provider, for example provider::time::rfc3339_parse(\"2030-10-10T00:00:00Z\").unix.\n"
+                },
+                "grants": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rediscloud:index/IrisIdentityApiKeyGrant:IrisIdentityApiKeyGrant"
+                    },
+                    "description": "Permissions granted to the key. At least one grant is required; constraints are not supported.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the key. Changing it updates the key in place.\n"
+                },
+                "tenant": {
+                    "type": "string",
+                    "description": "Tenant that owns the key and all of its grants; Iris allows one tenant per key and requires every store in a grant to belong to it. Omit it to use the service default at creation. Changing it replaces the key, as does a value that is only known at apply time, because Iris cannot move a key between tenants. Case is preserved; surrounding whitespace is not allowed.\n"
+                },
+                "timeouts": {
+                    "$ref": "#/types/rediscloud:index/IrisIdentityApiKeyTimeouts:IrisIdentityApiKeyTimeouts"
+                },
+                "token": {
+                    "type": "string",
+                    "description": "Generated API key token, available only at creation and retained in Terraform state. It is stored unencrypted in the state file, because sensitive only hides it from command output, so keep the state in an encrypted backend with restricted access.\n",
+                    "secret": true
+                },
+                "userId": {
+                    "type": "string",
+                    "description": "The user that the key acts as. Optional: a key without a user acts as no user. Changing or removing the user replaces the key. Requires API key user binding to be enabled in the deployment. Administrators can set any user; any other caller can set only their own user ID.\n"
+                }
+            },
+            "required": [
+                "createdAt",
+                "expiresAt",
+                "name",
+                "tenant",
+                "token"
+            ],
+            "inputProperties": {
+                "expiresAt": {
+                    "type": "integer",
+                    "description": "Future Unix timestamp at which Iris deletes the key; 0 or omitted means never. After expiry, configure a new future timestamp or 0 before recreating the key; Iris rejects a past timestamp at creation, and changing the expiry of an existing key to a past timestamp is rejected during planning. Fixed past timestamps are never extended automatically. To set a date, convert it with the function of the hashicorp/time provider, for example provider::time::rfc3339_parse(\"2030-10-10T00:00:00Z\").unix.\n"
+                },
+                "grants": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rediscloud:index/IrisIdentityApiKeyGrant:IrisIdentityApiKeyGrant"
+                    },
+                    "description": "Permissions granted to the key. At least one grant is required; constraints are not supported.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the key. Changing it updates the key in place.\n"
+                },
+                "tenant": {
+                    "type": "string",
+                    "description": "Tenant that owns the key and all of its grants; Iris allows one tenant per key and requires every store in a grant to belong to it. Omit it to use the service default at creation. Changing it replaces the key, as does a value that is only known at apply time, because Iris cannot move a key between tenants. Case is preserved; surrounding whitespace is not allowed.\n"
+                },
+                "timeouts": {
+                    "$ref": "#/types/rediscloud:index/IrisIdentityApiKeyTimeouts:IrisIdentityApiKeyTimeouts"
+                },
+                "userId": {
+                    "type": "string",
+                    "description": "The user that the key acts as. Optional: a key without a user acts as no user. Changing or removing the user replaces the key. Requires API key user binding to be enabled in the deployment. Administrators can set any user; any other caller can set only their own user ID.\n"
+                }
+            },
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering IrisIdentityApiKey resources.\n",
+                "properties": {
+                    "createdAt": {
+                        "type": "integer",
+                        "description": "Unix timestamp, in seconds, at which Iris created the key.\n"
+                    },
+                    "expiresAt": {
+                        "type": "integer",
+                        "description": "Future Unix timestamp at which Iris deletes the key; 0 or omitted means never. After expiry, configure a new future timestamp or 0 before recreating the key; Iris rejects a past timestamp at creation, and changing the expiry of an existing key to a past timestamp is rejected during planning. Fixed past timestamps are never extended automatically. To set a date, convert it with the function of the hashicorp/time provider, for example provider::time::rfc3339_parse(\"2030-10-10T00:00:00Z\").unix.\n"
+                    },
+                    "grants": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/rediscloud:index/IrisIdentityApiKeyGrant:IrisIdentityApiKeyGrant"
+                        },
+                        "description": "Permissions granted to the key. At least one grant is required; constraints are not supported.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Name of the key. Changing it updates the key in place.\n"
+                    },
+                    "tenant": {
+                        "type": "string",
+                        "description": "Tenant that owns the key and all of its grants; Iris allows one tenant per key and requires every store in a grant to belong to it. Omit it to use the service default at creation. Changing it replaces the key, as does a value that is only known at apply time, because Iris cannot move a key between tenants. Case is preserved; surrounding whitespace is not allowed.\n"
+                    },
+                    "timeouts": {
+                        "$ref": "#/types/rediscloud:index/IrisIdentityApiKeyTimeouts:IrisIdentityApiKeyTimeouts"
+                    },
+                    "token": {
+                        "type": "string",
+                        "description": "Generated API key token, available only at creation and retained in Terraform state. It is stored unencrypted in the state file, because sensitive only hides it from command output, so keep the state in an encrypted backend with restricted access.\n",
+                        "secret": true
+                    },
+                    "userId": {
+                        "type": "string",
+                        "description": "The user that the key acts as. Optional: a key without a user acts as no user. Changing or removing the user replaces the key. Requires API key user binding to be enabled in the deployment. Administrators can set any user; any other caller can set only their own user ID.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
         "rediscloud:index/privateLink:PrivateLink": {
             "description": "Manages a PrivateLink to a Pro Subscription in your Redis Enterprise Cloud Account.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as rediscloud from \"@rediscloud/pulumi-rediscloud\";\n\nconst rediscloudSubscriptionName = \"my-subscription\";\nconst rediscloudCloudAccount = \"my-cloud-account\";\nconst rediscloudPrivateLinkShareName = \"my-private-link\";\nconst card = rediscloud.getPaymentMethod({\n    cardType: \"Visa\",\n});\nconst account = rediscloud.getCloudAccount({\n    excludeInternalAccount: true,\n    providerType: \"AWS\",\n    name: rediscloudCloudAccount,\n});\nconst subscription = new rediscloud.Subscription(\"subscription\", {\n    cloudProvider: {\n        regions: [{\n            region: \"eu-west-1\",\n            networkingDeploymentCidr: \"10.0.0.0/24\",\n            preferredAvailabilityZones: [\"euw1-az1\"],\n        }],\n        provider: account.then(account =\u003e account.providerType),\n        cloudAccountId: account.then(account =\u003e account.id),\n    },\n    creationPlan: {\n        datasetSizeInGb: 15,\n        quantity: 1,\n        replication: true,\n        throughputMeasurementBy: \"operations-per-second\",\n        throughputMeasurementValue: 20000,\n    },\n    name: rediscloudSubscriptionName,\n    paymentMethodId: card.then(card =\u003e card.id),\n});\nconst database = new rediscloud.SubscriptionDatabase(\"database\", {\n    subscriptionId: subscription.id,\n    name: \"my-database\",\n    datasetSizeInGb: 15,\n    dataPersistence: \"aof-every-1-second\",\n    throughputMeasurementBy: \"operations-per-second\",\n    throughputMeasurementValue: 20000,\n    replication: true,\n});\nconst privateLink = new rediscloud.PrivateLink(\"private_link\", {\n    principals: [\n        {\n            principal: \"123456789012\",\n            principalType: \"aws_account\",\n            principalAlias: \"principal 1\",\n        },\n        {\n            principal: \"123456789013\",\n            principalType: \"aws_account\",\n            principalAlias: \"principal 2\",\n        },\n    ],\n    subscriptionId: subscription.id,\n    shareName: rediscloudPrivateLinkShareName,\n});\n```\n```python\nimport pulumi\nimport pulumi_rediscloud as rediscloud\n\nrediscloud_subscription_name = \"my-subscription\"\nrediscloud_cloud_account = \"my-cloud-account\"\nrediscloud_private_link_share_name = \"my-private-link\"\ncard = rediscloud.get_payment_method(card_type=\"Visa\")\naccount = rediscloud.get_cloud_account(exclude_internal_account=True,\n    provider_type=\"AWS\",\n    name=rediscloud_cloud_account)\nsubscription = rediscloud.Subscription(\"subscription\",\n    cloud_provider={\n        \"regions\": [{\n            \"region\": \"eu-west-1\",\n            \"networking_deployment_cidr\": \"10.0.0.0/24\",\n            \"preferred_availability_zones\": [\"euw1-az1\"],\n        }],\n        \"provider\": account.provider_type,\n        \"cloud_account_id\": account.id,\n    },\n    creation_plan={\n        \"dataset_size_in_gb\": float(15),\n        \"quantity\": 1,\n        \"replication\": True,\n        \"throughput_measurement_by\": \"operations-per-second\",\n        \"throughput_measurement_value\": 20000,\n    },\n    name=rediscloud_subscription_name,\n    payment_method_id=card.id)\ndatabase = rediscloud.SubscriptionDatabase(\"database\",\n    subscription_id=subscription.id,\n    name=\"my-database\",\n    dataset_size_in_gb=float(15),\n    data_persistence=\"aof-every-1-second\",\n    throughput_measurement_by=\"operations-per-second\",\n    throughput_measurement_value=20000,\n    replication=True)\nprivate_link = rediscloud.PrivateLink(\"private_link\",\n    principals=[\n        {\n            \"principal\": \"123456789012\",\n            \"principal_type\": \"aws_account\",\n            \"principal_alias\": \"principal 1\",\n        },\n        {\n            \"principal\": \"123456789013\",\n            \"principal_type\": \"aws_account\",\n            \"principal_alias\": \"principal 2\",\n        },\n    ],\n    subscription_id=subscription.id,\n    share_name=rediscloud_private_link_share_name)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Rediscloud = RedisLabs.Rediscloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var rediscloudSubscriptionName = \"my-subscription\";\n\n    var rediscloudCloudAccount = \"my-cloud-account\";\n\n    var rediscloudPrivateLinkShareName = \"my-private-link\";\n\n    var card = Rediscloud.GetPaymentMethod.Invoke(new()\n    {\n        CardType = \"Visa\",\n    });\n\n    var account = Rediscloud.GetCloudAccount.Invoke(new()\n    {\n        ExcludeInternalAccount = true,\n        ProviderType = \"AWS\",\n        Name = rediscloudCloudAccount,\n    });\n\n    var subscription = new Rediscloud.Subscription(\"subscription\", new()\n    {\n        CloudProvider = new Rediscloud.Inputs.SubscriptionCloudProviderArgs\n        {\n            Regions = new[]\n            {\n                new Rediscloud.Inputs.SubscriptionCloudProviderRegionArgs\n                {\n                    Region = \"eu-west-1\",\n                    NetworkingDeploymentCidr = \"10.0.0.0/24\",\n                    PreferredAvailabilityZones = new[]\n                    {\n                        \"euw1-az1\",\n                    },\n                },\n            },\n            Provider = account.Apply(getCloudAccountResult =\u003e getCloudAccountResult.ProviderType),\n            CloudAccountId = account.Apply(getCloudAccountResult =\u003e getCloudAccountResult.Id),\n        },\n        CreationPlan = new Rediscloud.Inputs.SubscriptionCreationPlanArgs\n        {\n            DatasetSizeInGb = 15.0,\n            Quantity = 1,\n            Replication = true,\n            ThroughputMeasurementBy = \"operations-per-second\",\n            ThroughputMeasurementValue = 20000,\n        },\n        Name = rediscloudSubscriptionName,\n        PaymentMethodId = card.Apply(getPaymentMethodResult =\u003e getPaymentMethodResult.Id),\n    });\n\n    var database = new Rediscloud.SubscriptionDatabase(\"database\", new()\n    {\n        SubscriptionId = subscription.Id,\n        Name = \"my-database\",\n        DatasetSizeInGb = 15.0,\n        DataPersistence = \"aof-every-1-second\",\n        ThroughputMeasurementBy = \"operations-per-second\",\n        ThroughputMeasurementValue = 20000,\n        Replication = true,\n    });\n\n    var privateLink = new Rediscloud.PrivateLink(\"private_link\", new()\n    {\n        Principals = new[]\n        {\n            new Rediscloud.Inputs.PrivateLinkPrincipalArgs\n            {\n                Principal = \"123456789012\",\n                PrincipalType = \"aws_account\",\n                PrincipalAlias = \"principal 1\",\n            },\n            new Rediscloud.Inputs.PrivateLinkPrincipalArgs\n            {\n                Principal = \"123456789013\",\n                PrincipalType = \"aws_account\",\n                PrincipalAlias = \"principal 2\",\n            },\n        },\n        SubscriptionId = subscription.Id,\n        ShareName = rediscloudPrivateLinkShareName,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/RedisLabs/pulumi-rediscloud/sdk/go/rediscloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\trediscloudSubscriptionName := \"my-subscription\"\n\t\trediscloudCloudAccount := \"my-cloud-account\"\n\t\trediscloudPrivateLinkShareName := \"my-private-link\"\n\t\tcard, err := rediscloud.GetPaymentMethod(ctx, \u0026rediscloud.GetPaymentMethodArgs{\n\t\t\tCardType: pulumi.StringRef(\"Visa\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\taccount, err := rediscloud.GetCloudAccount(ctx, \u0026rediscloud.LookupCloudAccountArgs{\n\t\t\tExcludeInternalAccount: pulumi.BoolRef(true),\n\t\t\tProviderType:           pulumi.StringRef(\"AWS\"),\n\t\t\tName:                   pulumi.StringRef(rediscloudCloudAccount),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tsubscription, err := rediscloud.NewSubscription(ctx, \"subscription\", \u0026rediscloud.SubscriptionArgs{\n\t\t\tCloudProvider: \u0026rediscloud.SubscriptionCloudProviderArgs{\n\t\t\t\tRegions: rediscloud.SubscriptionCloudProviderRegionArray{\n\t\t\t\t\t\u0026rediscloud.SubscriptionCloudProviderRegionArgs{\n\t\t\t\t\t\tRegion:                   pulumi.String(\"eu-west-1\"),\n\t\t\t\t\t\tNetworkingDeploymentCidr: pulumi.String(\"10.0.0.0/24\"),\n\t\t\t\t\t\tPreferredAvailabilityZones: pulumi.StringArray{\n\t\t\t\t\t\t\tpulumi.String(\"euw1-az1\"),\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t\tProvider:       pulumi.String(account.ProviderType),\n\t\t\t\tCloudAccountId: pulumi.String(account.Id),\n\t\t\t},\n\t\t\tCreationPlan: \u0026rediscloud.SubscriptionCreationPlanArgs{\n\t\t\t\tDatasetSizeInGb:            pulumi.Float64(15),\n\t\t\t\tQuantity:                   pulumi.Int(1),\n\t\t\t\tReplication:                pulumi.Bool(true),\n\t\t\t\tThroughputMeasurementBy:    pulumi.String(\"operations-per-second\"),\n\t\t\t\tThroughputMeasurementValue: pulumi.Int(20000),\n\t\t\t},\n\t\t\tName:            pulumi.String(rediscloudSubscriptionName),\n\t\t\tPaymentMethodId: pulumi.String(card.Id),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = rediscloud.NewSubscriptionDatabase(ctx, \"database\", \u0026rediscloud.SubscriptionDatabaseArgs{\n\t\t\tSubscriptionId:             subscription.ID(),\n\t\t\tName:                       pulumi.String(\"my-database\"),\n\t\t\tDatasetSizeInGb:            pulumi.Float64(15),\n\t\t\tDataPersistence:            pulumi.String(\"aof-every-1-second\"),\n\t\t\tThroughputMeasurementBy:    pulumi.String(\"operations-per-second\"),\n\t\t\tThroughputMeasurementValue: pulumi.Int(20000),\n\t\t\tReplication:                pulumi.Bool(true),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = rediscloud.NewPrivateLink(ctx, \"private_link\", \u0026rediscloud.PrivateLinkArgs{\n\t\t\tPrincipals: rediscloud.PrivateLinkPrincipalArray{\n\t\t\t\t\u0026rediscloud.PrivateLinkPrincipalArgs{\n\t\t\t\t\tPrincipal:      pulumi.String(\"123456789012\"),\n\t\t\t\t\tPrincipalType:  pulumi.String(\"aws_account\"),\n\t\t\t\t\tPrincipalAlias: pulumi.String(\"principal 1\"),\n\t\t\t\t},\n\t\t\t\t\u0026rediscloud.PrivateLinkPrincipalArgs{\n\t\t\t\t\tPrincipal:      pulumi.String(\"123456789013\"),\n\t\t\t\t\tPrincipalType:  pulumi.String(\"aws_account\"),\n\t\t\t\t\tPrincipalAlias: pulumi.String(\"principal 2\"),\n\t\t\t\t},\n\t\t\t},\n\t\t\tSubscriptionId: subscription.ID(),\n\t\t\tShareName:      pulumi.String(rediscloudPrivateLinkShareName),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    rediscloud = {\n      source = \"pulumi/rediscloud\"\n    }\n  }\n}\n\ndata \"rediscloud_payment_method\" \"card\" {\n  card_type = \"Visa\"\n}\ndata \"rediscloud_cloud_account\" \"account\" {\n  exclude_internal_account = true\n  provider_type            = \"AWS\"\n  name                     = local.rediscloudCloudAccount\n}\n\nresource \"rediscloud_subscription\" \"subscription\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  cloud_provider {\n    region {\n      region                       = \"eu-west-1\"\n      networking_deployment_cidr   = \"10.0.0.0/24\"\n      preferred_availability_zones = [\"euw1-az1\"]\n    }\n    provider         = data.rediscloud_cloud_account.account.provider_type\n    cloud_account_id = data.rediscloud_cloud_account.account.id\n  }\n  creation_plan {\n    dataset_size_in_gb           = 15\n    quantity                     = 1\n    replication                  = true\n    throughput_measurement_by    = \"operations-per-second\"\n    throughput_measurement_value = 20000\n  }\n  name              = local.rediscloudSubscriptionName\n  payment_method_id = data.rediscloud_payment_method.card.id\n}\nresource \"rediscloud_subscription_database\" \"database\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  subscription_id              = rediscloud_subscription.subscription.id\n  name                         = \"my-database\"\n  dataset_size_in_gb           = 15\n  data_persistence             = \"aof-every-1-second\"\n  throughput_measurement_by    = \"operations-per-second\"\n  throughput_measurement_value = 20000\n  replication                  = true\n}\nresource \"rediscloud_private_link\" \"private_link\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  principal {\n    principal       = \"123456789012\"\n    principal_type  = \"aws_account\"\n    principal_alias = \"principal 1\"\n  }\n  principal {\n    principal       = \"123456789013\"\n    principal_type  = \"aws_account\"\n    principal_alias = \"principal 2\"\n  }\n  subscription_id = rediscloud_subscription.subscription.id\n  share_name      = local.rediscloudPrivateLinkShareName\n}\nlocals {\n  rediscloudSubscriptionName = \"my-subscription\"\n}\nlocals {\n  rediscloudCloudAccount = \"my-cloud-account\"\n}\nlocals {\n  rediscloudPrivateLinkShareName = \"my-private-link\"\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.rediscloud.RediscloudFunctions;\nimport com.pulumi.rediscloud.inputs.GetPaymentMethodArgs;\nimport com.pulumi.rediscloud.inputs.GetCloudAccountArgs;\nimport com.redislabs.rediscloud.Subscription;\nimport com.redislabs.rediscloud.SubscriptionArgs;\nimport com.pulumi.rediscloud.inputs.SubscriptionCloudProviderArgs;\nimport com.pulumi.rediscloud.inputs.SubscriptionCloudProviderRegionArgs;\nimport com.pulumi.rediscloud.inputs.SubscriptionCreationPlanArgs;\nimport com.redislabs.rediscloud.SubscriptionDatabase;\nimport com.redislabs.rediscloud.SubscriptionDatabaseArgs;\nimport com.redislabs.rediscloud.PrivateLink;\nimport com.redislabs.rediscloud.PrivateLinkArgs;\nimport com.pulumi.rediscloud.inputs.PrivateLinkPrincipalArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var rediscloudSubscriptionName = \"my-subscription\";\n\n        final var rediscloudCloudAccount = \"my-cloud-account\";\n\n        final var rediscloudPrivateLinkShareName = \"my-private-link\";\n\n        final var card = RediscloudFunctions.getPaymentMethod(GetPaymentMethodArgs.builder()\n            .cardType(\"Visa\")\n            .build());\n\n        final var account = RediscloudFunctions.getCloudAccount(GetCloudAccountArgs.builder()\n            .excludeInternalAccount(true)\n            .providerType(\"AWS\")\n            .name(rediscloudCloudAccount)\n            .build());\n\n        var subscription = new Subscription(\"subscription\", SubscriptionArgs.builder()\n            .cloudProvider(SubscriptionCloudProviderArgs.builder()\n                .regions(SubscriptionCloudProviderRegionArgs.builder()\n                    .region(\"eu-west-1\")\n                    .networkingDeploymentCidr(\"10.0.0.0/24\")\n                    .preferredAvailabilityZones(\"euw1-az1\")\n                    .build())\n                .provider(account.providerType())\n                .cloudAccountId(account.id())\n                .build())\n            .creationPlan(SubscriptionCreationPlanArgs.builder()\n                .datasetSizeInGb(15.0)\n                .quantity(1)\n                .replication(true)\n                .throughputMeasurementBy(\"operations-per-second\")\n                .throughputMeasurementValue(20000)\n                .build())\n            .name(rediscloudSubscriptionName)\n            .paymentMethodId(card.id())\n            .build());\n\n        var database = new SubscriptionDatabase(\"database\", SubscriptionDatabaseArgs.builder()\n            .subscriptionId(subscription.id())\n            .name(\"my-database\")\n            .datasetSizeInGb(15.0)\n            .dataPersistence(\"aof-every-1-second\")\n            .throughputMeasurementBy(\"operations-per-second\")\n            .throughputMeasurementValue(20000)\n            .replication(true)\n            .build());\n\n        var privateLink = new PrivateLink(\"privateLink\", PrivateLinkArgs.builder()\n            .principals(            \n                PrivateLinkPrincipalArgs.builder()\n                    .principal(\"123456789012\")\n                    .principalType(\"aws_account\")\n                    .principalAlias(\"principal 1\")\n                    .build(),\n                PrivateLinkPrincipalArgs.builder()\n                    .principal(\"123456789013\")\n                    .principalType(\"aws_account\")\n                    .principalAlias(\"principal 2\")\n                    .build())\n            .subscriptionId(subscription.id())\n            .shareName(rediscloudPrivateLinkShareName)\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  subscription:\n    type: rediscloud:Subscription\n    properties:\n      cloudProvider:\n        regions:\n          - region: eu-west-1\n            networkingDeploymentCidr: 10.0.0.0/24\n            preferredAvailabilityZones:\n              - euw1-az1\n        provider: ${account.providerType}\n        cloudAccountId: ${account.id}\n      creationPlan:\n        datasetSizeInGb: 15\n        quantity: 1\n        replication: true\n        throughputMeasurementBy: operations-per-second\n        throughputMeasurementValue: 20000\n      name: ${rediscloudSubscriptionName}\n      paymentMethodId: ${card.id}\n  database:\n    type: rediscloud:SubscriptionDatabase\n    properties:\n      subscriptionId: ${subscription.id}\n      name: my-database\n      datasetSizeInGb: 15\n      dataPersistence: aof-every-1-second\n      throughputMeasurementBy: operations-per-second\n      throughputMeasurementValue: 20000\n      replication: true\n  privateLink:\n    type: rediscloud:PrivateLink\n    name: private_link\n    properties:\n      principals:\n        - principal: '123456789012'\n          principalType: aws_account\n          principalAlias: principal 1\n        - principal: '123456789013'\n          principalType: aws_account\n          principalAlias: principal 2\n      subscriptionId: ${subscription.id}\n      shareName: ${rediscloudPrivateLinkShareName}\nvariables:\n  rediscloudSubscriptionName: my-subscription\n  rediscloudCloudAccount: my-cloud-account\n  rediscloudPrivateLinkShareName: my-private-link\n  card:\n    fn::invoke:\n      function: rediscloud:getPaymentMethod\n      arguments:\n        cardType: Visa\n  account:\n    fn::invoke:\n      function: rediscloud:getCloudAccount\n      arguments:\n        excludeInternalAccount: true\n        providerType: AWS\n        name: ${rediscloudCloudAccount}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n\u003cspan pulumi-lang-nodejs=\"`rediscloud.PrivateLink`\" pulumi-lang-dotnet=\"`rediscloud.PrivateLink`\" pulumi-lang-go=\"`PrivateLink`\" pulumi-lang-python=\"`PrivateLink`\" pulumi-lang-yaml=\"`rediscloud.PrivateLink`\" pulumi-lang-java=\"`rediscloud.PrivateLink`\" pulumi-lang-hcl=\"`rediscloud_private_link`\"\u003e`rediscloud.PrivateLink`\u003c/span\u003e can be imported using the ID of the subscription, e.g.\n\n```sh\n$ pulumi import rediscloud:index/privateLink:PrivateLink id 123456\n```\n\n",
             "properties": {
@@ -6985,7 +8318,7 @@
             }
         },
         "rediscloud:index/subscriptionDatabase:SubscriptionDatabase": {
-            "description": "This resource allows you to manage a database within your Redis Enterprise Cloud account.\n\n\u003e **Note:** This is for databases within Pro Subscriptions only. See also \u003cspan pulumi-lang-nodejs=\"`rediscloud.ActiveActiveSubscriptionDatabase`\" pulumi-lang-dotnet=\"`rediscloud.ActiveActiveSubscriptionDatabase`\" pulumi-lang-go=\"`ActiveActiveSubscriptionDatabase`\" pulumi-lang-python=\"`ActiveActiveSubscriptionDatabase`\" pulumi-lang-yaml=\"`rediscloud.ActiveActiveSubscriptionDatabase`\" pulumi-lang-java=\"`rediscloud.ActiveActiveSubscriptionDatabase`\" pulumi-lang-hcl=\"`rediscloud_active_active_subscription_database`\"\u003e`rediscloud.ActiveActiveSubscriptionDatabase`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`rediscloud.EssentialsDatabase`\" pulumi-lang-dotnet=\"`rediscloud.EssentialsDatabase`\" pulumi-lang-go=\"`EssentialsDatabase`\" pulumi-lang-python=\"`EssentialsDatabase`\" pulumi-lang-yaml=\"`rediscloud.EssentialsDatabase`\" pulumi-lang-java=\"`rediscloud.EssentialsDatabase`\" pulumi-lang-hcl=\"`rediscloud_essentials_database`\"\u003e`rediscloud.EssentialsDatabase`\u003c/span\u003e.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as rediscloud from \"@rediscloud/pulumi-rediscloud\";\n\nconst card = rediscloud.getPaymentMethod({\n    cardType: \"Visa\",\n});\nconst subscription_resource = new rediscloud.Subscription(\"subscription-resource\", {\n    cloudProvider: {\n        regions: [{\n            region: \"eu-west-1\",\n            multipleAvailabilityZones: true,\n            networkingDeploymentCidr: \"10.0.0.0/24\",\n            preferredAvailabilityZones: [\n                \"euw1-az1\",\n                \"euw1-az2\",\n                \"euw1-az3\",\n            ],\n        }],\n        provider: account.providerType,\n    },\n    creationPlan: {\n        datasetSizeInGb: 15,\n        quantity: 1,\n        replication: true,\n        throughputMeasurementBy: \"operations-per-second\",\n        throughputMeasurementValue: 20000,\n    },\n    name: \"subscription-name\",\n    paymentMethod: \"credit-card\",\n    paymentMethodId: card.then(card =\u003e card.id),\n});\n// The primary database to provision\nconst database_resource = new rediscloud.SubscriptionDatabase(\"database-resource\", {\n    alerts: [{\n        name: \"dataset-size\",\n        value: 1,\n    }],\n    subscriptionId: subscription_resource.id,\n    name: \"database-name\",\n    datasetSizeInGb: 15,\n    dataPersistence: \"aof-every-write\",\n    throughputMeasurementBy: \"operations-per-second\",\n    throughputMeasurementValue: 20000,\n    replication: true,\n    tags: {\n        market: \"emea\",\n    },\n});\n```\n```python\nimport pulumi\nimport pulumi_rediscloud as rediscloud\n\ncard = rediscloud.get_payment_method(card_type=\"Visa\")\nsubscription_resource = rediscloud.Subscription(\"subscription-resource\",\n    cloud_provider={\n        \"regions\": [{\n            \"region\": \"eu-west-1\",\n            \"multiple_availability_zones\": True,\n            \"networking_deployment_cidr\": \"10.0.0.0/24\",\n            \"preferred_availability_zones\": [\n                \"euw1-az1\",\n                \"euw1-az2\",\n                \"euw1-az3\",\n            ],\n        }],\n        \"provider\": account[\"providerType\"],\n    },\n    creation_plan={\n        \"dataset_size_in_gb\": float(15),\n        \"quantity\": 1,\n        \"replication\": True,\n        \"throughput_measurement_by\": \"operations-per-second\",\n        \"throughput_measurement_value\": 20000,\n    },\n    name=\"subscription-name\",\n    payment_method=\"credit-card\",\n    payment_method_id=card.id)\n# The primary database to provision\ndatabase_resource = rediscloud.SubscriptionDatabase(\"database-resource\",\n    alerts=[{\n        \"name\": \"dataset-size\",\n        \"value\": 1,\n    }],\n    subscription_id=subscription_resource.id,\n    name=\"database-name\",\n    dataset_size_in_gb=float(15),\n    data_persistence=\"aof-every-write\",\n    throughput_measurement_by=\"operations-per-second\",\n    throughput_measurement_value=20000,\n    replication=True,\n    tags={\n        \"market\": \"emea\",\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Rediscloud = RedisLabs.Rediscloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var card = Rediscloud.GetPaymentMethod.Invoke(new()\n    {\n        CardType = \"Visa\",\n    });\n\n    var subscription_resource = new Rediscloud.Subscription(\"subscription-resource\", new()\n    {\n        CloudProvider = new Rediscloud.Inputs.SubscriptionCloudProviderArgs\n        {\n            Regions = new[]\n            {\n                new Rediscloud.Inputs.SubscriptionCloudProviderRegionArgs\n                {\n                    Region = \"eu-west-1\",\n                    MultipleAvailabilityZones = true,\n                    NetworkingDeploymentCidr = \"10.0.0.0/24\",\n                    PreferredAvailabilityZones = new[]\n                    {\n                        \"euw1-az1\",\n                        \"euw1-az2\",\n                        \"euw1-az3\",\n                    },\n                },\n            },\n            Provider = account.ProviderType,\n        },\n        CreationPlan = new Rediscloud.Inputs.SubscriptionCreationPlanArgs\n        {\n            DatasetSizeInGb = 15.0,\n            Quantity = 1,\n            Replication = true,\n            ThroughputMeasurementBy = \"operations-per-second\",\n            ThroughputMeasurementValue = 20000,\n        },\n        Name = \"subscription-name\",\n        PaymentMethod = \"credit-card\",\n        PaymentMethodId = card.Apply(getPaymentMethodResult =\u003e getPaymentMethodResult.Id),\n    });\n\n    // The primary database to provision\n    var database_resource = new Rediscloud.SubscriptionDatabase(\"database-resource\", new()\n    {\n        Alerts = new[]\n        {\n            new Rediscloud.Inputs.SubscriptionDatabaseAlertArgs\n            {\n                Name = \"dataset-size\",\n                Value = 1,\n            },\n        },\n        SubscriptionId = subscription_resource.Id,\n        Name = \"database-name\",\n        DatasetSizeInGb = 15.0,\n        DataPersistence = \"aof-every-write\",\n        ThroughputMeasurementBy = \"operations-per-second\",\n        ThroughputMeasurementValue = 20000,\n        Replication = true,\n        Tags = \n        {\n            { \"market\", \"emea\" },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/RedisLabs/pulumi-rediscloud/sdk/go/rediscloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tcard, err := rediscloud.GetPaymentMethod(ctx, \u0026rediscloud.GetPaymentMethodArgs{\n\t\t\tCardType: pulumi.StringRef(\"Visa\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tsubscription_resource, err := rediscloud.NewSubscription(ctx, \"subscription-resource\", \u0026rediscloud.SubscriptionArgs{\n\t\t\tCloudProvider: \u0026rediscloud.SubscriptionCloudProviderArgs{\n\t\t\t\tRegions: rediscloud.SubscriptionCloudProviderRegionArray{\n\t\t\t\t\t\u0026rediscloud.SubscriptionCloudProviderRegionArgs{\n\t\t\t\t\t\tRegion:                    pulumi.String(\"eu-west-1\"),\n\t\t\t\t\t\tMultipleAvailabilityZones: pulumi.Bool(true),\n\t\t\t\t\t\tNetworkingDeploymentCidr:  pulumi.String(\"10.0.0.0/24\"),\n\t\t\t\t\t\tPreferredAvailabilityZones: pulumi.StringArray{\n\t\t\t\t\t\t\tpulumi.String(\"euw1-az1\"),\n\t\t\t\t\t\t\tpulumi.String(\"euw1-az2\"),\n\t\t\t\t\t\t\tpulumi.String(\"euw1-az3\"),\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t\tProvider: pulumi.Any(account.ProviderType),\n\t\t\t},\n\t\t\tCreationPlan: \u0026rediscloud.SubscriptionCreationPlanArgs{\n\t\t\t\tDatasetSizeInGb:            pulumi.Float64(15),\n\t\t\t\tQuantity:                   pulumi.Int(1),\n\t\t\t\tReplication:                pulumi.Bool(true),\n\t\t\t\tThroughputMeasurementBy:    pulumi.String(\"operations-per-second\"),\n\t\t\t\tThroughputMeasurementValue: pulumi.Int(20000),\n\t\t\t},\n\t\t\tName:            pulumi.String(\"subscription-name\"),\n\t\t\tPaymentMethod:   pulumi.String(\"credit-card\"),\n\t\t\tPaymentMethodId: pulumi.String(card.Id),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t// The primary database to provision\n\t\t_, err = rediscloud.NewSubscriptionDatabase(ctx, \"database-resource\", \u0026rediscloud.SubscriptionDatabaseArgs{\n\t\t\tAlerts: rediscloud.SubscriptionDatabaseAlertArray{\n\t\t\t\t\u0026rediscloud.SubscriptionDatabaseAlertArgs{\n\t\t\t\t\tName:  pulumi.String(\"dataset-size\"),\n\t\t\t\t\tValue: pulumi.Int(1),\n\t\t\t\t},\n\t\t\t},\n\t\t\tSubscriptionId:             subscription_resource.ID(),\n\t\t\tName:                       pulumi.String(\"database-name\"),\n\t\t\tDatasetSizeInGb:            pulumi.Float64(15),\n\t\t\tDataPersistence:            pulumi.String(\"aof-every-write\"),\n\t\t\tThroughputMeasurementBy:    pulumi.String(\"operations-per-second\"),\n\t\t\tThroughputMeasurementValue: pulumi.Int(20000),\n\t\t\tReplication:                pulumi.Bool(true),\n\t\t\tTags: pulumi.StringMap{\n\t\t\t\t\"market\": pulumi.String(\"emea\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    rediscloud = {\n      source = \"pulumi/rediscloud\"\n    }\n  }\n}\n\ndata \"rediscloud_payment_method\" \"card\" {\n  card_type = \"Visa\"\n}\n\nresource \"rediscloud_subscription\" \"subscription-resource\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  cloud_provider {\n    region {\n      region                       = \"eu-west-1\"\n      multiple_availability_zones  = true\n      networking_deployment_cidr   = \"10.0.0.0/24\"\n      preferred_availability_zones = [\"euw1-az1\", \"euw1-az2\", \"euw1-az3\"]\n    }\n    provider = account.providerType\n  }\n  creation_plan {\n    dataset_size_in_gb           = 15\n    quantity                     = 1\n    replication                  = true\n    throughput_measurement_by    = \"operations-per-second\"\n    throughput_measurement_value = 20000\n  }\n  name              = \"subscription-name\"\n  payment_method    = \"credit-card\"\n  payment_method_id = data.rediscloud_payment_method.card.id\n}\n// The primary database to provision\nresource \"rediscloud_subscription_database\" \"database-resource\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  alert {\n    name  = \"dataset-size\"\n    value = 1\n  }\n  subscription_id              = rediscloud_subscription.subscription-resource.id\n  name                         = \"database-name\"\n  dataset_size_in_gb           = 15\n  data_persistence             = \"aof-every-write\"\n  throughput_measurement_by    = \"operations-per-second\"\n  throughput_measurement_value = 20000\n  replication                  = true\n  tags = {\n    \"market\" = \"emea\"\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.rediscloud.RediscloudFunctions;\nimport com.pulumi.rediscloud.inputs.GetPaymentMethodArgs;\nimport com.redislabs.rediscloud.Subscription;\nimport com.redislabs.rediscloud.SubscriptionArgs;\nimport com.pulumi.rediscloud.inputs.SubscriptionCloudProviderArgs;\nimport com.pulumi.rediscloud.inputs.SubscriptionCloudProviderRegionArgs;\nimport com.pulumi.rediscloud.inputs.SubscriptionCreationPlanArgs;\nimport com.redislabs.rediscloud.SubscriptionDatabase;\nimport com.redislabs.rediscloud.SubscriptionDatabaseArgs;\nimport com.pulumi.rediscloud.inputs.SubscriptionDatabaseAlertArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var card = RediscloudFunctions.getPaymentMethod(GetPaymentMethodArgs.builder()\n            .cardType(\"Visa\")\n            .build());\n\n        var subscription_resource = new Subscription(\"subscription-resource\", SubscriptionArgs.builder()\n            .cloudProvider(SubscriptionCloudProviderArgs.builder()\n                .regions(SubscriptionCloudProviderRegionArgs.builder()\n                    .region(\"eu-west-1\")\n                    .multipleAvailabilityZones(true)\n                    .networkingDeploymentCidr(\"10.0.0.0/24\")\n                    .preferredAvailabilityZones(                    \n                        \"euw1-az1\",\n                        \"euw1-az2\",\n                        \"euw1-az3\")\n                    .build())\n                .provider(account.get(\"providerType\"))\n                .build())\n            .creationPlan(SubscriptionCreationPlanArgs.builder()\n                .datasetSizeInGb(15.0)\n                .quantity(1)\n                .replication(true)\n                .throughputMeasurementBy(\"operations-per-second\")\n                .throughputMeasurementValue(20000)\n                .build())\n            .name(\"subscription-name\")\n            .paymentMethod(\"credit-card\")\n            .paymentMethodId(card.id())\n            .build());\n\n        // The primary database to provision\n        var database_resource = new SubscriptionDatabase(\"database-resource\", SubscriptionDatabaseArgs.builder()\n            .alerts(SubscriptionDatabaseAlertArgs.builder()\n                .name(\"dataset-size\")\n                .value(1)\n                .build())\n            .subscriptionId(subscription_resource.id())\n            .name(\"database-name\")\n            .datasetSizeInGb(15.0)\n            .dataPersistence(\"aof-every-write\")\n            .throughputMeasurementBy(\"operations-per-second\")\n            .throughputMeasurementValue(20000)\n            .replication(true)\n            .tags(Map.of(\"market\", \"emea\"))\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  subscription-resource:\n    type: rediscloud:Subscription\n    properties:\n      cloudProvider:\n        regions:\n          - region: eu-west-1\n            multipleAvailabilityZones: true\n            networkingDeploymentCidr: 10.0.0.0/24\n            preferredAvailabilityZones:\n              - euw1-az1\n              - euw1-az2\n              - euw1-az3\n        provider: ${account.providerType}\n      creationPlan:\n        datasetSizeInGb: 15\n        quantity: 1\n        replication: true\n        throughputMeasurementBy: operations-per-second\n        throughputMeasurementValue: 20000\n      name: subscription-name\n      paymentMethod: credit-card\n      paymentMethodId: ${card.id}\n  # The primary database to provision\n  database-resource:\n    type: rediscloud:SubscriptionDatabase\n    properties:\n      alerts:\n        - name: dataset-size\n          value: 1\n      subscriptionId: ${[\"subscription-resource\"].id}\n      name: database-name\n      datasetSizeInGb: 15\n      dataPersistence: aof-every-write\n      throughputMeasurementBy: operations-per-second\n      throughputMeasurementValue: 20000\n      replication: true\n      tags:\n        market: emea\nvariables:\n  card:\n    fn::invoke:\n      function: rediscloud:getPaymentMethod\n      arguments:\n        cardType: Visa\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\n\u003cspan pulumi-lang-nodejs=\"`rediscloud.SubscriptionDatabase`\" pulumi-lang-dotnet=\"`rediscloud.SubscriptionDatabase`\" pulumi-lang-go=\"`SubscriptionDatabase`\" pulumi-lang-python=\"`SubscriptionDatabase`\" pulumi-lang-yaml=\"`rediscloud.SubscriptionDatabase`\" pulumi-lang-java=\"`rediscloud.SubscriptionDatabase`\" pulumi-lang-hcl=\"`rediscloud_subscription_database`\"\u003e`rediscloud.SubscriptionDatabase`\u003c/span\u003e can be imported using the ID of the subscription and the ID of the database in the format {subscription ID}/{database ID}, e.g.\n\n```sh\n$ pulumi import rediscloud:index/subscriptionDatabase:SubscriptionDatabase database-resource 123456/12345678\n```\n\nNote: Due to constraints in the Redis Cloud API, the \u003cspan pulumi-lang-nodejs=\"`memoryLimitInGb`\" pulumi-lang-dotnet=\"`MemoryLimitInGb`\" pulumi-lang-go=\"`memoryLimitInGb`\" pulumi-lang-python=\"`memory_limit_in_gb`\" pulumi-lang-yaml=\"`memoryLimitInGb`\" pulumi-lang-java=\"`memoryLimitInGb`\" pulumi-lang-hcl=\"`memory_limit_in_gb`\"\u003e`memoryLimitInGb`\u003c/span\u003e cannot be set during imports as it is deprecated. If you need to set the \u003cspan pulumi-lang-nodejs=\"`memoryLimitInGb`\" pulumi-lang-dotnet=\"`MemoryLimitInGb`\" pulumi-lang-go=\"`memoryLimitInGb`\" pulumi-lang-python=\"`memory_limit_in_gb`\" pulumi-lang-yaml=\"`memoryLimitInGb`\" pulumi-lang-java=\"`memoryLimitInGb`\" pulumi-lang-hcl=\"`memory_limit_in_gb`\"\u003e`memoryLimitInGb`\u003c/span\u003e attribute, you will need to create a new database resource. It is recommended to use the \u003cspan pulumi-lang-nodejs=\"`datasetSizeInGb`\" pulumi-lang-dotnet=\"`DatasetSizeInGb`\" pulumi-lang-go=\"`datasetSizeInGb`\" pulumi-lang-python=\"`dataset_size_in_gb`\" pulumi-lang-yaml=\"`datasetSizeInGb`\" pulumi-lang-java=\"`datasetSizeInGb`\" pulumi-lang-hcl=\"`dataset_size_in_gb`\"\u003e`datasetSizeInGb`\u003c/span\u003e attribute instead since imports are supported.\n\nTo update an existing configuration for a database which uses the \u003cspan pulumi-lang-nodejs=\"`memoryLimitInGb`\" pulumi-lang-dotnet=\"`MemoryLimitInGb`\" pulumi-lang-go=\"`memoryLimitInGb`\" pulumi-lang-python=\"`memory_limit_in_gb`\" pulumi-lang-yaml=\"`memoryLimitInGb`\" pulumi-lang-java=\"`memoryLimitInGb`\" pulumi-lang-hcl=\"`memory_limit_in_gb`\"\u003e`memoryLimitInGb`\u003c/span\u003e field to use \u003cspan pulumi-lang-nodejs=\"`datasetSizeInGb`\" pulumi-lang-dotnet=\"`DatasetSizeInGb`\" pulumi-lang-go=\"`datasetSizeInGb`\" pulumi-lang-python=\"`dataset_size_in_gb`\" pulumi-lang-yaml=\"`datasetSizeInGb`\" pulumi-lang-java=\"`datasetSizeInGb`\" pulumi-lang-hcl=\"`dataset_size_in_gb`\"\u003e`datasetSizeInGb`\u003c/span\u003e, you need to remove it from the state and import the resource again. e.g.\n\n```sh\n$ terraform state rm rediscloud_subscription_database.database-resource\n(Update the configuration to use `dataset_size_in_gb` instead of `memory_limit_in_gb`)\n$ pulumi import rediscloud:index/subscriptionDatabase:SubscriptionDatabase database-resource 123456/12345678\n```\n\n",
+            "description": "This resource allows you to manage a database within your Redis Enterprise Cloud account.\n\n\u003e **Note:** This is for databases within Pro Subscriptions only. See also \u003cspan pulumi-lang-nodejs=\"`rediscloud.ActiveActiveSubscriptionDatabase`\" pulumi-lang-dotnet=\"`rediscloud.ActiveActiveSubscriptionDatabase`\" pulumi-lang-go=\"`ActiveActiveSubscriptionDatabase`\" pulumi-lang-python=\"`ActiveActiveSubscriptionDatabase`\" pulumi-lang-yaml=\"`rediscloud.ActiveActiveSubscriptionDatabase`\" pulumi-lang-java=\"`rediscloud.ActiveActiveSubscriptionDatabase`\" pulumi-lang-hcl=\"`rediscloud_active_active_subscription_database`\"\u003e`rediscloud.ActiveActiveSubscriptionDatabase`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`rediscloud.EssentialsDatabase`\" pulumi-lang-dotnet=\"`rediscloud.EssentialsDatabase`\" pulumi-lang-go=\"`EssentialsDatabase`\" pulumi-lang-python=\"`EssentialsDatabase`\" pulumi-lang-yaml=\"`rediscloud.EssentialsDatabase`\" pulumi-lang-java=\"`rediscloud.EssentialsDatabase`\" pulumi-lang-hcl=\"`rediscloud_essentials_database`\"\u003e`rediscloud.EssentialsDatabase`\u003c/span\u003e.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as rediscloud from \"@rediscloud/pulumi-rediscloud\";\n\nconst card = rediscloud.getPaymentMethod({\n    cardType: \"Visa\",\n});\nconst subscription_resource = new rediscloud.Subscription(\"subscription-resource\", {\n    cloudProvider: {\n        regions: [{\n            region: \"eu-west-1\",\n            multipleAvailabilityZones: true,\n            networkingDeploymentCidr: \"10.0.0.0/24\",\n            preferredAvailabilityZones: [\n                \"euw1-az1\",\n                \"euw1-az2\",\n                \"euw1-az3\",\n            ],\n        }],\n        provider: account.providerType,\n    },\n    creationPlan: {\n        datasetSizeInGb: 15,\n        quantity: 1,\n        replication: true,\n        throughputMeasurementBy: \"operations-per-second\",\n        throughputMeasurementValue: 20000,\n    },\n    name: \"subscription-name\",\n    paymentMethod: \"credit-card\",\n    paymentMethodId: card.then(card =\u003e card.id),\n});\n// The primary database to provision\nconst database_resource = new rediscloud.SubscriptionDatabase(\"database-resource\", {\n    alerts: [{\n        name: \"dataset-size\",\n        value: 1,\n    }],\n    subscriptionId: subscription_resource.id,\n    name: \"database-name\",\n    datasetSizeInGb: 15,\n    dataPersistence: \"aof-every-write\",\n    throughputMeasurementBy: \"operations-per-second\",\n    throughputMeasurementValue: 20000,\n    replication: true,\n    tags: {\n        market: \"emea\",\n    },\n});\n```\n```python\nimport pulumi\nimport pulumi_rediscloud as rediscloud\n\ncard = rediscloud.get_payment_method(card_type=\"Visa\")\nsubscription_resource = rediscloud.Subscription(\"subscription-resource\",\n    cloud_provider={\n        \"regions\": [{\n            \"region\": \"eu-west-1\",\n            \"multiple_availability_zones\": True,\n            \"networking_deployment_cidr\": \"10.0.0.0/24\",\n            \"preferred_availability_zones\": [\n                \"euw1-az1\",\n                \"euw1-az2\",\n                \"euw1-az3\",\n            ],\n        }],\n        \"provider\": account[\"providerType\"],\n    },\n    creation_plan={\n        \"dataset_size_in_gb\": float(15),\n        \"quantity\": 1,\n        \"replication\": True,\n        \"throughput_measurement_by\": \"operations-per-second\",\n        \"throughput_measurement_value\": 20000,\n    },\n    name=\"subscription-name\",\n    payment_method=\"credit-card\",\n    payment_method_id=card.id)\n# The primary database to provision\ndatabase_resource = rediscloud.SubscriptionDatabase(\"database-resource\",\n    alerts=[{\n        \"name\": \"dataset-size\",\n        \"value\": 1,\n    }],\n    subscription_id=subscription_resource.id,\n    name=\"database-name\",\n    dataset_size_in_gb=float(15),\n    data_persistence=\"aof-every-write\",\n    throughput_measurement_by=\"operations-per-second\",\n    throughput_measurement_value=20000,\n    replication=True,\n    tags={\n        \"market\": \"emea\",\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Rediscloud = RedisLabs.Rediscloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var card = Rediscloud.GetPaymentMethod.Invoke(new()\n    {\n        CardType = \"Visa\",\n    });\n\n    var subscription_resource = new Rediscloud.Subscription(\"subscription-resource\", new()\n    {\n        CloudProvider = new Rediscloud.Inputs.SubscriptionCloudProviderArgs\n        {\n            Regions = new[]\n            {\n                new Rediscloud.Inputs.SubscriptionCloudProviderRegionArgs\n                {\n                    Region = \"eu-west-1\",\n                    MultipleAvailabilityZones = true,\n                    NetworkingDeploymentCidr = \"10.0.0.0/24\",\n                    PreferredAvailabilityZones = new[]\n                    {\n                        \"euw1-az1\",\n                        \"euw1-az2\",\n                        \"euw1-az3\",\n                    },\n                },\n            },\n            Provider = account.ProviderType,\n        },\n        CreationPlan = new Rediscloud.Inputs.SubscriptionCreationPlanArgs\n        {\n            DatasetSizeInGb = 15.0,\n            Quantity = 1,\n            Replication = true,\n            ThroughputMeasurementBy = \"operations-per-second\",\n            ThroughputMeasurementValue = 20000,\n        },\n        Name = \"subscription-name\",\n        PaymentMethod = \"credit-card\",\n        PaymentMethodId = card.Apply(getPaymentMethodResult =\u003e getPaymentMethodResult.Id),\n    });\n\n    // The primary database to provision\n    var database_resource = new Rediscloud.SubscriptionDatabase(\"database-resource\", new()\n    {\n        Alerts = new[]\n        {\n            new Rediscloud.Inputs.SubscriptionDatabaseAlertArgs\n            {\n                Name = \"dataset-size\",\n                Value = 1,\n            },\n        },\n        SubscriptionId = subscription_resource.Id,\n        Name = \"database-name\",\n        DatasetSizeInGb = 15.0,\n        DataPersistence = \"aof-every-write\",\n        ThroughputMeasurementBy = \"operations-per-second\",\n        ThroughputMeasurementValue = 20000,\n        Replication = true,\n        Tags = \n        {\n            { \"market\", \"emea\" },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/RedisLabs/pulumi-rediscloud/sdk/go/rediscloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\tcard, err := rediscloud.GetPaymentMethod(ctx, \u0026rediscloud.GetPaymentMethodArgs{\n\t\t\tCardType: pulumi.StringRef(\"Visa\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tsubscription_resource, err := rediscloud.NewSubscription(ctx, \"subscription-resource\", \u0026rediscloud.SubscriptionArgs{\n\t\t\tCloudProvider: \u0026rediscloud.SubscriptionCloudProviderArgs{\n\t\t\t\tRegions: rediscloud.SubscriptionCloudProviderRegionArray{\n\t\t\t\t\t\u0026rediscloud.SubscriptionCloudProviderRegionArgs{\n\t\t\t\t\t\tRegion:                    pulumi.String(\"eu-west-1\"),\n\t\t\t\t\t\tMultipleAvailabilityZones: pulumi.Bool(true),\n\t\t\t\t\t\tNetworkingDeploymentCidr:  pulumi.String(\"10.0.0.0/24\"),\n\t\t\t\t\t\tPreferredAvailabilityZones: pulumi.StringArray{\n\t\t\t\t\t\t\tpulumi.String(\"euw1-az1\"),\n\t\t\t\t\t\t\tpulumi.String(\"euw1-az2\"),\n\t\t\t\t\t\t\tpulumi.String(\"euw1-az3\"),\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t\tProvider: pulumi.Any(account.ProviderType),\n\t\t\t},\n\t\t\tCreationPlan: \u0026rediscloud.SubscriptionCreationPlanArgs{\n\t\t\t\tDatasetSizeInGb:            pulumi.Float64(15),\n\t\t\t\tQuantity:                   pulumi.Int(1),\n\t\t\t\tReplication:                pulumi.Bool(true),\n\t\t\t\tThroughputMeasurementBy:    pulumi.String(\"operations-per-second\"),\n\t\t\t\tThroughputMeasurementValue: pulumi.Int(20000),\n\t\t\t},\n\t\t\tName:            pulumi.String(\"subscription-name\"),\n\t\t\tPaymentMethod:   pulumi.String(\"credit-card\"),\n\t\t\tPaymentMethodId: pulumi.String(card.Id),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t// The primary database to provision\n\t\t_, err = rediscloud.NewSubscriptionDatabase(ctx, \"database-resource\", \u0026rediscloud.SubscriptionDatabaseArgs{\n\t\t\tAlerts: rediscloud.SubscriptionDatabaseAlertArray{\n\t\t\t\t\u0026rediscloud.SubscriptionDatabaseAlertArgs{\n\t\t\t\t\tName:  pulumi.String(\"dataset-size\"),\n\t\t\t\t\tValue: pulumi.Int(1),\n\t\t\t\t},\n\t\t\t},\n\t\t\tSubscriptionId:             subscription_resource.ID(),\n\t\t\tName:                       pulumi.String(\"database-name\"),\n\t\t\tDatasetSizeInGb:            pulumi.Float64(15),\n\t\t\tDataPersistence:            pulumi.String(\"aof-every-write\"),\n\t\t\tThroughputMeasurementBy:    pulumi.String(\"operations-per-second\"),\n\t\t\tThroughputMeasurementValue: pulumi.Int(20000),\n\t\t\tReplication:                pulumi.Bool(true),\n\t\t\tTags: pulumi.StringMap{\n\t\t\t\t\"market\": pulumi.String(\"emea\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    rediscloud = {\n      source = \"pulumi/rediscloud\"\n    }\n  }\n}\n\ndata \"rediscloud_payment_method\" \"card\" {\n  card_type = \"Visa\"\n}\n\nresource \"rediscloud_subscription\" \"subscription-resource\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  cloud_provider {\n    region {\n      region                       = \"eu-west-1\"\n      multiple_availability_zones  = true\n      networking_deployment_cidr   = \"10.0.0.0/24\"\n      preferred_availability_zones = [\"euw1-az1\", \"euw1-az2\", \"euw1-az3\"]\n    }\n    provider = account.providerType\n  }\n  creation_plan {\n    dataset_size_in_gb           = 15\n    quantity                     = 1\n    replication                  = true\n    throughput_measurement_by    = \"operations-per-second\"\n    throughput_measurement_value = 20000\n  }\n  name              = \"subscription-name\"\n  payment_method    = \"credit-card\"\n  payment_method_id = data.rediscloud_payment_method.card.id\n}\n// The primary database to provision\nresource \"rediscloud_subscription_database\" \"database-resource\" {\n  lifecycle {\n    create_before_destroy = true\n  }\n  alert {\n    name  = \"dataset-size\"\n    value = 1\n  }\n  subscription_id              = rediscloud_subscription.subscription-resource.id\n  name                         = \"database-name\"\n  dataset_size_in_gb           = 15\n  data_persistence             = \"aof-every-write\"\n  throughput_measurement_by    = \"operations-per-second\"\n  throughput_measurement_value = 20000\n  replication                  = true\n  tags = {\n    \"market\" = \"emea\"\n  }\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.rediscloud.RediscloudFunctions;\nimport com.pulumi.rediscloud.inputs.GetPaymentMethodArgs;\nimport com.redislabs.rediscloud.Subscription;\nimport com.redislabs.rediscloud.SubscriptionArgs;\nimport com.pulumi.rediscloud.inputs.SubscriptionCloudProviderArgs;\nimport com.pulumi.rediscloud.inputs.SubscriptionCloudProviderRegionArgs;\nimport com.pulumi.rediscloud.inputs.SubscriptionCreationPlanArgs;\nimport com.redislabs.rediscloud.SubscriptionDatabase;\nimport com.redislabs.rediscloud.SubscriptionDatabaseArgs;\nimport com.pulumi.rediscloud.inputs.SubscriptionDatabaseAlertArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var card = RediscloudFunctions.getPaymentMethod(GetPaymentMethodArgs.builder()\n            .cardType(\"Visa\")\n            .build());\n\n        var subscription_resource = new Subscription(\"subscription-resource\", SubscriptionArgs.builder()\n            .cloudProvider(SubscriptionCloudProviderArgs.builder()\n                .regions(SubscriptionCloudProviderRegionArgs.builder()\n                    .region(\"eu-west-1\")\n                    .multipleAvailabilityZones(true)\n                    .networkingDeploymentCidr(\"10.0.0.0/24\")\n                    .preferredAvailabilityZones(                    \n                        \"euw1-az1\",\n                        \"euw1-az2\",\n                        \"euw1-az3\")\n                    .build())\n                .provider(account.get(\"providerType\"))\n                .build())\n            .creationPlan(SubscriptionCreationPlanArgs.builder()\n                .datasetSizeInGb(15.0)\n                .quantity(1)\n                .replication(true)\n                .throughputMeasurementBy(\"operations-per-second\")\n                .throughputMeasurementValue(20000)\n                .build())\n            .name(\"subscription-name\")\n            .paymentMethod(\"credit-card\")\n            .paymentMethodId(card.id())\n            .build());\n\n        // The primary database to provision\n        var database_resource = new SubscriptionDatabase(\"database-resource\", SubscriptionDatabaseArgs.builder()\n            .alerts(SubscriptionDatabaseAlertArgs.builder()\n                .name(\"dataset-size\")\n                .value(1)\n                .build())\n            .subscriptionId(subscription_resource.id())\n            .name(\"database-name\")\n            .datasetSizeInGb(15.0)\n            .dataPersistence(\"aof-every-write\")\n            .throughputMeasurementBy(\"operations-per-second\")\n            .throughputMeasurementValue(20000)\n            .replication(true)\n            .tags(Map.of(\"market\", \"emea\"))\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  subscription-resource:\n    type: rediscloud:Subscription\n    properties:\n      cloudProvider:\n        regions:\n          - region: eu-west-1\n            multipleAvailabilityZones: true\n            networkingDeploymentCidr: 10.0.0.0/24\n            preferredAvailabilityZones:\n              - euw1-az1\n              - euw1-az2\n              - euw1-az3\n        provider: ${account.providerType}\n      creationPlan:\n        datasetSizeInGb: 15\n        quantity: 1\n        replication: true\n        throughputMeasurementBy: operations-per-second\n        throughputMeasurementValue: 20000\n      name: subscription-name\n      paymentMethod: credit-card\n      paymentMethodId: ${card.id}\n  # The primary database to provision\n  database-resource:\n    type: rediscloud:SubscriptionDatabase\n    properties:\n      alerts:\n        - name: dataset-size\n          value: 1\n      subscriptionId: ${[\"subscription-resource\"].id}\n      name: database-name\n      datasetSizeInGb: 15\n      dataPersistence: aof-every-write\n      throughputMeasurementBy: operations-per-second\n      throughputMeasurementValue: 20000\n      replication: true\n      tags:\n        market: emea\nvariables:\n  card:\n    fn::invoke:\n      function: rediscloud:getPaymentMethod\n      arguments:\n        cardType: Visa\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Migrating between Redis OSS and regex hashing\n\nMoving between Redis OSS hashing and either Standard or Custom regex hashing requires a new database.\nKeep the original database managed by Terraform until the migration and application cutover are complete.\n\n1. Add a separate \u003cspan pulumi-lang-nodejs=\"`rediscloud.SubscriptionDatabase`\" pulumi-lang-dotnet=\"`rediscloud.SubscriptionDatabase`\" pulumi-lang-go=\"`SubscriptionDatabase`\" pulumi-lang-python=\"`SubscriptionDatabase`\" pulumi-lang-yaml=\"`rediscloud.SubscriptionDatabase`\" pulumi-lang-java=\"`rediscloud.SubscriptionDatabase`\" pulumi-lang-hcl=\"`rediscloud_subscription_database`\"\u003e`rediscloud.SubscriptionDatabase`\u003c/span\u003e resource with a distinct Terraform resource name and\n   database name. Configure its capacity, connectivity, and security settings for your application.\n   For Standard regex hashing, set \u003cspan pulumi-lang-nodejs=\"`hashingPolicy`\" pulumi-lang-dotnet=\"`HashingPolicy`\" pulumi-lang-go=\"`hashingPolicy`\" pulumi-lang-python=\"`hashing_policy`\" pulumi-lang-yaml=\"`hashingPolicy`\" pulumi-lang-java=\"`hashingPolicy`\" pulumi-lang-hcl=\"`hashing_policy`\"\u003e`hashingPolicy`\u003c/span\u003e to the built-in pair shown above. For Custom regex\n   hashing, supply the desired rules on an account that supports Custom hashing. To use Redis OSS hashing,\n   omit \u003cspan pulumi-lang-nodejs=\"`hashingPolicy`\" pulumi-lang-dotnet=\"`HashingPolicy`\" pulumi-lang-go=\"`hashingPolicy`\" pulumi-lang-python=\"`hashing_policy`\" pulumi-lang-yaml=\"`hashingPolicy`\" pulumi-lang-java=\"`hashingPolicy`\" pulumi-lang-hcl=\"`hashing_policy`\"\u003e`hashingPolicy`\u003c/span\u003e on an account whose default is Redis OSS hashing. This resource does not expose a\n   setting that forces Redis OSS hashing, so omission alone does not guarantee that mode on every account.\n2. Review and apply a plan that creates the new database while retaining the original database.\n   Confirm the new database's hashing policy in Redis Cloud before transferring data.\n3. Transfer the data to the new database. For example, [back up the original database](https://redis.io/docs/latest/operate/rc/databases/back-up-data/)\n   and [import the backup into the new database](https://redis.io/docs/latest/operate/rc/databases/import-data/).\n   Pause application writes before the final backup and keep them paused through cutover, or use a\n   migration method that captures writes made during the transfer. Validate the migrated data and your\n   application's hash-tag and multi-key behavior against the new policy.\n4. Update application connections to use the new database's endpoint and credentials, then verify the\n   application works with the new database. Remove the original resource from the Terraform configuration\n   only after cutover and validation are complete. Review the deletion plan before applying it.\n\nStandard-to-Custom and Custom-to-Standard regex changes can be applied to an existing database when the\naccount supports them, but they can delete its data. Use the same migration procedure when you need to\npreserve data across those changes.\n\n## Import\n\n\u003cspan pulumi-lang-nodejs=\"`rediscloud.SubscriptionDatabase`\" pulumi-lang-dotnet=\"`rediscloud.SubscriptionDatabase`\" pulumi-lang-go=\"`SubscriptionDatabase`\" pulumi-lang-python=\"`SubscriptionDatabase`\" pulumi-lang-yaml=\"`rediscloud.SubscriptionDatabase`\" pulumi-lang-java=\"`rediscloud.SubscriptionDatabase`\" pulumi-lang-hcl=\"`rediscloud_subscription_database`\"\u003e`rediscloud.SubscriptionDatabase`\u003c/span\u003e can be imported using the ID of the subscription and the ID of the database in the format {subscription ID}/{database ID}, e.g.\n\n```sh\n$ pulumi import rediscloud:index/subscriptionDatabase:SubscriptionDatabase database-resource 123456/12345678\n```\n\nNote: Due to constraints in the Redis Cloud API, the \u003cspan pulumi-lang-nodejs=\"`memoryLimitInGb`\" pulumi-lang-dotnet=\"`MemoryLimitInGb`\" pulumi-lang-go=\"`memoryLimitInGb`\" pulumi-lang-python=\"`memory_limit_in_gb`\" pulumi-lang-yaml=\"`memoryLimitInGb`\" pulumi-lang-java=\"`memoryLimitInGb`\" pulumi-lang-hcl=\"`memory_limit_in_gb`\"\u003e`memoryLimitInGb`\u003c/span\u003e cannot be set during imports as it is deprecated. If you need to set the \u003cspan pulumi-lang-nodejs=\"`memoryLimitInGb`\" pulumi-lang-dotnet=\"`MemoryLimitInGb`\" pulumi-lang-go=\"`memoryLimitInGb`\" pulumi-lang-python=\"`memory_limit_in_gb`\" pulumi-lang-yaml=\"`memoryLimitInGb`\" pulumi-lang-java=\"`memoryLimitInGb`\" pulumi-lang-hcl=\"`memory_limit_in_gb`\"\u003e`memoryLimitInGb`\u003c/span\u003e attribute, you will need to create a new database resource. It is recommended to use the \u003cspan pulumi-lang-nodejs=\"`datasetSizeInGb`\" pulumi-lang-dotnet=\"`DatasetSizeInGb`\" pulumi-lang-go=\"`datasetSizeInGb`\" pulumi-lang-python=\"`dataset_size_in_gb`\" pulumi-lang-yaml=\"`datasetSizeInGb`\" pulumi-lang-java=\"`datasetSizeInGb`\" pulumi-lang-hcl=\"`dataset_size_in_gb`\"\u003e`datasetSizeInGb`\u003c/span\u003e attribute instead since imports are supported.\n\nTo update an existing configuration for a database which uses the \u003cspan pulumi-lang-nodejs=\"`memoryLimitInGb`\" pulumi-lang-dotnet=\"`MemoryLimitInGb`\" pulumi-lang-go=\"`memoryLimitInGb`\" pulumi-lang-python=\"`memory_limit_in_gb`\" pulumi-lang-yaml=\"`memoryLimitInGb`\" pulumi-lang-java=\"`memoryLimitInGb`\" pulumi-lang-hcl=\"`memory_limit_in_gb`\"\u003e`memoryLimitInGb`\u003c/span\u003e field to use \u003cspan pulumi-lang-nodejs=\"`datasetSizeInGb`\" pulumi-lang-dotnet=\"`DatasetSizeInGb`\" pulumi-lang-go=\"`datasetSizeInGb`\" pulumi-lang-python=\"`dataset_size_in_gb`\" pulumi-lang-yaml=\"`datasetSizeInGb`\" pulumi-lang-java=\"`datasetSizeInGb`\" pulumi-lang-hcl=\"`dataset_size_in_gb`\"\u003e`datasetSizeInGb`\u003c/span\u003e, you need to remove it from the state and import the resource again. e.g.\n\n```sh\n$ terraform state rm rediscloud_subscription_database.database-resource\n(Update the configuration to use `dataset_size_in_gb` instead of `memory_limit_in_gb`)\n$ pulumi import rediscloud:index/subscriptionDatabase:SubscriptionDatabase database-resource 123456/12345678\n```\n\n",
             "properties": {
                 "alerts": {
                     "type": "array",
@@ -7051,7 +8384,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of regular expression rules to shard the database by. See\n[the documentation on clustering](https://docs.redislabs.com/latest/rc/concepts/clustering/) for more information on the\nhashing policy. This cannot be set when \u003cspan pulumi-lang-nodejs=\"`supportOssClusterApi`\" pulumi-lang-dotnet=\"`SupportOssClusterApi`\" pulumi-lang-go=\"`supportOssClusterApi`\" pulumi-lang-python=\"`support_oss_cluster_api`\" pulumi-lang-yaml=\"`supportOssClusterApi`\" pulumi-lang-java=\"`supportOssClusterApi`\" pulumi-lang-hcl=\"`support_oss_cluster_api`\"\u003e`supportOssClusterApi`\u003c/span\u003e is set to true.\n"
+                    "description": "Ordered list of regular expression rules to shard the database by.\nRules are evaluated in order, and the first matching rule supplies the hash tag.\nThis cannot be set when \u003cspan pulumi-lang-nodejs=\"`supportOssClusterApi`\" pulumi-lang-dotnet=\"`SupportOssClusterApi`\" pulumi-lang-go=\"`supportOssClusterApi`\" pulumi-lang-python=\"`support_oss_cluster_api`\" pulumi-lang-yaml=\"`supportOssClusterApi`\" pulumi-lang-java=\"`supportOssClusterApi`\" pulumi-lang-hcl=\"`support_oss_cluster_api`\"\u003e`supportOssClusterApi`\u003c/span\u003e is set to true.\n\nOn creation, a nonempty list selects regex hashing before the rules are applied. The canonical built-in\npair selects Standard regex hashing; other rules select Custom regex hashing, subject to account support.\nOmitting this attribute, setting it to \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e, or providing `[]` lets Redis Cloud choose its default hashing mode.\n\nFor an existing database, omission, \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e, or `[]` preserves the existing policy. An empty list does not\nclear custom rules and can leave a recurring plan difference when custom rules remain in state.\nOmit the attribute or use \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e to preserve those rules without requesting an empty list.\nTo restore the built-in Standard regex rules, configure the pair explicitly:\n\n"
                 },
                 "memoryLimitInGb": {
                     "type": "number",
@@ -7240,7 +8573,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "description": "List of regular expression rules to shard the database by. See\n[the documentation on clustering](https://docs.redislabs.com/latest/rc/concepts/clustering/) for more information on the\nhashing policy. This cannot be set when \u003cspan pulumi-lang-nodejs=\"`supportOssClusterApi`\" pulumi-lang-dotnet=\"`SupportOssClusterApi`\" pulumi-lang-go=\"`supportOssClusterApi`\" pulumi-lang-python=\"`support_oss_cluster_api`\" pulumi-lang-yaml=\"`supportOssClusterApi`\" pulumi-lang-java=\"`supportOssClusterApi`\" pulumi-lang-hcl=\"`support_oss_cluster_api`\"\u003e`supportOssClusterApi`\u003c/span\u003e is set to true.\n"
+                    "description": "Ordered list of regular expression rules to shard the database by.\nRules are evaluated in order, and the first matching rule supplies the hash tag.\nThis cannot be set when \u003cspan pulumi-lang-nodejs=\"`supportOssClusterApi`\" pulumi-lang-dotnet=\"`SupportOssClusterApi`\" pulumi-lang-go=\"`supportOssClusterApi`\" pulumi-lang-python=\"`support_oss_cluster_api`\" pulumi-lang-yaml=\"`supportOssClusterApi`\" pulumi-lang-java=\"`supportOssClusterApi`\" pulumi-lang-hcl=\"`support_oss_cluster_api`\"\u003e`supportOssClusterApi`\u003c/span\u003e is set to true.\n\nOn creation, a nonempty list selects regex hashing before the rules are applied. The canonical built-in\npair selects Standard regex hashing; other rules select Custom regex hashing, subject to account support.\nOmitting this attribute, setting it to \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e, or providing `[]` lets Redis Cloud choose its default hashing mode.\n\nFor an existing database, omission, \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e, or `[]` preserves the existing policy. An empty list does not\nclear custom rules and can leave a recurring plan difference when custom rules remain in state.\nOmit the attribute or use \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e to preserve those rules without requesting an empty list.\nTo restore the built-in Standard regex rules, configure the pair explicitly:\n\n"
                 },
                 "memoryLimitInGb": {
                     "type": "number",
@@ -7413,7 +8746,7 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "List of regular expression rules to shard the database by. See\n[the documentation on clustering](https://docs.redislabs.com/latest/rc/concepts/clustering/) for more information on the\nhashing policy. This cannot be set when \u003cspan pulumi-lang-nodejs=\"`supportOssClusterApi`\" pulumi-lang-dotnet=\"`SupportOssClusterApi`\" pulumi-lang-go=\"`supportOssClusterApi`\" pulumi-lang-python=\"`support_oss_cluster_api`\" pulumi-lang-yaml=\"`supportOssClusterApi`\" pulumi-lang-java=\"`supportOssClusterApi`\" pulumi-lang-hcl=\"`support_oss_cluster_api`\"\u003e`supportOssClusterApi`\u003c/span\u003e is set to true.\n"
+                        "description": "Ordered list of regular expression rules to shard the database by.\nRules are evaluated in order, and the first matching rule supplies the hash tag.\nThis cannot be set when \u003cspan pulumi-lang-nodejs=\"`supportOssClusterApi`\" pulumi-lang-dotnet=\"`SupportOssClusterApi`\" pulumi-lang-go=\"`supportOssClusterApi`\" pulumi-lang-python=\"`support_oss_cluster_api`\" pulumi-lang-yaml=\"`supportOssClusterApi`\" pulumi-lang-java=\"`supportOssClusterApi`\" pulumi-lang-hcl=\"`support_oss_cluster_api`\"\u003e`supportOssClusterApi`\u003c/span\u003e is set to true.\n\nOn creation, a nonempty list selects regex hashing before the rules are applied. The canonical built-in\npair selects Standard regex hashing; other rules select Custom regex hashing, subject to account support.\nOmitting this attribute, setting it to \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e, or providing `[]` lets Redis Cloud choose its default hashing mode.\n\nFor an existing database, omission, \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e, or `[]` preserves the existing policy. An empty list does not\nclear custom rules and can leave a recurring plan difference when custom rules remain in state.\nOmit the attribute or use \u003cspan pulumi-lang-nodejs=\"`null`\" pulumi-lang-dotnet=\"`Null`\" pulumi-lang-go=\"`null`\" pulumi-lang-python=\"`null`\" pulumi-lang-yaml=\"`null`\" pulumi-lang-java=\"`null`\" pulumi-lang-hcl=\"`null`\"\u003e`null`\u003c/span\u003e to preserve those rules without requesting an empty list.\nTo restore the built-in Standard regex rules, configure the pair explicitly:\n\n"
                     },
                     "memoryLimitInGb": {
                         "type": "number",
@@ -8077,7 +9410,7 @@
                 "description": "A collection of values returned by getAclRole.\n",
                 "properties": {
                     "id": {
-                        "description": "The provider-assigned unique ID for this managed resource.",
+                        "description": "Identifier of the found Role.\n",
                         "type": "string"
                     },
                     "name": {
@@ -8093,9 +9426,9 @@
                     }
                 },
                 "required": [
+                    "id",
                     "name",
-                    "rules",
-                    "id"
+                    "rules"
                 ],
                 "type": "object"
             }
@@ -8757,7 +10090,8 @@
                     },
                     "waitForTgwTimeout": {
                         "type": "integer",
-                        "description": "When set, retry fetching until a Transit Gateway matching the filters is found or the specified timeout (in seconds) is reached. Useful when accepting a TGW invitation and querying the TGW in the same Terraform run. Defaults to \u003cspan pulumi-lang-nodejs=\"`0`\" pulumi-lang-dotnet=\"`0`\" pulumi-lang-go=\"`0`\" pulumi-lang-python=\"`0`\" pulumi-lang-yaml=\"`0`\" pulumi-lang-java=\"`0`\" pulumi-lang-hcl=\"`0`\"\u003e`0`\u003c/span\u003e (no waiting).\n"
+                        "description": "Sets the maximum wait, in seconds, for a Transit Gateway matching the configured filters. The wait cannot exceed the configured \u003cspan pulumi-lang-nodejs=\"`read`\" pulumi-lang-dotnet=\"`Read`\" pulumi-lang-go=\"`read`\" pulumi-lang-python=\"`read`\" pulumi-lang-yaml=\"`read`\" pulumi-lang-java=\"`read`\" pulumi-lang-hcl=\"`read`\"\u003e`read`\u003c/span\u003e timeout. A value of \u003cspan pulumi-lang-nodejs=\"`0`\" pulumi-lang-dotnet=\"`0`\" pulumi-lang-go=\"`0`\" pulumi-lang-python=\"`0`\" pulumi-lang-yaml=\"`0`\" pulumi-lang-java=\"`0`\" pulumi-lang-hcl=\"`0`\"\u003e`0`\u003c/span\u003e uses the \u003cspan pulumi-lang-nodejs=\"`read`\" pulumi-lang-dotnet=\"`Read`\" pulumi-lang-go=\"`read`\" pulumi-lang-python=\"`read`\" pulumi-lang-yaml=\"`read`\" pulumi-lang-java=\"`read`\" pulumi-lang-hcl=\"`read`\"\u003e`read`\u003c/span\u003e timeout. Configure \u003cspan pulumi-lang-nodejs=\"`read`\" pulumi-lang-dotnet=\"`Read`\" pulumi-lang-go=\"`read`\" pulumi-lang-python=\"`read`\" pulumi-lang-yaml=\"`read`\" pulumi-lang-java=\"`read`\" pulumi-lang-hcl=\"`read`\"\u003e`read`\u003c/span\u003e in the \u003cspan pulumi-lang-nodejs=\"`timeouts`\" pulumi-lang-dotnet=\"`Timeouts`\" pulumi-lang-go=\"`timeouts`\" pulumi-lang-python=\"`timeouts`\" pulumi-lang-yaml=\"`timeouts`\" pulumi-lang-java=\"`timeouts`\" pulumi-lang-hcl=\"`timeouts`\"\u003e`timeouts`\u003c/span\u003e block instead. This attribute will be removed in the next major version of the provider.\n",
+                        "deprecationMessage": "Configure the \u003cspan pulumi-lang-nodejs=\"`read`\" pulumi-lang-dotnet=\"`Read`\" pulumi-lang-go=\"`read`\" pulumi-lang-python=\"`read`\" pulumi-lang-yaml=\"`read`\" pulumi-lang-java=\"`read`\" pulumi-lang-hcl=\"`read`\"\u003e`read`\u003c/span\u003e timeout in the \u003cspan pulumi-lang-nodejs=\"`timeouts`\" pulumi-lang-dotnet=\"`Timeouts`\" pulumi-lang-go=\"`timeouts`\" pulumi-lang-python=\"`timeouts`\" pulumi-lang-yaml=\"`timeouts`\" pulumi-lang-java=\"`timeouts`\" pulumi-lang-hcl=\"`timeouts`\"\u003e`timeouts`\u003c/span\u003e block instead. This attribute will be removed in the next major version of the provider."
                     }
                 },
                 "type": "object",
@@ -8809,6 +10143,7 @@
                         "type": "integer"
                     },
                     "waitForTgwTimeout": {
+                        "deprecationMessage": "Configure the \u003cspan pulumi-lang-nodejs=\"`read`\" pulumi-lang-dotnet=\"`Read`\" pulumi-lang-go=\"`read`\" pulumi-lang-python=\"`read`\" pulumi-lang-yaml=\"`read`\" pulumi-lang-java=\"`read`\" pulumi-lang-hcl=\"`read`\"\u003e`read`\u003c/span\u003e timeout in the \u003cspan pulumi-lang-nodejs=\"`timeouts`\" pulumi-lang-dotnet=\"`Timeouts`\" pulumi-lang-go=\"`timeouts`\" pulumi-lang-python=\"`timeouts`\" pulumi-lang-yaml=\"`timeouts`\" pulumi-lang-java=\"`timeouts`\" pulumi-lang-hcl=\"`timeouts`\"\u003e`timeouts`\u003c/span\u003e block instead. This attribute will be removed in the next major version of the provider.",
                         "type": "integer"
                     }
                 },
@@ -10117,6 +11452,43 @@
                 "type": "object"
             }
         },
+        "rediscloud:index/getSubscriptions:getSubscriptions": {
+            "description": "This data source allows access to a list of existing Pro Subscriptions within your Redis Enterprise Cloud account.\n\n\u003e **Note:** This data source lists Pro Subscriptions only. See also \u003cspan pulumi-lang-nodejs=\"`rediscloud.ActiveActiveSubscription`\" pulumi-lang-dotnet=\"`rediscloud.ActiveActiveSubscription`\" pulumi-lang-go=\"`ActiveActiveSubscription`\" pulumi-lang-python=\"`ActiveActiveSubscription`\" pulumi-lang-yaml=\"`rediscloud.ActiveActiveSubscription`\" pulumi-lang-java=\"`rediscloud.ActiveActiveSubscription`\" pulumi-lang-hcl=\"`rediscloud_active_active_subscription`\"\u003e`rediscloud.ActiveActiveSubscription`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`rediscloud.EssentialsSubscription`\" pulumi-lang-dotnet=\"`rediscloud.EssentialsSubscription`\" pulumi-lang-go=\"`EssentialsSubscription`\" pulumi-lang-python=\"`EssentialsSubscription`\" pulumi-lang-yaml=\"`rediscloud.EssentialsSubscription`\" pulumi-lang-java=\"`rediscloud.EssentialsSubscription`\" pulumi-lang-hcl=\"`rediscloud_essentials_subscription`\"\u003e`rediscloud.EssentialsSubscription`\u003c/span\u003e.\n\n## Example Usage\n\nThe following example returns the Pro Subscription named `Production-primary` or any\nPro Subscription whose name starts with `Production-` and ends with `-DR`.\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as rediscloud from \"@rediscloud/pulumi-rediscloud\";\n\nconst example = rediscloud.getSubscriptions({\n    filters: [\n        {\n            name: \"Production-primary\",\n        },\n        {\n            namePattern: \"^Production-.*-DR$\",\n        },\n    ],\n});\nexport const rediscloudSubscriptions = example.then(example =\u003e example.subscriptions);\n```\n```python\nimport pulumi\nimport pulumi_rediscloud as rediscloud\n\nexample = rediscloud.get_subscriptions(filters=[\n    {\n        \"name\": \"Production-primary\",\n    },\n    {\n        \"name_pattern\": \"^Production-.*-DR$\",\n    },\n])\npulumi.export(\"rediscloudSubscriptions\", example.subscriptions)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Rediscloud = RedisLabs.Rediscloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = Rediscloud.GetSubscriptions.Invoke(new()\n    {\n        Filters = new[]\n        {\n            new Rediscloud.Inputs.GetSubscriptionsFilterInputArgs\n            {\n                Name = \"Production-primary\",\n            },\n            new Rediscloud.Inputs.GetSubscriptionsFilterInputArgs\n            {\n                NamePattern = \"^Production-.*-DR$\",\n            },\n        },\n    });\n\n    return new Dictionary\u003cstring, object?\u003e\n    {\n        [\"rediscloudSubscriptions\"] = example.Apply(getSubscriptionsResult =\u003e getSubscriptionsResult.Subscriptions),\n    };\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/RedisLabs/pulumi-rediscloud/sdk/go/rediscloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\texample, err := rediscloud.GetSubscriptions(ctx, \u0026rediscloud.GetSubscriptionsArgs{\n\t\t\tFilters: []rediscloud.GetSubscriptionsFilter{\n\t\t\t\t{\n\t\t\t\t\tName: pulumi.StringRef(\"Production-primary\"),\n\t\t\t\t},\n\t\t\t\t{\n\t\t\t\t\tNamePattern: pulumi.StringRef(\"^Production-.*-DR$\"),\n\t\t\t\t},\n\t\t\t},\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tctx.Export(\"rediscloudSubscriptions\", example.Subscriptions)\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    rediscloud = {\n      source = \"pulumi/rediscloud\"\n    }\n  }\n}\n\ndata \"rediscloud_subscriptions\" \"example\" {\n  filters {\n    name = \"Production-primary\"\n  }\n  filters {\n    name_pattern = \"^Production-.*-DR$\"\n  }\n}\n\noutput \"rediscloudSubscriptions\" {\n  value = data.rediscloud_subscriptions.example.subscriptions\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.rediscloud.RediscloudFunctions;\nimport com.pulumi.rediscloud.inputs.GetSubscriptionsArgs;\nimport com.pulumi.rediscloud.inputs.GetSubscriptionsFilterArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var example = RediscloudFunctions.getSubscriptions(GetSubscriptionsArgs.builder()\n            .filters(            \n                GetSubscriptionsFilterArgs.builder()\n                    .name(\"Production-primary\")\n                    .build(),\n                GetSubscriptionsFilterArgs.builder()\n                    .namePattern(\"^Production-.*-DR$\")\n                    .build())\n            .build());\n\n        ctx.export(\"rediscloudSubscriptions\", example.subscriptions());\n    }\n}\n```\n```yaml\nvariables:\n  example:\n    fn::invoke:\n      function: rediscloud:getSubscriptions\n      arguments:\n        filters:\n          - name: Production-primary\n          - namePattern: ^Production-.*-DR$\noutputs:\n  rediscloudSubscriptions: ${example.subscriptions}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\nRepeat the \u003cspan pulumi-lang-nodejs=\"`filters`\" pulumi-lang-dotnet=\"`Filters`\" pulumi-lang-go=\"`filters`\" pulumi-lang-python=\"`filters`\" pulumi-lang-yaml=\"`filters`\" pulumi-lang-java=\"`filters`\" pulumi-lang-hcl=\"`filters`\"\u003e`filters`\u003c/span\u003e block to configure alternatives. A subscription is returned when\nany block matches. Omit all \u003cspan pulumi-lang-nodejs=\"`filters`\" pulumi-lang-dotnet=\"`Filters`\" pulumi-lang-go=\"`filters`\" pulumi-lang-python=\"`filters`\" pulumi-lang-yaml=\"`filters`\" pulumi-lang-java=\"`filters`\" pulumi-lang-hcl=\"`filters`\"\u003e`filters`\u003c/span\u003e blocks to return every Pro Subscription in the\naccount.\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getSubscriptions.\n",
+                "properties": {
+                    "filters": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/rediscloud:index/getSubscriptionsFilter:getSubscriptionsFilter"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "outputs": {
+                "description": "A collection of values returned by getSubscriptions.\n",
+                "properties": {
+                    "filters": {
+                        "items": {
+                            "$ref": "#/types/rediscloud:index/getSubscriptionsFilter:getSubscriptionsFilter"
+                        },
+                        "type": "array"
+                    },
+                    "subscriptions": {
+                        "description": "A list of matching Pro Subscriptions. The list is empty when no subscription matches any configured filter.\n",
+                        "items": {
+                            "$ref": "#/types/rediscloud:index/getSubscriptionsSubscription:getSubscriptionsSubscription"
+                        },
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "subscriptions"
+                ],
+                "type": "object"
+            }
+        },
         "rediscloud:index/getTransitGateway:getTransitGateway": {
             "description": "The Transit Gateway data source allows access to an available Transit Gateway within your Redis Enterprise Cloud Account.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as rediscloud from \"@rediscloud/pulumi-rediscloud\";\n\nconst example = rediscloud.getTransitGateway({\n    subscriptionId: \"113991\",\n    awsTgwUid: \"tgw-1c55bfdoe20pdsad2\",\n});\nexport const rediscloudTransitGateway = example.then(example =\u003e example.tgwId);\n```\n```python\nimport pulumi\nimport pulumi_rediscloud as rediscloud\n\nexample = rediscloud.get_transit_gateway(subscription_id=\"113991\",\n    aws_tgw_uid=\"tgw-1c55bfdoe20pdsad2\")\npulumi.export(\"rediscloudTransitGateway\", example.tgw_id)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Rediscloud = RedisLabs.Rediscloud;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = Rediscloud.GetTransitGateway.Invoke(new()\n    {\n        SubscriptionId = \"113991\",\n        AwsTgwUid = \"tgw-1c55bfdoe20pdsad2\",\n    });\n\n    return new Dictionary\u003cstring, object?\u003e\n    {\n        [\"rediscloudTransitGateway\"] = example.Apply(getTransitGatewayResult =\u003e getTransitGatewayResult.TgwId),\n    };\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/RedisLabs/pulumi-rediscloud/sdk/go/rediscloud\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\texample, err := rediscloud.GetTransitGateway(ctx, \u0026rediscloud.GetTransitGatewayArgs{\n\t\t\tSubscriptionId: \"113991\",\n\t\t\tAwsTgwUid:      pulumi.StringRef(\"tgw-1c55bfdoe20pdsad2\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tctx.Export(\"rediscloudTransitGateway\", example.TgwId)\n\t\treturn nil\n\t})\n}\n```\n```hcl\nterraform {\n  required_providers {\n    rediscloud = {\n      source = \"pulumi/rediscloud\"\n    }\n  }\n}\n\ndata \"rediscloud_transit_gateway\" \"example\" {\n  subscription_id = \"113991\"\n  aws_tgw_uid     = \"tgw-1c55bfdoe20pdsad2\"\n}\n\noutput \"rediscloudTransitGateway\" {\n  value = data.rediscloud_transit_gateway.example.tgw_id\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.rediscloud.RediscloudFunctions;\nimport com.pulumi.rediscloud.inputs.GetTransitGatewayArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var example = RediscloudFunctions.getTransitGateway(GetTransitGatewayArgs.builder()\n            .subscriptionId(\"113991\")\n            .awsTgwUid(\"tgw-1c55bfdoe20pdsad2\")\n            .build());\n\n        ctx.export(\"rediscloudTransitGateway\", example.tgwId());\n    }\n}\n```\n```yaml\nvariables:\n  example:\n    fn::invoke:\n      function: rediscloud:getTransitGateway\n      arguments:\n        subscriptionId: '113991'\n        awsTgwUid: tgw-1c55bfdoe20pdsad2\noutputs:\n  rediscloudTransitGateway: ${example.tgwId}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
             "inputs": {
@@ -10136,7 +11508,8 @@
                     },
                     "waitForTgwTimeout": {
                         "type": "integer",
-                        "description": "When set, retry fetching until a Transit Gateway matching the filters is found or the specified timeout (in seconds) is reached. Useful when accepting a TGW invitation and querying the TGW in the same Terraform run. Defaults to \u003cspan pulumi-lang-nodejs=\"`0`\" pulumi-lang-dotnet=\"`0`\" pulumi-lang-go=\"`0`\" pulumi-lang-python=\"`0`\" pulumi-lang-yaml=\"`0`\" pulumi-lang-java=\"`0`\" pulumi-lang-hcl=\"`0`\"\u003e`0`\u003c/span\u003e (no waiting).\n"
+                        "description": "Sets the maximum wait, in seconds, for a Transit Gateway matching the configured filters. The wait cannot exceed the configured \u003cspan pulumi-lang-nodejs=\"`read`\" pulumi-lang-dotnet=\"`Read`\" pulumi-lang-go=\"`read`\" pulumi-lang-python=\"`read`\" pulumi-lang-yaml=\"`read`\" pulumi-lang-java=\"`read`\" pulumi-lang-hcl=\"`read`\"\u003e`read`\u003c/span\u003e timeout. A value of \u003cspan pulumi-lang-nodejs=\"`0`\" pulumi-lang-dotnet=\"`0`\" pulumi-lang-go=\"`0`\" pulumi-lang-python=\"`0`\" pulumi-lang-yaml=\"`0`\" pulumi-lang-java=\"`0`\" pulumi-lang-hcl=\"`0`\"\u003e`0`\u003c/span\u003e uses the \u003cspan pulumi-lang-nodejs=\"`read`\" pulumi-lang-dotnet=\"`Read`\" pulumi-lang-go=\"`read`\" pulumi-lang-python=\"`read`\" pulumi-lang-yaml=\"`read`\" pulumi-lang-java=\"`read`\" pulumi-lang-hcl=\"`read`\"\u003e`read`\u003c/span\u003e timeout. Configure \u003cspan pulumi-lang-nodejs=\"`read`\" pulumi-lang-dotnet=\"`Read`\" pulumi-lang-go=\"`read`\" pulumi-lang-python=\"`read`\" pulumi-lang-yaml=\"`read`\" pulumi-lang-java=\"`read`\" pulumi-lang-hcl=\"`read`\"\u003e`read`\u003c/span\u003e in the \u003cspan pulumi-lang-nodejs=\"`timeouts`\" pulumi-lang-dotnet=\"`Timeouts`\" pulumi-lang-go=\"`timeouts`\" pulumi-lang-python=\"`timeouts`\" pulumi-lang-yaml=\"`timeouts`\" pulumi-lang-java=\"`timeouts`\" pulumi-lang-hcl=\"`timeouts`\"\u003e`timeouts`\u003c/span\u003e block instead. This attribute will be removed in the next major version of the provider.\n",
+                        "deprecationMessage": "Configure the \u003cspan pulumi-lang-nodejs=\"`read`\" pulumi-lang-dotnet=\"`Read`\" pulumi-lang-go=\"`read`\" pulumi-lang-python=\"`read`\" pulumi-lang-yaml=\"`read`\" pulumi-lang-java=\"`read`\" pulumi-lang-hcl=\"`read`\"\u003e`read`\u003c/span\u003e timeout in the \u003cspan pulumi-lang-nodejs=\"`timeouts`\" pulumi-lang-dotnet=\"`Timeouts`\" pulumi-lang-go=\"`timeouts`\" pulumi-lang-python=\"`timeouts`\" pulumi-lang-yaml=\"`timeouts`\" pulumi-lang-java=\"`timeouts`\" pulumi-lang-hcl=\"`timeouts`\"\u003e`timeouts`\u003c/span\u003e block instead. This attribute will be removed in the next major version of the provider."
                     }
                 },
                 "type": "object",
@@ -10184,6 +11557,7 @@
                         "type": "integer"
                     },
                     "waitForTgwTimeout": {
+                        "deprecationMessage": "Configure the \u003cspan pulumi-lang-nodejs=\"`read`\" pulumi-lang-dotnet=\"`Read`\" pulumi-lang-go=\"`read`\" pulumi-lang-python=\"`read`\" pulumi-lang-yaml=\"`read`\" pulumi-lang-java=\"`read`\" pulumi-lang-hcl=\"`read`\"\u003e`read`\u003c/span\u003e timeout in the \u003cspan pulumi-lang-nodejs=\"`timeouts`\" pulumi-lang-dotnet=\"`Timeouts`\" pulumi-lang-go=\"`timeouts`\" pulumi-lang-python=\"`timeouts`\" pulumi-lang-yaml=\"`timeouts`\" pulumi-lang-java=\"`timeouts`\" pulumi-lang-hcl=\"`timeouts`\"\u003e`timeouts`\u003c/span\u003e block instead. This attribute will be removed in the next major version of the provider.",
                         "type": "integer"
                     }
                 },

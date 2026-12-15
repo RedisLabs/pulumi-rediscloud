@@ -59,6 +59,12 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &EssentialsDatabase{}
 	case "rediscloud:index/essentialsSubscription:EssentialsSubscription":
 		r = &EssentialsSubscription{}
+	case "rediscloud:index/irisAgentMemory:IrisAgentMemory":
+		r = &IrisAgentMemory{}
+	case "rediscloud:index/irisAgentMemoryType:IrisAgentMemoryType":
+		r = &IrisAgentMemoryType{}
+	case "rediscloud:index/irisIdentityApiKey:IrisIdentityApiKey":
+		r = &IrisIdentityApiKey{}
 	case "rediscloud:index/privateLink:PrivateLink":
 		r = &PrivateLink{}
 	case "rediscloud:index/privateServiceConnect:PrivateServiceConnect":
@@ -203,6 +209,21 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"rediscloud",
 		"index/essentialsSubscription",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"rediscloud",
+		"index/irisAgentMemory",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"rediscloud",
+		"index/irisAgentMemoryType",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"rediscloud",
+		"index/irisIdentityApiKey",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

@@ -18,10 +18,18 @@ import (
 type Provider struct {
 	pulumi.ProviderResourceState
 
-	// This is the Redis Cloud API key. It must be provided but can also be set by the `REDISCLOUD_ACCESS_KEY` environment variable.
+	// This is the Redis Cloud API key. Required together with the other Cloud credential when using Cloud API resources; optional when using only Iris bearer authentication. May also be set by the `REDISCLOUD_ACCESS_KEY` environment variable.
 	ApiKey pulumi.StringPtrOutput `pulumi:"apiKey"`
-	// This is the Redis Cloud API secret key. It must be provided but can also be set by the `REDISCLOUD_SECRET_KEY` environment variable.
+	// Bearer token for the direct Iris Agent Memory control plane. May also be set using REDISCLOUD_IRIS_AGENT_MEMORY_TOKEN.
+	IrisAgentMemoryToken pulumi.StringPtrOutput `pulumi:"irisAgentMemoryToken"`
+	// Bearer token for the direct Iris Identity Service control plane. May also be set using REDISCLOUD_IRIS_IDENTITY_TOKEN.
+	IrisIdentityToken pulumi.StringPtrOutput `pulumi:"irisIdentityToken"`
+	// Full URL of the Iris gateway, region path included (for example `https://app.example.com/api/ultra/aws-use1-0`), without service paths. Used as written for both Agent Memory and Identity Service, so the provider does not look the gateway up. Required with an Iris bearer token. When it is not set, the provider finds the gateway through `ultraUrl`. May also be set using REDISULTRA_IRIS_URL.
+	IrisUrl pulumi.StringPtrOutput `pulumi:"irisUrl"`
+	// This is the Redis Cloud API secret key. Required together with the other Cloud credential when using Cloud API resources; optional when using only Iris bearer authentication. May also be set by the `REDISCLOUD_SECRET_KEY` environment variable.
 	SecretKey pulumi.StringPtrOutput `pulumi:"secretKey"`
+	// Origin of the Redis Cloud global API, which the provider asks for the home endpoint of the account (`/api/ultra/global/v1alpha1/accounts/me`) to find the Iris gateway when `irisUrl` is not set. Defaults to `https://cloud.redis.io`. Ignored when `irisUrl` is set. May also be set using REDISULTRA_URL.
+	UltraUrl pulumi.StringPtrOutput `pulumi:"ultraUrl"`
 	// This is the URL of Redis Cloud and will default to `https://api.redislabs.com/v1`. This can also be set by the `REDISCLOUD_URL` environment variable.
 	Url pulumi.StringPtrOutput `pulumi:"url"`
 }
@@ -51,11 +59,19 @@ func NewProvider(ctx *pulumi.Context,
 	if args.ApiKey != nil {
 		args.ApiKey = pulumi.ToSecret(args.ApiKey).(pulumi.StringPtrInput)
 	}
+	if args.IrisAgentMemoryToken != nil {
+		args.IrisAgentMemoryToken = pulumi.ToSecret(args.IrisAgentMemoryToken).(pulumi.StringPtrInput)
+	}
+	if args.IrisIdentityToken != nil {
+		args.IrisIdentityToken = pulumi.ToSecret(args.IrisIdentityToken).(pulumi.StringPtrInput)
+	}
 	if args.SecretKey != nil {
 		args.SecretKey = pulumi.ToSecret(args.SecretKey).(pulumi.StringPtrInput)
 	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"apiKey",
+		"irisAgentMemoryToken",
+		"irisIdentityToken",
 		"secretKey",
 	})
 	opts = append(opts, secrets)
@@ -69,20 +85,36 @@ func NewProvider(ctx *pulumi.Context,
 }
 
 type providerArgs struct {
-	// This is the Redis Cloud API key. It must be provided but can also be set by the `REDISCLOUD_ACCESS_KEY` environment variable.
+	// This is the Redis Cloud API key. Required together with the other Cloud credential when using Cloud API resources; optional when using only Iris bearer authentication. May also be set by the `REDISCLOUD_ACCESS_KEY` environment variable.
 	ApiKey *string `pulumi:"apiKey"`
-	// This is the Redis Cloud API secret key. It must be provided but can also be set by the `REDISCLOUD_SECRET_KEY` environment variable.
+	// Bearer token for the direct Iris Agent Memory control plane. May also be set using REDISCLOUD_IRIS_AGENT_MEMORY_TOKEN.
+	IrisAgentMemoryToken *string `pulumi:"irisAgentMemoryToken"`
+	// Bearer token for the direct Iris Identity Service control plane. May also be set using REDISCLOUD_IRIS_IDENTITY_TOKEN.
+	IrisIdentityToken *string `pulumi:"irisIdentityToken"`
+	// Full URL of the Iris gateway, region path included (for example `https://app.example.com/api/ultra/aws-use1-0`), without service paths. Used as written for both Agent Memory and Identity Service, so the provider does not look the gateway up. Required with an Iris bearer token. When it is not set, the provider finds the gateway through `ultraUrl`. May also be set using REDISULTRA_IRIS_URL.
+	IrisUrl *string `pulumi:"irisUrl"`
+	// This is the Redis Cloud API secret key. Required together with the other Cloud credential when using Cloud API resources; optional when using only Iris bearer authentication. May also be set by the `REDISCLOUD_SECRET_KEY` environment variable.
 	SecretKey *string `pulumi:"secretKey"`
+	// Origin of the Redis Cloud global API, which the provider asks for the home endpoint of the account (`/api/ultra/global/v1alpha1/accounts/me`) to find the Iris gateway when `irisUrl` is not set. Defaults to `https://cloud.redis.io`. Ignored when `irisUrl` is set. May also be set using REDISULTRA_URL.
+	UltraUrl *string `pulumi:"ultraUrl"`
 	// This is the URL of Redis Cloud and will default to `https://api.redislabs.com/v1`. This can also be set by the `REDISCLOUD_URL` environment variable.
 	Url *string `pulumi:"url"`
 }
 
 // The set of arguments for constructing a Provider resource.
 type ProviderArgs struct {
-	// This is the Redis Cloud API key. It must be provided but can also be set by the `REDISCLOUD_ACCESS_KEY` environment variable.
+	// This is the Redis Cloud API key. Required together with the other Cloud credential when using Cloud API resources; optional when using only Iris bearer authentication. May also be set by the `REDISCLOUD_ACCESS_KEY` environment variable.
 	ApiKey pulumi.StringPtrInput
-	// This is the Redis Cloud API secret key. It must be provided but can also be set by the `REDISCLOUD_SECRET_KEY` environment variable.
+	// Bearer token for the direct Iris Agent Memory control plane. May also be set using REDISCLOUD_IRIS_AGENT_MEMORY_TOKEN.
+	IrisAgentMemoryToken pulumi.StringPtrInput
+	// Bearer token for the direct Iris Identity Service control plane. May also be set using REDISCLOUD_IRIS_IDENTITY_TOKEN.
+	IrisIdentityToken pulumi.StringPtrInput
+	// Full URL of the Iris gateway, region path included (for example `https://app.example.com/api/ultra/aws-use1-0`), without service paths. Used as written for both Agent Memory and Identity Service, so the provider does not look the gateway up. Required with an Iris bearer token. When it is not set, the provider finds the gateway through `ultraUrl`. May also be set using REDISULTRA_IRIS_URL.
+	IrisUrl pulumi.StringPtrInput
+	// This is the Redis Cloud API secret key. Required together with the other Cloud credential when using Cloud API resources; optional when using only Iris bearer authentication. May also be set by the `REDISCLOUD_SECRET_KEY` environment variable.
 	SecretKey pulumi.StringPtrInput
+	// Origin of the Redis Cloud global API, which the provider asks for the home endpoint of the account (`/api/ultra/global/v1alpha1/accounts/me`) to find the Iris gateway when `irisUrl` is not set. Defaults to `https://cloud.redis.io`. Ignored when `irisUrl` is set. May also be set using REDISULTRA_URL.
+	UltraUrl pulumi.StringPtrInput
 	// This is the URL of Redis Cloud and will default to `https://api.redislabs.com/v1`. This can also be set by the `REDISCLOUD_URL` environment variable.
 	Url pulumi.StringPtrInput
 }
@@ -147,14 +179,34 @@ func (o ProviderOutput) ToProviderOutputWithContext(ctx context.Context) Provide
 	return o
 }
 
-// This is the Redis Cloud API key. It must be provided but can also be set by the `REDISCLOUD_ACCESS_KEY` environment variable.
+// This is the Redis Cloud API key. Required together with the other Cloud credential when using Cloud API resources; optional when using only Iris bearer authentication. May also be set by the `REDISCLOUD_ACCESS_KEY` environment variable.
 func (o ProviderOutput) ApiKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.ApiKey }).(pulumi.StringPtrOutput)
 }
 
-// This is the Redis Cloud API secret key. It must be provided but can also be set by the `REDISCLOUD_SECRET_KEY` environment variable.
+// Bearer token for the direct Iris Agent Memory control plane. May also be set using REDISCLOUD_IRIS_AGENT_MEMORY_TOKEN.
+func (o ProviderOutput) IrisAgentMemoryToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.IrisAgentMemoryToken }).(pulumi.StringPtrOutput)
+}
+
+// Bearer token for the direct Iris Identity Service control plane. May also be set using REDISCLOUD_IRIS_IDENTITY_TOKEN.
+func (o ProviderOutput) IrisIdentityToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.IrisIdentityToken }).(pulumi.StringPtrOutput)
+}
+
+// Full URL of the Iris gateway, region path included (for example `https://app.example.com/api/ultra/aws-use1-0`), without service paths. Used as written for both Agent Memory and Identity Service, so the provider does not look the gateway up. Required with an Iris bearer token. When it is not set, the provider finds the gateway through `ultraUrl`. May also be set using REDISULTRA_IRIS_URL.
+func (o ProviderOutput) IrisUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.IrisUrl }).(pulumi.StringPtrOutput)
+}
+
+// This is the Redis Cloud API secret key. Required together with the other Cloud credential when using Cloud API resources; optional when using only Iris bearer authentication. May also be set by the `REDISCLOUD_SECRET_KEY` environment variable.
 func (o ProviderOutput) SecretKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.SecretKey }).(pulumi.StringPtrOutput)
+}
+
+// Origin of the Redis Cloud global API, which the provider asks for the home endpoint of the account (`/api/ultra/global/v1alpha1/accounts/me`) to find the Iris gateway when `irisUrl` is not set. Defaults to `https://cloud.redis.io`. Ignored when `irisUrl` is set. May also be set using REDISULTRA_URL.
+func (o ProviderOutput) UltraUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.UltraUrl }).(pulumi.StringPtrOutput)
 }
 
 // This is the URL of Redis Cloud and will default to `https://api.redislabs.com/v1`. This can also be set by the `REDISCLOUD_URL` environment variable.

@@ -62,7 +62,9 @@ type GetActiveActiveTransitGatewayArgs struct {
 	// The id of the Transit Gateway relative to the associated subscription. You would likely
 	// reference this value when creating a `ActiveActiveTransitGatewayAttachment`.
 	TgwId *int `pulumi:"tgwId"`
-	// When set, retry fetching until a Transit Gateway matching the filters is found or the specified timeout (in seconds) is reached. Useful when accepting a TGW invitation and querying the TGW in the same Terraform run. Defaults to `0` (no waiting).
+	// Sets the maximum wait, in seconds, for a Transit Gateway matching the configured filters. The wait cannot exceed the configured `read` timeout. A value of `0` uses the `read` timeout. Configure `read` in the `timeouts` block instead. This attribute will be removed in the next major version of the provider.
+	//
+	// Deprecated: Configure the `read` timeout in the `timeouts` block instead. This attribute will be removed in the next major version of the provider.
 	WaitForTgwTimeout *int `pulumi:"waitForTgwTimeout"`
 }
 
@@ -81,10 +83,11 @@ type GetActiveActiveTransitGatewayResult struct {
 	Id       string `pulumi:"id"`
 	RegionId int    `pulumi:"regionId"`
 	// The status of the Transit Gateway
-	Status            string `pulumi:"status"`
-	SubscriptionId    string `pulumi:"subscriptionId"`
-	TgwId             int    `pulumi:"tgwId"`
-	WaitForTgwTimeout *int   `pulumi:"waitForTgwTimeout"`
+	Status         string `pulumi:"status"`
+	SubscriptionId string `pulumi:"subscriptionId"`
+	TgwId          int    `pulumi:"tgwId"`
+	// Deprecated: Configure the `read` timeout in the `timeouts` block instead. This attribute will be removed in the next major version of the provider.
+	WaitForTgwTimeout *int `pulumi:"waitForTgwTimeout"`
 }
 
 func GetActiveActiveTransitGatewayOutput(ctx *pulumi.Context, args GetActiveActiveTransitGatewayOutputArgs, opts ...pulumi.InvokeOption) GetActiveActiveTransitGatewayResultOutput {
@@ -103,7 +106,9 @@ type GetActiveActiveTransitGatewayOutputArgs struct {
 	// The id of the Transit Gateway relative to the associated subscription. You would likely
 	// reference this value when creating a `ActiveActiveTransitGatewayAttachment`.
 	TgwId pulumi.IntPtrInput `pulumi:"tgwId"`
-	// When set, retry fetching until a Transit Gateway matching the filters is found or the specified timeout (in seconds) is reached. Useful when accepting a TGW invitation and querying the TGW in the same Terraform run. Defaults to `0` (no waiting).
+	// Sets the maximum wait, in seconds, for a Transit Gateway matching the configured filters. The wait cannot exceed the configured `read` timeout. A value of `0` uses the `read` timeout. Configure `read` in the `timeouts` block instead. This attribute will be removed in the next major version of the provider.
+	//
+	// Deprecated: Configure the `read` timeout in the `timeouts` block instead. This attribute will be removed in the next major version of the provider.
 	WaitForTgwTimeout pulumi.IntPtrInput `pulumi:"waitForTgwTimeout"`
 }
 
@@ -172,6 +177,7 @@ func (o GetActiveActiveTransitGatewayResultOutput) TgwId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetActiveActiveTransitGatewayResult) int { return v.TgwId }).(pulumi.IntOutput)
 }
 
+// Deprecated: Configure the `read` timeout in the `timeouts` block instead. This attribute will be removed in the next major version of the provider.
 func (o GetActiveActiveTransitGatewayResultOutput) WaitForTgwTimeout() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetActiveActiveTransitGatewayResult) *int { return v.WaitForTgwTimeout }).(pulumi.IntPtrOutput)
 }
